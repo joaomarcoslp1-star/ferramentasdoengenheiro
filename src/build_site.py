@@ -94,8 +94,9 @@ PAGES = [
 ]
 
 MATS = json.load(open(f"{SRC}/posts/materias.json", encoding="utf-8"))
+NQ = sum(int(m['n']) for m in MATS)
 for m in MATS:
-    PAGES.append(dict(slug=f"simulados/{m['slug']}", kind="mat", src=f"site_src/posts/materia-{m['slug']}.html", img=f"{m['slug']}.jpg",
+    PAGES.append(dict(slug=f"simulados/{m['slug']}", kind="mat", src=f"site_src/posts/materia-{m['slug']}.html", img=f"{m['slug']}.jpg", n=int(m['n']),
         title=f"Questões de {m['mat']} para Concurso Petrobras e Transpetro ({m['n']} Questões Comentadas)", short=f"Questões de {m['mat']}",
         desc=f"{m['n']} questões inéditas de {m['mat']} no estilo Cesgranrio, com resumo do que mais cai, fórmulas, pegadinhas e resolução comentada.",
         card=f"{m['n']} questões inéditas, resumo de fórmulas e pegadinhas da banca.", tag="Concursos", date="2026-11-26"))
@@ -141,6 +142,11 @@ a.card div{padding:12px 14px 16px}
 a.card small{color:var(--la);font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
 a.card b{display:block;font-size:1.02rem;line-height:1.3;margin:3px 0 6px;color:var(--az)}
 a.card p{margin:0;font-size:.88rem;color:var(--su);line-height:1.45}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0 8px}
+.mats a{display:flex;align-items:center;gap:12px;border:1px solid var(--bo);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--az);background:#fff;font-weight:700;font-size:.95rem;line-height:1.25;transition:transform .15s,box-shadow .15s}
+.mats a:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,39,66,.12)}
+.mats b{font-size:1.5rem;color:var(--la);min-width:40px}
+@media(max-width:520px){.mats a{padding:10px;gap:8px;font-size:.85rem}.mats b{font-size:1.25rem;min-width:30px}}
 .note{background:var(--bg);border-left:4px solid var(--la);border-radius:8px;padding:12px 16px;font-size:.92rem}
 .rel{margin:40px 0 10px}
 footer{background:var(--az);color:#c9d6e6;margin-top:50px;padding:28px 0;font-size:.88rem}
@@ -323,7 +329,7 @@ def build():
     # Listagens
     for path, h, intro, items in [
         ("/calculadoras/", "Calculadoras de engenharia", "Ferramentas gratuitas que funcionam direto no navegador, no computador ou no celular, sem cadastro. Cada uma traz a fórmula, a norma aplicável e um exemplo resolvido.", calcs),
-        ("/simulados/", "Simulados para concursos de engenharia", "Questões inéditas no estilo das bancas, com resolução comentada, cronômetro e painel de desempenho por matéria. Seu progresso fica salvo no navegador, sem cadastro.", sims + mats_all)]:
+        ("/simulados/", "Simulados para concursos de engenharia", f"{NQ} questões inéditas de Engenharia Mecânica no estilo das bancas, com resolução comentada, cronômetro e painel de desempenho por matéria. Seu progresso fica salvo no navegador, sem cadastro.", sims + mats_all)]:
         if path == "/calculadoras/":
             grupos = ""
             for area, tags in AREAS:
@@ -348,10 +354,12 @@ def build():
     # Home
     body = f"""<section class="hero"><div class="wrap"><span class="pill">GRÁTIS · SEM CADASTRO</span>
 <h1>Calculadoras e simulados para <span>engenheiros</span></h1>
-<p>Contas do dia a dia de projeto, orçamento e obra resolvidas no navegador, e questões inéditas para treinar para os concursos de engenharia.</p>
-<a class="btn" href="/calculadoras/">Ver calculadoras</a><a class="btn sec" href="/simulados/engenharia-mecanica-petrobras/">Fazer o simulado</a></div></section>
-<div class="wrap"><h2 class="sec-t">Simulados</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
-<p style="margin-top:14px"><b>Por matéria:</b> {" · ".join(f'<a href="/{x["slug"]}/">{x["short"].replace("Questões de ","")}</a>' for x in mats_all)}</p>
+<p><b style="color:#fff">{NQ} questões grátis de Engenharia Mecânica</b>, com resolução comentada, no estilo das bancas de concurso. E calculadoras para as contas do dia a dia de projeto, orçamento e obra.</p>
+<a class="btn" href="/simulados/">Treinar {NQ} questões</a><a class="btn sec" href="/calculadoras/">Ver calculadoras</a></div></section>
+<div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
+<p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
+<div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: -x["n"]))}</div>
+<h2 class="sec-t">Simulado completo</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
 <h2 class="sec-t">Exercícios resolvidos</h2><div class="grid">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
 <p style="margin-top:14px"><a href="/exercicios/"><b>Ver todos os exercícios →</b></a></p>
 <h2 class="sec-t">Calculadoras</h2><div class="grid">{"".join(card(x) for x in calcs)}</div>
@@ -360,7 +368,7 @@ def build():
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/", "inLanguage": "pt-BR"},
           {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": f"{DOMAIN}/img/logo-512.png", "sameAs": [IG]}]
     write("/", layout(path="/", title=SITE, page_title=f"{SITE}: calculadoras e simulados de engenharia grátis",
-                      desc="Calculadoras gratuitas de engenharia (tinta, queda de tensão, peso de aço, perda de carga) e simulados com questões inéditas para concursos.",
+                      desc=f"{NQ} questões grátis de Engenharia Mecânica com resolução comentada para concursos, e calculadoras gratuitas de engenharia (tinta, queda de tensão, peso de aço, perda de carga).",
                       body=body, active="/", jsonld=ld))
     urls.append(("/", TODAY))
 
