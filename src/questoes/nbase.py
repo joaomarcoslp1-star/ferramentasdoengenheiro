@@ -20,8 +20,8 @@ def br(v, d=None):
         pass
     return ("−" if v < 0 else "") + s
 
-def num(i, mat, ass, en, certo, distr, res, d=None, fmt=None):
-    RAW.append(dict(tipo="num", id=i, mat=mat, ass=ass, en=en, certo=certo, distr=list(distr), res=res, d=d, fmt=fmt))
+def num(i, mat, ass, en, certo, distr, res, d=None, fmt=None, alvo=None):
+    RAW.append(dict(tipo="num", id=i, mat=mat, ass=ass, en=en, certo=certo, distr=list(distr), res=res, d=d, fmt=fmt, alvo=alvo))
 
 def con(i, mat, ass, en, certo, erradas, res):
     assert len(erradas) == 4, i
@@ -64,6 +64,7 @@ def montar():
     for x in RAW:
         k = cont.get(x["mat"], 0); cont[x["mat"]] = k + 1
         alvo = (k * 3 + len(x["mat"])) % 5   # rodízio: distribui as letras dentro de cada matéria
+        if x.get("alvo") is not None: alvo = x["alvo"]   # posição fixada quando o rodízio derrubaria o distrator principal
         if x["tipo"] == "num":
             alts, g = _pos_num(x, alvo)
         else:
