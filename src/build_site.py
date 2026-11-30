@@ -99,7 +99,7 @@ for m in MATS:
     PAGES.append(dict(slug=f"simulados/{m['slug']}", kind="mat", src=f"site_src/posts/materia-{m['slug']}.html", img=f"{m['slug']}.jpg", n=int(m['n']),
         title=f"Questões de {m['mat']} para Concurso Petrobras e Transpetro ({m['n']} Questões Comentadas)", short=f"Questões de {m['mat']}",
         desc=f"{m['n']} questões inéditas de {m['mat']} no estilo Cesgranrio, com resumo do que mais cai, fórmulas, pegadinhas e resolução comentada.",
-        card=f"{m['n']} questões inéditas, resumo de fórmulas e pegadinhas da banca.", tag="Concursos", date="2026-11-26"))
+        card=f"{m['n']} questões inéditas, resumo de fórmulas e pegadinhas da banca.", tag="Concursos", date=m.get("date", "2026-11-26")))
 
 CSS = r"""
 :root{--az:#0f2742;--az2:#163d6b;--azl:#1f6feb;--la:#f28c28;--la2:#f9a24b;--tx:#1c2430;--su:#5a6575;--bo:#dde3ec;--bg:#f6f8fb}
@@ -170,7 +170,7 @@ def nav(active, lang="pt"):
     if lang == "en":
         items = [("/en/", "Home"), ("/en/calculators/", "Calculators"), ("/en/about/", "About")]
         return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
-    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/sobre/", "Sobre"), ("/contato/", "Contato")]
+    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/sobre/", "Sobre")]
     return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
 
 def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_title=None, noindex=False, lang="pt", alt=None):
@@ -199,7 +199,7 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <p style="font-size:.8rem;opacity:.8">These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer.</p>"""
     else:
         foot = f"""<p><b style="color:#fff">{SITE}</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
-<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
+<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
 <p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>"""
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}">
@@ -359,6 +359,7 @@ def build():
 <div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
 <p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
 <div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: -x["n"]))}</div>
+<p style="margin-top:10px"><a href="/resumos/"><b>Resumos em 1 página de cada matéria, para imprimir →</b></a></p>
 <h2 class="sec-t">Simulado completo</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
 <h2 class="sec-t">Exercícios resolvidos</h2><div class="grid">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
 <p style="margin-top:14px"><a href="/exercicios/"><b>Ver todos os exercícios →</b></a></p>
@@ -399,6 +400,8 @@ def build():
     urls += m.build_en(sys.modules[__name__])
     spec = importlib.util.spec_from_file_location("build_produto", f"{SRC}/produto/build_produto.py"); mp = importlib.util.module_from_spec(spec); spec.loader.exec_module(mp)
     urls += mp.build(sys.modules[__name__])
+    spec = importlib.util.spec_from_file_location("resumos_build", f"{SRC}/resumos_build.py"); mr = importlib.util.module_from_spec(spec); spec.loader.exec_module(mr)
+    urls += mr.build(sys.modules[__name__])
 
     # 404, sitemap, robots, CNAME
     open(OUT + "/404.html", "w").write(layout(path="/404.html", title="Página não encontrada", desc="Página não encontrada.", noindex=True,

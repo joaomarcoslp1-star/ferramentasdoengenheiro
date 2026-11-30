@@ -1,7 +1,9 @@
 [
  {
+  "date": "2026-11-26",
   "mat": "Termodinâmica",
   "slug": "questoes-de-termodinamica",
+  "res": "termodinamica",
   "n": 70,
   "cover": [
    "Termodinâmica",
@@ -9,8 +11,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Mecânica dos Fluidos",
   "slug": "questoes-de-mecanica-dos-fluidos",
+  "res": "mecanica-dos-fluidos",
   "n": 100,
   "cover": [
    "Mecânica dos Fluidos",
@@ -18,8 +22,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Resistência dos Materiais",
   "slug": "questoes-de-resistencia-dos-materiais",
+  "res": "resistencia-dos-materiais",
   "n": 75,
   "cover": [
    "Resistência dos Materiais",
@@ -27,8 +33,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Transferência de Calor",
   "slug": "questoes-de-transferencia-de-calor",
+  "res": "transferencia-de-calor",
   "n": 50,
   "cover": [
    "Transferência de Calor",
@@ -36,8 +44,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Elementos de Máquinas",
   "slug": "questoes-de-elementos-de-maquinas",
+  "res": "elementos-de-maquinas",
   "n": 60,
   "cover": [
    "Elementos de Máquinas",
@@ -45,8 +55,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Materiais e Tratamentos Térmicos",
   "slug": "questoes-de-materiais-e-tratamentos-termicos",
+  "res": "materiais-e-tratamentos-termicos",
   "n": 50,
   "cover": [
    "Materiais e Tratamentos",
@@ -54,8 +66,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Máquinas de Fluxo",
   "slug": "questoes-de-maquinas-de-fluxo",
+  "res": "maquinas-de-fluxo",
   "n": 50,
   "cover": [
    "Máquinas de Fluxo",
@@ -63,8 +77,10 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Vibrações",
   "slug": "questoes-de-vibracoes",
+  "res": "vibracoes",
   "n": 35,
   "cover": [
    "Vibrações",
@@ -72,12 +88,91 @@
   ]
  },
  {
+  "date": "2026-11-26",
   "mat": "Fabricação e Soldagem",
   "slug": "questoes-de-fabricacao-e-soldagem",
+  "res": "fabricacao-e-soldagem",
   "n": 40,
   "cover": [
    "Fabricação e Soldagem",
    "40 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Ciclos de Potência",
+  "slug": "questoes-de-ciclos-de-potencia",
+  "res": "ciclos-de-potencia",
+  "n": 30,
+  "cover": [
+   "Ciclos de Potência",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Motores de Combustão",
+  "slug": "questoes-de-motores-de-combustao",
+  "res": "motores-de-combustao",
+  "n": 30,
+  "cover": [
+   "Motores de Combustão",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Dinâmica",
+  "slug": "questoes-de-dinamica",
+  "res": "dinamica",
+  "n": 30,
+  "cover": [
+   "Dinâmica",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Corrosão",
+  "slug": "questoes-de-corrosao",
+  "res": "corrosao",
+  "n": 30,
+  "cover": [
+   "Corrosão",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Eletrotécnica",
+  "slug": "questoes-de-eletrotecnica",
+  "res": "eletrotecnica",
+  "n": 30,
+  "cover": [
+   "Eletrotécnica",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Estatística",
+  "slug": "questoes-de-estatistica",
+  "res": "estatistica",
+  "n": 30,
+  "cover": [
+   "Estatística",
+   "30 questões comentadas"
+  ]
+ },
+ {
+  "date": "2026-11-30",
+  "mat": "Segurança e NRs",
+  "slug": "questoes-de-seguranca-do-trabalho-e-nrs",
+  "res": "seguranca-do-trabalho-e-nrs",
+  "n": 30,
+  "cover": [
+   "Segurança e NRs",
+   "30 questões comentadas"
   ]
  }
 ]

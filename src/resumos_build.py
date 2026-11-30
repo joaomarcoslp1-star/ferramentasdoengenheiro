@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+"""Páginas "Resumo em 1 página" (/resumos/<matéria>/) e a listagem /resumos/. Chamado por build_site.py."""
+import json, sys, html
+
+CSS = r"""
+.sheet{--c:#1f6feb;--ct:#fff;border:1px solid var(--bo);border-radius:14px;overflow:hidden;background:#fff;margin:14px 0 26px;box-shadow:0 6px 24px rgba(15,39,66,.08)}
+.sheet .sh{background:var(--c);color:var(--ct);padding:14px 20px}
+.sheet .sh small{font-weight:800;letter-spacing:.8px;font-size:.72rem;opacity:.9}
+.sheet .sh b{display:block;font-size:1.45rem;line-height:1.2}
+.sheet .sh p{margin:4px 0 0;font-size:.92rem;opacity:.95}
+.sheet .sb{display:grid;grid-template-columns:1.25fr 1fr;gap:4px 22px;padding:12px 20px 6px}
+.sheet h3{font-size:.8rem;letter-spacing:.6px;text-transform:uppercase;color:var(--az);margin:10px 0 6px;border-bottom:2px solid var(--c);padding-bottom:3px}
+.sheet ul{margin:0;padding-left:1.05em;font-size:.9rem;line-height:1.45}
+.sheet li{margin:0 0 5px}
+.sheet .fx li{list-style:none;margin-left:-1.05em;background:var(--bg);border-left:3px solid var(--c);border-radius:4px;padding:4px 8px}
+.sheet .sf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--bo);padding:8px 20px;font-size:.78rem;color:var(--su)}
+.rbtn{display:inline-block;background:var(--la);color:var(--tx);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px;margin:4px 8px 4px 0;border:0;font:inherit;font-weight:700;cursor:pointer}
+.rbtn.sec{background:#fff;border:1px solid var(--bo);color:var(--az)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.rgrid a{display:block;border:1px solid var(--bo);border-left:6px solid var(--c);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--az);font-weight:700;background:#fff}
+.rgrid a span{display:block;font-weight:400;font-size:.82rem;color:var(--su)}
+@media(max-width:700px){.sheet .sb{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:9mm}
+ header.top,footer,.crumb,.noprint,.rel,ins.adsbygoogle{display:none!important}
+ body{font-size:10pt}
+ .wrap{max-width:none;padding:0}
+ .sheet{box-shadow:none;border:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet ul{font-size:10pt;line-height:1.32}
+ .sheet li{margin:0 0 3px}
+ .sheet .sb{grid-template-columns:1.25fr 1fr;padding:8px 4px 4px}
+ .sheet .sh{padding:10px 14px}
+ .sheet h3{margin:7px 0 4px}
+}
+"""
+
+def build(B):
+    sys.path.insert(0, f"{B.SRC}/questoes")
+    from resumos import RESUMOS
+    mats = {m["mat"]: m for m in json.load(open(f"{B.SRC}/posts/materias.json", encoding="utf-8"))}
+    open(B.OUT + "/assets/site.css", "a").write(CSS)
+    urls, cards = [], []
+    for mat, r in RESUMOS.items():
+        m = mats[mat]
+        path = f"/resumos/{m['res']}/"
+        ct = "#1c2430" if r.get("escuro") else "#fff"
+        li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+        sheet = (f'<div class="sheet" style="--c:{r["cor"]};--ct:{ct}">'
+                 f'<div class="sh"><small>RESUMO EM 1 PÁGINA · CONCURSOS DE ENGENHARIA MECÂNICA</small><b>{mat}</b><p>{r["intro"]}</p></div>'
+                 f'<div class="sb"><div><h3>Fórmulas para saber de cor</h3><ul class="fx">{li(r["formulas"])}</ul></div>'
+                 f'<div><h3>O que entender</h3><ul>{li(r["conceitos"])}</ul>'
+                 f'<h3>Pegadinhas da banca</h3><ul>{li(r["pegadinhas"])}</ul>'
+                 f'<h3>Valores de referência</h3><ul>{li(r["ref"])}</ul></div></div>'
+                 f'<div class="sf"><span>ferramentasdoengenheiro.com/resumos/{m["res"]}/</span><span>{m["n"]} questões de {mat} com resolução: ferramentasdoengenheiro.com/simulados/{m["slug"]}/</span></div></div>')
+        title = f"Resumo de {mat} para Concursos em 1 Página (Fórmulas e Pegadinhas)"
+        desc = f"Resumo de {mat} em 1 página para imprimir: fórmulas para decorar, conceitos, pegadinhas da banca e valores de referência para concursos de Engenharia Mecânica (Petrobras, Transpetro)."
+        body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a> › <a href="/resumos/">Resumos</a></nav>'
+                f'<h1>Resumo de {mat} em 1 página</h1>'
+                f'<p class="noprint">O essencial de {mat} para a prova numa folha só: fórmulas, conceitos, pegadinhas e valores de referência. '
+                f'Imprima ou salve em PDF e, depois, treine com as <a href="/simulados/{m["slug"]}/">{m["n"]} questões comentadas</a>.</p>'
+                f'<p class="noprint"><button class="rbtn" onclick="window.print()">Imprimir ou salvar em PDF</button>'
+                f'<a class="rbtn sec" href="/simulados/{m["slug"]}/">Treinar {m["n"]} questões de {mat}</a></p>'
+                f'{sheet}'
+                f'<section class="rel noprint"><h2 class="sec-t">Outros resumos</h2><div class="rgrid">'
+                + "".join(f'<a style="--c:{R2["cor"]}" href="/resumos/{mats[k]["res"]}/">{k}<span>{mats[k]["n"]} questões</span></a>' for k, R2 in RESUMOS.items() if k != mat)
+                + '</div></section></div>')
+        ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": title, "description": desc, "inLanguage": "pt-BR",
+               "learningResourceType": "Resumo", "educationalLevel": "Graduação e concursos", "url": B.DOMAIN + path,
+               "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": B.SITE, "url": B.DOMAIN}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Início", "item": B.DOMAIN + "/"},
+                  {"@type": "ListItem", "position": 2, "name": "Resumos", "item": B.DOMAIN + "/resumos/"},
+                  {"@type": "ListItem", "position": 3, "name": mat, "item": B.DOMAIN + path}]}]
+        B.write(path, B.layout(path=path, title=title, desc=desc, body=body, img=f"{m['slug']}.jpg", active="/resumos/", jsonld=ld))
+        urls.append((path, B.TODAY))
+        cards.append(f'<a style="--c:{r["cor"]}" href="{path}">{mat}<span>{m["n"]} questões · fórmulas e pegadinhas</span></a>')
+    intro = (f"O essencial de cada matéria de Engenharia Mecânica numa folha A4: fórmulas para saber de cor, conceitos, pegadinhas da banca e valores de referência. "
+             f"São {len(RESUMOS)} resumos gratuitos para imprimir ou salvar em PDF, cada um ligado às questões comentadas da matéria.")
+    body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a></nav><h1>Resumos de Engenharia Mecânica em 1 página</h1><p>{intro}</p>'
+            f'<div class="rgrid">{"".join(cards)}</div>'
+            f'<p class="note">Estudou o resumo? Teste na hora com as <a href="/simulados/">{B.NQ} questões comentadas</a>.</p></div>')
+    B.write("/resumos/", B.layout(path="/resumos/", title="Resumos de Engenharia Mecânica em 1 página", desc=intro, body=body, active="/resumos/"))
+    urls.append(("/resumos/", B.TODAY))
+    return urls

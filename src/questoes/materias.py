@@ -67,3 +67,25 @@ MATERIAS = {
 <h3>Pegadinhas da banca</h3>
 <ul><li>Dizer que o eletrodo de tungstênio do TIG é consumível.</li><li>Achar que o preaquecimento acelera o resfriamento (ele desacelera).</li><li>Usar o raio no lugar do diâmetro na velocidade de corte.</li></ul>"""),
 }
+
+# --- Matérias criadas em 30/11/2026: o texto da página vem do resumo em 1 página ---
+from resumos import RESUMOS as _R
+def _do_resumo(mat, extra=""):
+    r = _R[mat]
+    return (f"<p>{r['intro']} Abaixo, o essencial para a prova; a versão para imprimir está no resumo em 1 página.</p>"
+            "<h3>Fórmulas que você precisa saber de cor</h3>" + "".join(F(x) for x in r["formulas"]) +
+            "<h3>Pegadinhas da banca</h3><ul>" + "".join(f"<li>{x}</li>" for x in r["pegadinhas"]) + "</ul>" + extra)
+for _mat, _slug, _cov in [
+    ("Ciclos de Potência", "questoes-de-ciclos-de-potencia", "Ciclos de Potência"),
+    ("Motores de Combustão", "questoes-de-motores-de-combustao", "Motores de Combustão"),
+    ("Dinâmica", "questoes-de-dinamica", "Dinâmica"),
+    ("Corrosão", "questoes-de-corrosao", "Corrosão"),
+    ("Eletrotécnica", "questoes-de-eletrotecnica", "Eletrotécnica"),
+    ("Estatística", "questoes-de-estatistica", "Estatística"),
+    ("Segurança e NRs", "questoes-de-seguranca-do-trabalho-e-nrs", "Segurança e NRs")]:
+    _ex = ' <p>Para enquadrar vasos de pressão, use a <a href="/calculadoras/categoria-vaso-de-pressao-nr-13/">calculadora de categoria NR-13</a>.</p>' if _mat == "Segurança e NRs" else \
+          ' <p>Para dimensionar cabos, use a <a href="/calculadoras/queda-de-tensao/">calculadora de queda de tensão</a>.</p>' if _mat == "Eletrotécnica" else ""
+    MATERIAS[_mat] = dict(date="2026-11-30", slug=_slug, cover=(_cov, "30 questões comentadas"), resumo=_do_resumo(_mat, _ex))
+
+def res_slug(slug):
+    return slug.replace("questoes-de-", "")
