@@ -70,6 +70,14 @@ CSS = r"""
 #fde-q .fb.er{color:var(--er)}
 #fde-q .muted{color:var(--su);font-size:.8rem}
 #fde-q .resumo{border-left:5px solid var(--la)}
+#fde-q details.fold{padding:12px 16px}
+#fde-q details.fold summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+#fde-q details.fold summary::-webkit-details-marker{display:none}
+#fde-q details.fold summary:after{content:"▾";margin-left:auto;color:var(--su)}
+#fde-q details.fold[open] summary{margin-bottom:10px}
+#fde-q details.fold[open] summary:after{content:"▴"}
+#fde-q .fq.pg{display:none}
+
 @media(max-width:640px){#fde-q .kp{grid-template-columns:1fr 1fr}#fde-q .ctl{grid-template-columns:1fr}#fde-q .bar{grid-template-columns:1fr 70px;}#fde-q .bar i{grid-column:1/-1;order:3}}
 """
 
@@ -110,6 +118,7 @@ function painel(){
  // sequência de dias
  var seq=0,d=new Date(); for(;;){if(dias[d.toDateString()]){seq++;d.setDate(d.getDate()-1);}else{if(seq===0&&d.toDateString()===new Date().toDateString()){d.setDate(d.getDate()-1);if(dias[d.toDateString()])continue;}break;}}
  $('#k-res').textContent=Object.keys(dist).length+' / '+QS.length;
+ $('#k-sum').textContent=tot?Object.keys(dist).length+'/'+QS.length+' respondidas · '+pct(ac,tot)+' de acerto':'ainda sem respostas: comece pela questão 1';
  $('#k-ac').textContent=pct(ac,tot);
  $('#k-tm').textContent=tot?fmt(secs/tot):'–';
  $('#k-sq').textContent=seq+(seq===1?' dia':' dias');
@@ -131,7 +140,10 @@ function filtrar(){
   q.classList.toggle('hide',!show);});
  numerar(); topo();
 }
-function numerar(){var i=0;QS.forEach(function(q){if(!q.classList.contains('hide'))$('.n',q).textContent='Questão '+(++i);});}
+function numerar(){var i=0;QS.forEach(function(q){if(!q.classList.contains('hide'))$('.n',q).textContent='Questão '+(++i);});paginar();}
+var LIM=10;function paginar(){var i=0,bm=$('#b-mais');QS.forEach(function(q){if(prova||q.classList.contains('hide')){q.classList.remove('pg');if(!q.classList.contains('hide'))i++;return;}q.classList.toggle('pg',i>=LIM);i++;});var falta=prova?0:i-LIM;$('#mais').hidden=falta<=0;bm.textContent='Mostrar mais '+Math.min(10,falta)+' questões (faltam '+falta+')';}
+$('#b-mais').onclick=function(){LIM+=10;paginar();};
+(function(){var h=location.hash.slice(1);if(!h)return;var k=QS.map(function(q){return q.id;}).indexOf(h);if(k>=LIM)LIM=Math.ceil((k+1)/10)*10;})();
 function embaralhar(){var box=$('#qbox'),a=QS.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}a.forEach(function(q){box.appendChild(q);});QS=a;numerar();}
 sm.onchange=filtrar; $('#f-sit').onchange=filtrar;
 $('#b-emb').onclick=embaralhar;
@@ -168,7 +180,7 @@ $('#b-ini').onclick=function(){
  var n=$('#f-n').value, vis=visiveis(); QS.forEach(reabrir);
  if(n!=='todas'){embaralhar();vis=visiveis();var k=+n;vis.forEach(function(q,i){if(i>=k)q.classList.add('hide');});vis=visiveis();}
  numerar(); QS.forEach(function(q){$('.resp',q).hidden=true;});
- prova={ini:Date.now(),lim:vis.length*META,qs:vis.map(function(q){return q.id;})};
+ prova={ini:Date.now(),lim:vis.length*META,qs:vis.map(function(q){return q.id;})}; paginar();
  $('#b-fim').hidden=false; $('#resumo').hidden=true; clearInterval(tick); tick=setInterval(topo,1000); topo();
  $('#qbox').scrollIntoView({behavior:'smooth'});
 };
@@ -190,7 +202,7 @@ function topo(){
  var vis=visiveis(), resp=vis.filter(function(q){return q.dataset.done||q.dataset.ch!==undefined;}).length;
  var t=$('#topo-txt');
  if(prova){var rest=prova.lim-(Date.now()-prova.ini)/1000;t.innerHTML='Simulado · marcadas <b>'+vis.filter(function(q){return q.dataset.ch!==undefined;}).length+'/'+vis.length+'</b> · tempo restante <b>'+fmt(rest)+'</b>';if(rest<=0)$('#b-fim').click();}
- else{var ac=vis.filter(function(q){return q.dataset.ok==='1';}).length;t.innerHTML='Respondidas <b>'+resp+'/'+vis.length+'</b> · acertos nesta sessão <b>'+ac+'</b>';}
+ else{var ac=vis.filter(function(q){return q.dataset.ok==='1';}).length;var pc=vis.length?Math.round(100*resp/vis.length):0;R.querySelector('.bar-top').style.background='linear-gradient(90deg,#1d4f86 '+pc+'%,#0f2742 '+pc+'%)';t.innerHTML='Respondidas <b>'+resp+'/'+vis.length+'</b> · acertos nesta sessão <b>'+ac+'</b>';}
 }
 /* ---------- exportar / importar / zerar ---------- */
 $('#b-exp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='meu-desempenho-ferramentas-do-engenheiro.json';document.body.appendChild(a);a.click();a.remove();};
@@ -205,22 +217,23 @@ def page(sub=None):
     sub = sub or Q
     qs = "".join(render_q(x) for x in sub)
     return f"""<div id="fde-q"><style>{CSS}</style>
-<div class="card" id="painel"><h3>📊 Meu desempenho</h3>
+<details class="card fold" id="painel"><summary><b>📊 Meu desempenho</b> <span class="muted" id="k-sum"></span></summary>
 <div class="kp"><div><span>Questões respondidas</span><b id="k-res">–</b></div><div><span>Acerto geral</span><b id="k-ac">–</b></div><div><span>Tempo médio/questão</span><b id="k-tm">–</b></div><div><span>Sequência de estudo</span><b id="k-sq">–</b></div></div>
 <div class="bars" id="k-bars"></div>
 <p class="muted" id="k-dica"></p>
 <div class="btns"><button type="button" class="b" id="b-err">Refazer as que errei</button><button type="button" class="b" id="b-exp">Exportar progresso</button><button type="button" class="b" id="b-imp">Importar progresso</button><button type="button" class="b" id="b-zer">Zerar histórico</button><input type="file" id="f-imp" accept=".json,application/json" hidden></div>
-<p class="muted">Seu histórico fica salvo só neste navegador, sem cadastro. Para continuar em outro aparelho, use Exportar e Importar.</p></div>
-<div class="card"><h3>⚙️ Como você quer estudar?</h3>
+<p class="muted">Seu histórico fica salvo só neste navegador, sem cadastro. Para continuar em outro aparelho, use Exportar e Importar.</p></details>
+<details class="card fold"><summary><b>⚙️ Filtros e simulado cronometrado</b> <span class="muted">matéria, só as que errei, embaralhar, modo prova</span></summary>
 <div class="ctl"><label>Matéria<select id="f-mat"><option value="">Todas as matérias ({len(sub)})</option></select></label>
 <label>Questões<select id="f-sit"><option value="">Todas</option><option value="nao">Não respondidas</option><option value="err">Que errei por último</option></select></label>
 <label>Modo<select id="f-modo"><option value="estudo">Estudo (corrige na hora)</option><option value="prova">Simulado cronometrado</option></select></label></div>
 <div id="prova-cfg" hidden><div class="ctl"><label>Nº de questões<select id="f-n"><option value="10">10 sorteadas (34 min)</option><option value="20">20 sorteadas (1h09)</option><option value="35">35 sorteadas (2h)</option><option value="todas">Todas as filtradas</option></select></label></div>
 <p class="muted">Tempo de prova da Cesgranrio: cerca de 3min26s por questão (70 questões em 4 horas). A correção sai só no final, como na prova.</p></div>
-<div class="btns"><button type="button" class="b" id="b-emb">🔀 Embaralhar</button><button type="button" class="b" id="b-reset-q">Limpar respostas da tela</button><button type="button" class="b lar" id="b-ini" style="display:none"></button></div></div>
+<div class="btns"><button type="button" class="b" id="b-emb">🔀 Embaralhar</button><button type="button" class="b" id="b-reset-q">Limpar respostas da tela</button><button type="button" class="b lar" id="b-ini" style="display:none"></button></div></details>
 <div class="bar-top"><span id="topo-txt"></span><span><button type="button" class="b lar" id="b-fim" hidden>Finalizar e corrigir</button></span></div>
 <div class="card resumo" id="resumo" hidden></div>
 <div id="qbox">{qs}</div>
+<div id="mais" style="text-align:center;margin:4px 0 18px"><button type="button" class="b lar" id="b-mais" style="padding:12px 20px;font-size:1rem">Mostrar mais 10 questões</button></div>
 <script>{JS}</script>
 <script>(function(){{var m=document.getElementById('f-modo'),b=document.getElementById('b-ini');function u(){{b.style.display=m.value==='prova'?'':'none';b.textContent='▶ Iniciar simulado';}}m.addEventListener('change',u);u();}})();</script>
 </div>"""

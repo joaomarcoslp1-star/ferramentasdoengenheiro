@@ -142,18 +142,22 @@ a.card div{padding:12px 14px 16px}
 a.card small{color:var(--la);font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
 a.card b{display:block;font-size:1.02rem;line-height:1.3;margin:3px 0 6px;color:var(--az)}
 a.card p{margin:0;font-size:.88rem;color:var(--su);line-height:1.45}
-.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0 8px}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin:14px 0 8px}
 .mats a{display:flex;align-items:center;gap:12px;border:1px solid var(--bo);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--az);background:#fff;font-weight:700;font-size:.95rem;line-height:1.25;transition:transform .15s,box-shadow .15s}
 .mats a:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,39,66,.12)}
 .mats b{font-size:1.5rem;color:var(--la);min-width:40px}
-@media(max-width:520px){.mats a{padding:10px;gap:8px;font-size:.85rem}.mats b{font-size:1.25rem;min-width:30px}}
+@media(max-width:520px){.mats{grid-template-columns:1fr 1fr}.mats a{padding:10px;gap:8px;font-size:.85rem}.mats b{font-size:1.25rem;min-width:30px}}
 .note{background:var(--bg);border-left:4px solid var(--la);border-radius:8px;padding:12px 16px;font-size:.92rem}
 .rel{margin:40px 0 10px}
 footer{background:var(--az);color:#c9d6e6;margin-top:50px;padding:28px 0;font-size:.88rem}
 footer a{color:#fff;text-decoration:none;margin-right:14px;display:inline-block}
 footer p{margin:8px 0}
 body #fde-q .bar-top{top:68px}
-@media(max-width:640px){.top{position:static}body #fde-q .bar-top{top:0}.top .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav{margin-left:0;width:100%}.nav a{padding:6px 8px;font-size:.86rem}}
+
+.mt{display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;width:42px;height:38px;padding:0;font:inherit;font-weight:700;font-size:1.2rem;line-height:1;cursor:pointer;flex:none}
+@media(max-width:640px){.top{position:static}body #fde-q .bar-top{top:0}.top .wrap{flex-wrap:wrap;gap:10px;padding-top:8px;padding-bottom:8px;min-height:56px}.brand{font-size:.95rem;gap:8px}.brand img{width:32px;height:32px}.mt{display:block}.nav{display:none;margin-left:0;width:100%;flex-direction:column;gap:2px;padding:4px 0 6px}.top.open .nav{display:flex}.nav a{padding:10px 10px;font-size:1rem}.nav a.lang{align-self:flex-start;margin-top:4px}
+.grid.compact{gap:10px}.grid.compact a.card{display:grid;grid-template-columns:110px 1fr;align-items:stretch}.grid.compact a.card img{height:100%;aspect-ratio:auto;min-height:84px}.grid.compact a.card>div{padding:10px 12px}.grid.compact a.card p{display:none}.grid.compact a.card b{margin:2px 0 0;font-size:.95rem}
+.cover.mat{display:none}}
 """
 
 import json as _json
@@ -165,6 +169,10 @@ for _e in _json.load(open(ROOT + "/site_src/exer/exercicios.json", encoding="utf
               f"{_e['titulo']}. Exercício de {_e['materia']} resolvido passo a passo, com figura, vídeo e calculadora para conferir."),
         card=("Questão estilo banca com resolução comentada e a pegadinha." if _c else "Resolvido passo a passo, com vídeo de 40 segundos."),
         tag=("Concursos · " if _c else "Faculdade · ") + _e["materia"], date="2026-11-27"))
+
+ORDEM = ["Termodinâmica", "Mecânica dos Fluidos", "Resistência dos Materiais", "Transferência de Calor", "Máquinas de Fluxo", "Elementos de Máquinas",
+         "Materiais e Tratamentos Térmicos", "Fabricação e Soldagem", "Ciclos de Potência", "Motores de Combustão", "Dinâmica", "Vibrações",
+         "Corrosão", "Eletrotécnica", "Estatística", "Segurança e NRs"]
 
 def nav(active, lang="pt"):
     if lang == "en":
@@ -232,7 +240,7 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 {ld}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="{home}"><img src="/img/logo-192.png" alt="" width="36" height="36">{brand}</a><nav class="nav" aria-label="{'Main menu' if lang == 'en' else 'Menu principal'}">{nav(active, lang)}{sw}</nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="{home}"><img src="/img/logo-192.png" alt="" width="36" height="36">{brand}</a><button class="mt" type="button" aria-expanded="false" aria-controls="menu" onclick="var h=this.closest('.top');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'));this.textContent=h.classList.contains('open')?'✕':'☰'" aria-label="Menu">☰</button><nav id="menu" class="nav" aria-label="{'Main menu' if lang == 'en' else 'Menu principal'}">{nav(active, lang)}{sw}</nav></div></header>
 <main>{body}</main>
 <footer><div class="wrap">
 {foot}
@@ -305,7 +313,7 @@ def build():
             extra += '<section class="rel"><h2 class="sec-t">Estude por matéria</h2><p>' + " · ".join(f'<a href="/{x["slug"]}/">{x["short"].replace("Questões de ","")}</a>' for x in mats) + '</p></section>'
         body = (f'<div class="wrap"><nav class="crumb" aria-label="Você está em"><a href="/">Início</a> › <a href="{sec[0]}">{sec[1]}</a></nav>'
                 f'<article><h1>{p["title"]}</h1><div class="meta">Publicado em {fmt_date(p["date"])} · {p["tag"]}</div>'
-                f'<img class="cover" src="/img/{p["img"]}" alt="{html.escape(p["title"])}" width="1200" height="630" fetchpriority="high">'
+                f'<img class="cover{" mat" if p["kind"] == "mat" else ""}" src="/img/{p["img"]}" alt="{html.escape(p["title"])}" width="1200" height="630" fetchpriority="high">'
                 f'{body_post}</article>{extra}'
                 f'<section class="rel"><h2 class="sec-t">Veja também</h2><div class="grid">{"".join(card(x) for x in rel)}</div></section></div>')
         ld = [
@@ -358,12 +366,12 @@ def build():
 <a class="btn" href="/simulados/">Treinar {NQ} questões</a><a class="btn sec" href="/calculadoras/">Ver calculadoras</a></div></section>
 <div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
 <p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
-<div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: -x["n"]))}</div>
+<div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: ORDEM.index(x["short"].replace("Questões de ", "")) if x["short"].replace("Questões de ", "") in ORDEM else 99))}</div>
 <p style="margin-top:10px"><a href="/resumos/"><b>Resumos em 1 página de cada matéria, para imprimir →</b></a></p>
 <h2 class="sec-t">Simulado completo</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
-<h2 class="sec-t">Exercícios resolvidos</h2><div class="grid">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
+<h2 class="sec-t">Exercícios resolvidos</h2><div class="grid compact">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
 <p style="margin-top:14px"><a href="/exercicios/"><b>Ver todos os exercícios →</b></a></p>
-<h2 class="sec-t">Calculadoras</h2><div class="grid">{"".join(card(x) for x in calcs)}</div>
+<h2 class="sec-t">Calculadoras</h2><div class="grid compact">{"".join(card(x) for x in calcs)}</div>
 <h2 class="sec-t">Por que usar</h2>
 <p class="note"><b>Fórmula aberta e norma citada.</b> Toda ferramenta mostra o método, as unidades e um exemplo resolvido, para você conferir o resultado. Os valores digitados ficam só no seu navegador.</p></div>"""
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/", "inLanguage": "pt-BR"},

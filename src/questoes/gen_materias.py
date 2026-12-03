@@ -14,14 +14,15 @@ for mat, m in MATERIAS.items():
     rs = res_slug(m["slug"])
     outros = " · ".join(f'<a href="/simulados/{o["slug"]}/">{k}</a>' for k, o in MATERIAS.items() if k != mat)
     top = f"""<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#1c2430;max-width:860px;margin:0 auto">
-<p>Treine <b>{mat}</b> com <b>{n} questões inéditas</b> no estilo da Cesgranrio, a banca dos concursos de Engenharia Mecânica da <b>Petrobras</b> e da <b>Transpetro</b>. Antes das questões, veja o resumo do que mais cai, as fórmulas essenciais e as pegadinhas mais comuns. Depois, responda no modo estudo ou cronometrado e acompanhe seu desempenho.</p>
-<p style="font-size:.85rem;color:#5a6575;background:#f6f8fb;border-left:4px solid #f28c28;padding:10px 14px;border-radius:6px">Questões inéditas, elaboradas pelo Ferramentas do Engenheiro para treino. Não são questões oficiais e não têm vínculo com a Cesgranrio, a Petrobras ou a Transpetro.</p>
-<p><a href="/resumos/{res_slug(m['slug'])}/" style="display:inline-block;background:#0f2742;color:#fff;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px">Resumo de {mat} em 1 página (para imprimir) →</a></p>
-<h2>O que mais cai de {mat}</h2>
-{m["resumo"]}
+<p>Treine <b>{mat}</b> com <b>{n} questões inéditas</b> no estilo da Cesgranrio (Petrobras e Transpetro), com resolução comentada. Modo estudo ou cronometrado, sem cadastro.</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><a href="#qbox" style="display:inline-block;background:#f28c28;color:#1c2430;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:10px">▶ Começar as questões</a><a href="/resumos/{rs}/" style="display:inline-block;background:#0f2742;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px">Resumo em 1 página</a><a href="#o-que-cai" style="display:inline-block;border:1px solid #c4ccd8;color:#0f2742;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px">O que mais cai</a></p>
+<p style="font-size:.8rem;color:#5a6575;margin:0 0 14px">Questões inéditas, elaboradas pelo Ferramentas do Engenheiro para treino. Não são oficiais e não têm vínculo com a Cesgranrio, a Petrobras ou a Transpetro.</p>
 <h2>{n} questões de {mat} com resolução</h2>
 """
     bottom = f"""
+<h2 id="o-que-cai">O que mais cai de {mat}</h2>
+{m["resumo"]}
+<p><a href="/resumos/{rs}/"><b>Baixe o resumo de {mat} em 1 página, para imprimir →</b></a></p>
 <h2>Continue treinando</h2>
 <p>Quer o simulado completo, com as 70 questões de todas as matérias e o tempo de prova? Faça o <a href="{FULL}"><b>simulado de Engenharia Mecânica Petrobras e Transpetro</b></a>. Seu desempenho é somado entre todas as páginas de questões do site.</p>
 <p><b>Outras matérias:</b> {outros}.</p>
