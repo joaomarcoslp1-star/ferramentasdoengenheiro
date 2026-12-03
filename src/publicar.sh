@@ -17,8 +17,8 @@ if [ "$1" = "--preparar" ]; then
 fi
 cd /home/claude && python3 $S/build_site.py > /tmp/build.log && tail -1 /tmp/build.log
 cd $R
-rm -rf /tmp/ig_keep && cp -r docs/ig /tmp/ig_keep
-rm -rf docs && cp -r /home/claude/site docs && cp -r /tmp/ig_keep docs/ig
+rm -rf /tmp/ig_keep /tmp/vid_keep /tmp/tmp_keep && cp -r docs/ig /tmp/ig_keep && (cp -r docs/videos /tmp/vid_keep 2>/dev/null || true) && (cp -r docs/tmp /tmp/tmp_keep 2>/dev/null || true)
+rm -rf docs && cp -r /home/claude/site docs && cp -r /tmp/ig_keep docs/ig && ([ -d /tmp/vid_keep ] && cp -r /tmp/vid_keep docs/videos || true) && ([ -d /tmp/tmp_keep ] && cp -r /tmp/tmp_keep docs/tmp || true)
 # fontes (sem as imagens, que já ficam em docs/img)
 rm -rf src && cp -r $S src && rm -rf src/img src/questoes/simulado_tool.html && find src -name __pycache__ -prune -exec rm -rf {} +
 git add -A

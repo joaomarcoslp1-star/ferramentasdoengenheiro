@@ -89,3 +89,12 @@ for _mat, _slug, _cov in [
 
 def res_slug(slug):
     return slug.replace("questoes-de-", "")
+
+# --- Vídeos de cada matéria (arquivos em docs/videos/ do repositório, fora do gerador) ---
+VIDEOS = {
+    "Mecânica dos Fluidos": [
+        ("navier-stokes", "Como funciona: Navier-Stokes"),
+        ("bernoulli", "Cai na prova: Bernoulli"),
+        ("manometro-em-u", "Resolvendo: manômetro em U"),
+    ],
+}

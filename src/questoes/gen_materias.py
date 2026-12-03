@@ -3,7 +3,7 @@ import sys, io, contextlib
 with contextlib.redirect_stderr(io.StringIO()):
     import build
 from build import Q, page
-from materias import MATERIAS, res_slug
+from materias import MATERIAS, res_slug, VIDEOS
 OUT = "/home/claude/site_src/posts"
 import os; os.makedirs(OUT, exist_ok=True)
 FULL = "/simulados/engenharia-mecanica-petrobras/"
@@ -19,7 +19,15 @@ for mat, m in MATERIAS.items():
 <p style="font-size:.8rem;color:#5a6575;margin:0 0 14px">Questões inéditas, elaboradas pelo Ferramentas do Engenheiro para treino. Não são oficiais e não têm vínculo com a Cesgranrio, a Petrobras ou a Transpetro.</p>
 <h2>{n} questões de {mat} com resolução</h2>
 """
+    vids = ""
+    if VIDEOS.get(mat):
+        vids = (f'<h2 id="videos">Vídeos de {mat}</h2><p>A teoria por trás das questões, em vídeos curtos com uma questão de prova no final.</p>'
+                '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:10px 0 6px">'
+                + "".join(f'<figure style="margin:0"><video controls preload="none" playsinline poster="/videos/{v}.jpg" style="width:100%;aspect-ratio:4/5;border-radius:12px;background:#0f2742;display:block"><source src="/videos/{v}.mp4" type="video/mp4"></video>'
+                          f'<figcaption style="font-size:.85rem;font-weight:700;color:#0f2742;margin-top:6px">{t}</figcaption></figure>' for v, t in VIDEOS[mat])
+                + '</div>')
     bottom = f"""
+{vids}
 <h2 id="o-que-cai">O que mais cai de {mat}</h2>
 {m["resumo"]}
 <p><a href="/resumos/{rs}/"><b>Baixe o resumo de {mat} em 1 página, para imprimir →</b></a></p>
