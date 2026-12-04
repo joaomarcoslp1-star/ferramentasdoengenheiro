@@ -383,6 +383,16 @@ def build():
 
     # Páginas institucionais
     sobre = clean_post(open(f"{ROOT}/pg-sobre.html", encoding="utf-8").read())
+    sobre += f"""<div style="max-width:860px;margin:0 auto">
+<h2>Quem faz</h2>
+<p>O Ferramentas do Engenheiro é feito por <b>João Marcos, engenheiro mecânico</b>. O site começou com as calculadoras do dia a dia e hoje reúne também {NQ} questões inéditas para concursos de Engenharia Mecânica, resumos com fórmulas e figuras e vídeos que explicam a teoria por trás das questões.</p>
+<h2>Como as questões são feitas</h2>
+<ul>
+<li><b>Inéditas.</b> Todas as questões são escritas para o site, no estilo das provas da Cesgranrio. Nenhuma é cópia de prova oficial.</li>
+<li><b>Contas conferidas.</b> Em toda questão numérica, a resposta é calculada em código, com as unidades, antes de entrar no site. As alternativas erradas vêm dos erros mais comuns (unidade trocada, raio no lugar do diâmetro, fórmula da situação errada).</li>
+<li><b>Resolução comentada.</b> Cada questão explica o caminho e aponta a pegadinha.</li>
+<li><b>Correções.</b> Se achar um erro, mande o código da questão pela página de <a href="/contato/">contato</a>. A correção entra assim que conferida.</li>
+</ul></div>"""
     priv = clean_post(open(f"{ROOT}/pg-privacidade.html", encoding="utf-8").read())
     priv = (priv.replace("o blog Ferramentas do Engenheiro (ferramentasdoengenheiro.blogspot.com)", "o site Ferramentas do Engenheiro (ferramentasdoengenheiro.com)")
                 .replace("coletados de forma automática pela plataforma Blogger e por ferramentas de estatística do Google", "coletados de forma automática pela hospedagem do site e por ferramentas de estatística do Google")
