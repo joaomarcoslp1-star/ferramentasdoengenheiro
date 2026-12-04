@@ -101,7 +101,7 @@ def build(B):
                  f'<h3>Valores de referência</h3><ul>{li(r["ref"])}</ul></div></div>'
                  f'<div class="sf"><span>ferramentasdoengenheiro.com/resumos/{m["res"]}/</span><span>{m["n"]} questões de {mat} com resolução: ferramentasdoengenheiro.com/simulados/{m["slug"]}/</span></div></div>')
         title = f"Resumo de {mat} para Concursos (Fórmulas, Figuras e Pegadinhas)" if mat in RV2 else f"Resumo de {mat} para Concursos em 1 Página (Fórmulas e Pegadinhas)"
-        desc = (f"Resumo de {mat} para concursos: fórmulas escritas como na prova, figuras explicativas, pegadinhas da banca e valores de referência" if mat in RV2 else f"Resumo de {mat} em 1 página para imprimir: fórmulas para decorar, conceitos, pegadinhas da banca e valores de referência") para concursos de Engenharia Mecânica (Petrobras, Transpetro)."
+        desc = (f"Resumo de {mat} para concursos: fórmulas escritas como na prova, figuras explicativas, pegadinhas da banca e valores de referência" if mat in RV2 else f"Resumo de {mat} em 1 página para imprimir: fórmulas para decorar, conceitos, pegadinhas da banca e valores de referência") + " para concursos de Engenharia Mecânica (Petrobras, Transpetro)."
         body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a> › <a href="/resumos/">Resumos</a></nav>'
                 + (f'<h1>Resumo de {mat} para concursos</h1><p class="noprint">O essencial de {mat} para a prova: as fórmulas escritas como na prova, figuras que explicam cada ideia, pegadinhas e valores de referência. '
                    if mat in RV2 else f'<h1>Resumo de {mat} em 1 página</h1><p class="noprint">O essencial de {mat} para a prova numa folha só: fórmulas, conceitos, pegadinhas e valores de referência. ') +

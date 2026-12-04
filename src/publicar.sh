@@ -15,7 +15,10 @@ if [ "$1" = "--preparar" ]; then
   cp $S/capa-simulado.svg /home/claude/
   echo "ambiente pronto em $S"; exit 0
 fi
-cd /home/claude && python3 $S/build_site.py > /tmp/build.log && tail -1 /tmp/build.log
+cd /home/claude
+python3 $S/build_site.py > /tmp/build.log 2>&1 || { tail -5 /tmp/build.log; echo "BUILD FALHOU: nada publicado"; exit 1; }
+tail -1 /tmp/build.log
+[ -f /home/claude/site/CNAME ] && [ -f /home/claude/site/index.html ] || { echo "site incompleto: nada publicado"; exit 1; }
 cd $R
 rm -rf /tmp/ig_keep /tmp/vid_keep /tmp/tmp_keep && cp -r docs/ig /tmp/ig_keep && (cp -r docs/videos /tmp/vid_keep 2>/dev/null || true) && (cp -r docs/tmp /tmp/tmp_keep 2>/dev/null || true)
 rm -rf docs && cp -r /home/claude/site docs && cp -r /tmp/ig_keep docs/ig && ([ -d /tmp/vid_keep ] && cp -r /tmp/vid_keep docs/videos || true) && ([ -d /tmp/tmp_keep ] && cp -r /tmp/tmp_keep docs/tmp || true)
