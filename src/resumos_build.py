@@ -24,7 +24,7 @@ CSS = r"""
 .sheet .sec2{padding:6px 20px 10px}
 .fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .fxc{border:1px solid var(--bo);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px 9px;background:#fff;break-inside:avoid}
-.fxc.wide{grid-column:span 2}@media(max-width:620px){.fxc.wide{grid-column:auto}}
+.fxc.wide{grid-column:span 2}@media(max-width:620px){.fxc.wide{grid-column:auto}.fxc.wide .f{font-size:.92rem}}
 .fxc .n{font-weight:800;font-size:.8rem;color:var(--az)}
 .fxc .f{font-size:1.2rem;text-align:center;padding:2px 0;overflow-x:auto;overflow-y:hidden}.fxc .f .katex-display{margin:.35em 0}
 .fxc .o{font-size:.8rem;color:var(--su);line-height:1.35}
@@ -101,7 +101,7 @@ def build(B):
                  f'<h3>Valores de referência</h3><ul>{li(r["ref"])}</ul></div></div>'
                  f'<div class="sf"><span>ferramentasdoengenheiro.com/resumos/{m["res"]}/</span><span>{m["n"]} questões de {mat} com resolução: ferramentasdoengenheiro.com/simulados/{m["slug"]}/</span></div></div>')
         title = f"Resumo de {mat} para Concursos (Fórmulas, Figuras e Pegadinhas)" if mat in RV2 else f"Resumo de {mat} para Concursos em 1 Página (Fórmulas e Pegadinhas)"
-        desc = f"Resumo de {mat} em 1 página para imprimir: fórmulas para decorar, conceitos, pegadinhas da banca e valores de referência para concursos de Engenharia Mecânica (Petrobras, Transpetro)."
+        desc = (f"Resumo de {mat} para concursos: fórmulas escritas como na prova, figuras explicativas, pegadinhas da banca e valores de referência" if mat in RV2 else f"Resumo de {mat} em 1 página para imprimir: fórmulas para decorar, conceitos, pegadinhas da banca e valores de referência") para concursos de Engenharia Mecânica (Petrobras, Transpetro)."
         body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a> › <a href="/resumos/">Resumos</a></nav>'
                 + (f'<h1>Resumo de {mat} para concursos</h1><p class="noprint">O essencial de {mat} para a prova: as fórmulas escritas como na prova, figuras que explicam cada ideia, pegadinhas e valores de referência. '
                    if mat in RV2 else f'<h1>Resumo de {mat} em 1 página</h1><p class="noprint">O essencial de {mat} para a prova numa folha só: fórmulas, conceitos, pegadinhas e valores de referência. ') +
@@ -121,12 +121,12 @@ def build(B):
                   {"@type": "ListItem", "position": 3, "name": mat, "item": B.DOMAIN + path}]}]
         B.write(path, B.layout(path=path, title=title, desc=desc, body=body, img=f"{m['slug']}.jpg", active="/resumos/", jsonld=ld))
         urls.append((path, B.TODAY))
-        cards.append(f'<a style="--c:{r["cor"]}" href="{path}">{mat}<span>{m["n"]} questões · fórmulas e pegadinhas</span></a>')
-    intro = (f"O essencial de cada matéria de Engenharia Mecânica numa folha A4: fórmulas para saber de cor, conceitos, pegadinhas da banca e valores de referência. "
+        cards.append(f'<a style="--c:{r["cor"]}" href="{path}">{mat}<span>{m["n"]} questões · fórmulas e figuras</span></a>')
+    intro = (f"O essencial de cada matéria de Engenharia Mecânica: fórmulas escritas como na prova, figuras que explicam cada ideia, pegadinhas da banca e valores de referência. "
              f"São {len(RESUMOS)} resumos gratuitos para imprimir ou salvar em PDF, cada um ligado às questões comentadas da matéria.")
-    body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a></nav><h1>Resumos de Engenharia Mecânica em 1 página</h1><p>{intro}</p>'
+    body = (f'<div class="wrap"><nav class="crumb"><a href="/">Início</a></nav><h1>Resumos de Engenharia Mecânica para concursos</h1><p>{intro}</p>'
             f'<div class="rgrid">{"".join(cards)}</div>'
             f'<p class="note">Estudou o resumo? Teste na hora com as <a href="/simulados/">{B.NQ} questões comentadas</a>.</p></div>')
-    B.write("/resumos/", B.layout(path="/resumos/", title="Resumos de Engenharia Mecânica em 1 página", desc=intro, body=body, active="/resumos/"))
+    B.write("/resumos/", B.layout(path="/resumos/", title="Resumos de Engenharia Mecânica para Concursos (Fórmulas e Figuras)", desc=intro, body=body, active="/resumos/"))
     urls.append(("/resumos/", B.TODAY))
     return urls

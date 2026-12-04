@@ -147,3 +147,5 @@ from rv2_lote2 import L2
 RV2.update(L2)
 from rv2_lote3 import L3
 RV2.update(L3)
+from rv2_lote4 import L4
+RV2.update(L4)

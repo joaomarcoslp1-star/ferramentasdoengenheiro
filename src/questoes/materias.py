@@ -72,7 +72,7 @@ MATERIAS = {
 from resumos import RESUMOS as _R
 def _do_resumo(mat, extra=""):
     r = _R[mat]
-    return (f"<p>{r['intro']} Abaixo, o essencial para a prova; a versão para imprimir está no resumo em 1 página.</p>"
+    return (f"<p>{r['intro']} Abaixo, o essencial para a prova; o resumo completo, com fórmulas e figuras, está na página de resumo.</p>"
             "<h3>Fórmulas que você precisa saber de cor</h3>" + "".join(F(x) for x in r["formulas"]) +
             "<h3>Pegadinhas da banca</h3><ul>" + "".join(f"<li>{x}</li>" for x in r["pegadinhas"]) + "</ul>" + extra)
 for _mat, _slug, _cov in [

@@ -367,7 +367,7 @@ def build():
 <div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
 <p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
 <div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: ORDEM.index(x["short"].replace("Questões de ", "")) if x["short"].replace("Questões de ", "") in ORDEM else 99))}</div>
-<p style="margin-top:10px"><a href="/resumos/"><b>Resumos em 1 página de cada matéria, para imprimir →</b></a></p>
+<p style="margin-top:10px"><a href="/resumos/"><b>Resumos de cada matéria, com fórmulas e figuras →</b></a></p>
 <h2 class="sec-t">Simulado completo</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
 <h2 class="sec-t">Exercícios resolvidos</h2><div class="grid compact">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
 <p style="margin-top:14px"><a href="/exercicios/"><b>Ver todos os exercícios →</b></a></p>
