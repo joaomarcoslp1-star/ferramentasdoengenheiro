@@ -97,4 +97,9 @@ VIDEOS = {
         ("bernoulli", "Cai na prova: Bernoulli"),
         ("manometro-em-u", "Resolvendo: manômetro em U"),
     ],
+    "Termodinâmica": [
+        ("entropia", "Como funciona: entropia"),
+        ("fechado-x-aberto", "Cai na prova: sistema fechado × aberto"),
+        ("cop-geladeira-bomba-de-calor", "Resolvendo: COP da geladeira × bomba de calor"),
+    ],
 }
