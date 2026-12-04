@@ -178,7 +178,7 @@ def nav(active, lang="pt"):
     if lang == "en":
         items = [("/en/", "Home"), ("/en/calculators/", "Calculators"), ("/en/about/", "About")]
         return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
-    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/sobre/", "Sobre")]
+    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/busca/", "Buscar"), ("/sobre/", "Sobre")]
     return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
 
 def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_title=None, noindex=False, lang="pt", alt=None):
@@ -207,7 +207,7 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <p style="font-size:.8rem;opacity:.8">These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer.</p>"""
     else:
         foot = f"""<p><b style="color:#fff">{SITE}</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
-<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
+<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
 <p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>"""
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}">
@@ -397,9 +397,46 @@ def build():
 <h2>Ao relatar um erro, informe</h2>
 <ul><li>o link da ferramenta ou o código da questão (por exemplo, MEC-T01);</li><li>os valores que você digitou;</li><li>o resultado que apareceu e o que você esperava, com a fonte (norma, catálogo ou tabela), se tiver.</li></ul>
 <p>Respondemos assim que possível, normalmente em alguns dias úteis.</p></div>"""
+    termos = """<div style="max-width:860px;margin:0 auto">
+<p>Ao usar o Ferramentas do Engenheiro (ferramentasdoengenheiro.com) você concorda com estes termos. Eles valem para as calculadoras, os simulados, as questões, os resumos e os vídeos do site.</p>
+<h2>Uso do conteúdo</h2>
+<p>O conteúdo é gratuito para estudo pessoal. Você pode compartilhar links das páginas à vontade. Não é permitido copiar as questões, as resoluções, os resumos ou as figuras para revender, nem publicá-los em outro site ou material sem autorização.</p>
+<h2>Questões e simulados</h2>
+<p>As questões são inéditas, elaboradas pelo Ferramentas do Engenheiro para treino, no estilo das provas da Cesgranrio. Elas não são oficiais e o site não tem vínculo com a Cesgranrio, a Petrobras, a Transpetro ou qualquer banca ou empresa. Nomes de concursos e empresas aparecem apenas para indicar o tipo de prova.</p>
+<h2>Calculadoras e resultados</h2>
+<p>As calculadoras e as resoluções são conferidas com cuidado, mas servem para estudo e estimativas. Em projetos reais, confira os resultados com as normas técnicas, os catálogos dos fabricantes e um profissional habilitado. O Ferramentas do Engenheiro não se responsabiliza por decisões tomadas apenas com base no site.</p>
+<h2>Erros e correções</h2>
+<p>Se encontrar um erro, avise pela página de <a href="/contato/">contato</a>, informando o código da questão ou o link da ferramenta. Corrigimos assim que possível.</p>
+<h2>Produtos pagos</h2>
+<p>Produtos digitais vendidos pelo site são processados pela Hotmart, que cuida do pagamento, do acesso e do reembolso, conforme as condições mostradas na página de compra.</p>
+<h2>Publicidade e privacidade</h2>
+<p>O site pode exibir anúncios do Google e usa ferramentas de estatística. Veja como tratamos dados e cookies na <a href="/privacidade/">Política de Privacidade</a>.</p>
+<h2>Mudanças</h2>
+<p>Estes termos podem ser atualizados. A versão em vigor é sempre a publicada nesta página.</p>
+<p style="color:#5a6575;font-size:.9rem">Última atualização: 4 de dezembro de 2026.</p></div>"""
+    busca = """<div style="max-width:860px;margin:0 auto">
+<p>Procure entre todas as questões do site pelo assunto, por uma palavra do enunciado ou pelo código (por exemplo, NPSH, Mohr, Rankine, MEC-T01).</p>
+<input id="q" type="search" placeholder="Digite um assunto: NPSH, flambagem, entropia..." autocomplete="off" style="width:100%;font-size:1.05rem;padding:14px 16px;border:2px solid #0f2742;border-radius:12px;margin:6px 0 4px">
+<p id="info" style="color:#5a6575;font-size:.9rem;margin:6px 0 12px"></p>
+<div id="res"></div></div>
+<script>
+(function(){var D=[],q=document.getElementById('q'),R=document.getElementById('res'),I=document.getElementById('info');
+var n=function(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+var e=function(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+function go(){var t=n(q.value).trim();if(t.length<2){R.innerHTML='';I.textContent=D.length?D.length+' questões para pesquisar.':'';return}
+var ws=t.split(/\s+/),out=[];for(var k=0;k<D.length;k++){var x=D[k],h=x._h;var ok=true,sc=0;for(var j=0;j<ws.length;j++){var p=h.indexOf(ws[j]);if(p<0){ok=false;break}sc+=(x._a.indexOf(ws[j])>=0?3:0)+(x._i.indexOf(ws[j])>=0?5:0)+1}if(ok)out.push([sc,x])}
+out.sort(function(a,b){return b[0]-a[0]});I.textContent=out.length+(out.length==1?' questão encontrada':' questões encontradas')+(out.length>40?' (mostrando 40)':'');
+R.innerHTML=out.slice(0,40).map(function(o){var x=o[1];return '<a href="'+x.u+'" style="display:block;text-decoration:none;color:#1c2430;border:1px solid #dde3ea;border-radius:12px;padding:12px 14px;margin:0 0 10px"><b style="color:#0f2742">'+e(x.a||x.m)+'</b> <span style="color:#5a6575;font-size:.85rem">· '+e(x.m)+' · '+x.i+'</span><br><span style="font-size:.95rem">'+e(x.e)+(x.e.length>=220?'…':'')+'</span></a>'}).join('')}
+fetch('/busca/index.json').then(function(r){return r.json()}).then(function(d){D=d;for(var k=0;k<D.length;k++){var x=D[k];x._a=n(x.a);x._i=n(x.i);x._h=n(x.a+' '+x.m+' '+x.e+' '+x.i)}var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;go()});
+q.addEventListener('input',go);})();
+</script>"""
+    os.makedirs(OUT + "/busca", exist_ok=True)
+    shutil.copy(f"{SRC}/posts/busca.json", OUT + "/busca/index.json")
     for path, h, d, b in [("/sobre/", "Sobre o Ferramentas do Engenheiro", "Quem somos e como as calculadoras e os simulados do Ferramentas do Engenheiro são feitos.", sobre),
                           ("/contato/", "Contato", "Fale com o Ferramentas do Engenheiro: sugestões de calculadoras, correções e parcerias.", contato),
-                          ("/privacidade/", "Política de Privacidade", "Como o Ferramentas do Engenheiro trata dados, cookies e publicidade, de acordo com a LGPD.", priv)]:
+                          ("/privacidade/", "Política de Privacidade", "Como o Ferramentas do Engenheiro trata dados, cookies e publicidade, de acordo com a LGPD.", priv),
+                          ("/termos/", "Termos de Uso", "Termos de uso do Ferramentas do Engenheiro: uso do conteúdo, questões inéditas, calculadoras e produtos.", termos),
+                          ("/busca/", "Buscar questões", "Busque entre todas as questões de Engenharia Mecânica do site por assunto, palavra do enunciado ou código.", busca)]:
         write(path, layout(path=path, title=h, desc=d, body=f'<div class="wrap"><nav class="crumb"><a href="/">Início</a></nav><h1>{h}</h1>{b}</div>', active=path))
         urls.append((path, TODAY))
 

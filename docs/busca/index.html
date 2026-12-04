@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar questões | Ferramentas do Engenheiro</title>
+<meta name="description" content="Busque entre todas as questões de Engenharia Mecânica do site por assunto, palavra do enunciado ou código.">
+<link rel="canonical" href="https://ferramentasdoengenheiro.com/busca/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ferramentas do Engenheiro">
+<meta property="og:locale" content="pt_BR">
+
+<meta property="og:title" content="Buscar questões">
+<meta property="og:description" content="Busque entre todas as questões de Engenharia Mecânica do site por assunto, palavra do enunciado ou código.">
+<meta property="og:url" content="https://ferramentasdoengenheiro.com/busca/">
+<meta property="og:image" content="https://ferramentasdoengenheiro.com/img/simulado-mecanica.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W8RN8GHWNC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-W8RN8GHWNC');</script>
+<meta name="google-adsense-account" content="ca-pub-9800534934394753">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9800534934394753" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/img/logo-192.png" alt="" width="36" height="36">Ferramentas do Engenheiro</a><button class="mt" type="button" aria-expanded="false" aria-controls="menu" onclick="var h=this.closest('.top');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'));this.textContent=h.classList.contains('open')?'✕':'☰'" aria-label="Menu">☰</button><nav id="menu" class="nav" aria-label="Menu principal"><a href="/">Início</a><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/busca/" class=on>Buscar</a><a href="/sobre/">Sobre</a></nav></div></header>
+<main><div class="wrap"><nav class="crumb"><a href="/">Início</a></nav><h1>Buscar questões</h1><div style="max-width:860px;margin:0 auto">
+<p>Procure entre todas as questões do site pelo assunto, por uma palavra do enunciado ou pelo código (por exemplo, NPSH, Mohr, Rankine, MEC-T01).</p>
+<input id="q" type="search" placeholder="Digite um assunto: NPSH, flambagem, entropia..." autocomplete="off" style="width:100%;font-size:1.05rem;padding:14px 16px;border:2px solid #0f2742;border-radius:12px;margin:6px 0 4px">
+<p id="info" style="color:#5a6575;font-size:.9rem;margin:6px 0 12px"></p>
+<div id="res"></div></div>
+<script>
+(function(){var D=[],q=document.getElementById('q'),R=document.getElementById('res'),I=document.getElementById('info');
+var n=function(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+var e=function(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+function go(){var t=n(q.value).trim();if(t.length<2){R.innerHTML='';I.textContent=D.length?D.length+' questões para pesquisar.':'';return}
+var ws=t.split(/\s+/),out=[];for(var k=0;k<D.length;k++){var x=D[k],h=x._h;var ok=true,sc=0;for(var j=0;j<ws.length;j++){var p=h.indexOf(ws[j]);if(p<0){ok=false;break}sc+=(x._a.indexOf(ws[j])>=0?3:0)+(x._i.indexOf(ws[j])>=0?5:0)+1}if(ok)out.push([sc,x])}
+out.sort(function(a,b){return b[0]-a[0]});I.textContent=out.length+(out.length==1?' questão encontrada':' questões encontradas')+(out.length>40?' (mostrando 40)':'');
+R.innerHTML=out.slice(0,40).map(function(o){var x=o[1];return '<a href="'+x.u+'" style="display:block;text-decoration:none;color:#1c2430;border:1px solid #dde3ea;border-radius:12px;padding:12px 14px;margin:0 0 10px"><b style="color:#0f2742">'+e(x.a||x.m)+'</b> <span style="color:#5a6575;font-size:.85rem">· '+e(x.m)+' · '+x.i+'</span><br><span style="font-size:.95rem">'+e(x.e)+(x.e.length>=220?'…':'')+'</span></a>'}).join('')}
+fetch('/busca/index.json').then(function(r){return r.json()}).then(function(d){D=d;for(var k=0;k<D.length;k++){var x=D[k];x._a=n(x.a);x._i=n(x.i);x._h=n(x.a+' '+x.m+' '+x.e+' '+x.i)}var p=new URLSearchParams(location.search).get('q');if(p)q.value=p;go()});
+q.addEventListener('input',go);})();
+</script></div></main>
+<footer><div class="wrap">
+<p><b style="color:#fff">Ferramentas do Engenheiro</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
+<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="https://www.instagram.com/ferramentasdoengenheiro/" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
+<p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>
+</div></footer>
+</body>
+</html>
