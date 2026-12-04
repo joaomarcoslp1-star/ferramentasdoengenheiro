@@ -73,6 +73,19 @@ body #fde-q .bar-top{top:68px}
 .rgrid a{display:block;border:1px solid var(--bo);border-left:6px solid var(--c);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--az);font-weight:700;background:#fff}
 .rgrid a span{display:block;font-weight:400;font-size:.82rem;color:var(--su)}
 @media(max-width:700px){.sheet .sb{grid-template-columns:1fr}}
+.sheet .hero2{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
+.sheet .sec2{padding:6px 20px 10px}
+.fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fxc{border:1px solid var(--bo);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px 9px;background:#fff;break-inside:avoid}
+.fxc .n{font-weight:800;font-size:.8rem;color:var(--az)}
+.fxc .f{font-size:1.2rem;text-align:center;padding:2px 0;overflow-x:auto;overflow-y:hidden}.fxc .f .katex-display{margin:.35em 0}
+.fxc .o{font-size:.8rem;color:var(--su);line-height:1.35}
+.fgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fgg figure{margin:0;border:1px solid var(--bo);border-radius:10px;padding:10px;background:#fff;break-inside:avoid}
+.fgg svg{display:block;width:100%;height:auto;max-height:260px}
+.fgg figcaption{font-size:.84rem;color:var(--tx);margin-top:6px;line-height:1.4}
+.sheet .sb3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;padding:4px 20px 8px}
+@media(max-width:800px){.sheet .sb3{grid-template-columns:1fr}}
 @media print{
  @page{size:A4;margin:9mm}
  header.top,footer,.crumb,.noprint,.rel,ins.adsbygoogle{display:none!important}
@@ -84,4 +97,8 @@ body #fde-q .bar-top{top:68px}
  .sheet .sb{grid-template-columns:1.25fr 1fr;padding:8px 4px 4px}
  .sheet .sh{padding:10px 14px}
  .sheet h3{margin:7px 0 4px}
+ .sheet .hero2{display:none}
+ .fxg{grid-template-columns:repeat(3,1fr);gap:6px}.fxc{padding:6px 8px}.fxc .f{font-size:1.05rem;padding:4px 0}
+ .fgg{grid-template-columns:repeat(3,1fr);gap:6px}.fgg svg{max-height:200px}.fgg figcaption{font-size:8.5pt}
+ .sheet .sb3{grid-template-columns:repeat(3,1fr)}
 }
