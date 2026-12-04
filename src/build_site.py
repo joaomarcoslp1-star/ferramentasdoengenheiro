@@ -113,8 +113,8 @@ img{max-width:100%;height:auto}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2px}
 .brand img{width:36px;height:36px;border-radius:50%}
-.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.nav a{color:#dbe6f4;text-decoration:none;font-size:.92rem;padding:7px 10px;border-radius:8px}
+.nav{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap}
+.nav a{color:#dbe6f4;text-decoration:none;font-size:.9rem;padding:7px 8px;border-radius:8px;white-space:nowrap}
 .nav a:hover,.nav a.on{background:rgba(255,255,255,.1);color:#fff}
 .nav a.lang{border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.8rem;padding:6px 9px}
 .crumb{font-size:.82rem;color:var(--su);margin:18px 0 4px}
@@ -178,7 +178,7 @@ def nav(active, lang="pt"):
     if lang == "en":
         items = [("/en/", "Home"), ("/en/calculators/", "Calculators"), ("/en/about/", "About")]
         return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
-    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/busca/", "Buscar"), ("/sobre/", "Sobre")]
+    items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/radar/", "Radar"), ("/busca/", "Buscar")]
     return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
 
 def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_title=None, noindex=False, lang="pt", alt=None):
@@ -207,7 +207,7 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <p style="font-size:.8rem;opacity:.8">These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer.</p>"""
     else:
         foot = f"""<p><b style="color:#fff">{SITE}</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
-<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
+<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/radar/">Radar</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
 <p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>"""
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}">
@@ -460,6 +460,8 @@ q.addEventListener('input',go);})();
     urls += mr.build(sys.modules[__name__])
     spec = importlib.util.spec_from_file_location("revisao_build", f"{SRC}/revisao_build.py"); mv = importlib.util.module_from_spec(spec); spec.loader.exec_module(mv)
     urls += mv.build(sys.modules[__name__])
+    spec = importlib.util.spec_from_file_location("radar_build", f"{SRC}/radar_build.py"); mrd = importlib.util.module_from_spec(spec); spec.loader.exec_module(mrd)
+    urls += mrd.build(sys.modules[__name__])
 
     # 404, sitemap, robots, CNAME
     open(OUT + "/404.html", "w").write(layout(path="/404.html", title="Página não encontrada", desc="Página não encontrada.", noindex=True,
