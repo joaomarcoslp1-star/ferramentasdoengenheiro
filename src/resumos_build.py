@@ -24,6 +24,7 @@ CSS = r"""
 .sheet .sec2{padding:6px 20px 10px}
 .fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .fxc{border:1px solid var(--bo);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px 9px;background:#fff;break-inside:avoid}
+.fxc.wide{grid-column:span 2}@media(max-width:620px){.fxc.wide{grid-column:auto}}
 .fxc .n{font-weight:800;font-size:.8rem;color:var(--az)}
 .fxc .f{font-size:1.2rem;text-align:center;padding:2px 0;overflow-x:auto;overflow-y:hidden}.fxc .f .katex-display{margin:.35em 0}
 .fxc .o{font-size:.8rem;color:var(--su);line-height:1.35}
@@ -62,7 +63,7 @@ def tex_batch(texs):
 def sheet_v2(r, v, mat, m, ct):
     fx = v["fx"]; htm = tex_batch([t for _, t, _ in fx])
     li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
-    cards = "".join(f'<div class="fxc"><div class="n">{n}</div><div class="f">{h}</div><div class="o">{o}</div></div>' for (n, _, o), h in zip(fx, htm))
+    cards = "".join(f'<div class="fxc{" wide" if n.startswith("*") else ""}"><div class="n">{n.lstrip("*")}</div><div class="f">{h}</div><div class="o">{o}</div></div>' for (n, _, o), h in zip(fx, htm))
     figs = "".join(f'<figure>{svg}<figcaption>{cap}</figcaption></figure>' for svg, cap in v["figs"])
     hero = f'<img class="hero2" src="/img/{v["hero"][0]}" alt="{v["hero"][1]}" width="1200" height="500">' if v.get("hero") else ""
     return (f'<div class="sheet" style="--c:{r["cor"]};--ct:{ct}">'
