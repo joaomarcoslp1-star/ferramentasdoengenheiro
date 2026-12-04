@@ -143,3 +143,5 @@ RV2 = {
 
 from rv2_lote1 import L1
 RV2.update(L1)
+from rv2_lote2 import L2
+RV2.update(L2)
