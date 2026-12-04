@@ -364,6 +364,7 @@ def build():
 <h1>Calculadoras e simulados para <span>engenheiros</span></h1>
 <p><b style="color:#fff">{NQ} questões grátis de Engenharia Mecânica</b>, com resolução comentada, no estilo das bancas de concurso. E calculadoras para as contas do dia a dia de projeto, orçamento e obra.</p>
 <a class="btn" href="/simulados/">Treinar {NQ} questões</a><a class="btn sec" href="/calculadoras/">Ver calculadoras</a></div></section>
+<div class="wrap"><a href="/revisao-final-transpetro-engenharia-mecanica/" style="display:block;margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#fff7ec;border:1px solid #f3c58f;color:#0f2742;text-decoration:none"><b>Prova da Transpetro no domingo (06/12)?</b> Veja a revisão final de Engenharia Mecânica: as fórmulas que mais caem e as pegadinhas, em uma página →</a></div>
 <div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
 <p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
 <div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: ORDEM.index(x["short"].replace("Questões de ", "")) if x["short"].replace("Questões de ", "") in ORDEM else 99))}</div>
@@ -457,6 +458,8 @@ q.addEventListener('input',go);})();
     urls += mp.build(sys.modules[__name__])
     spec = importlib.util.spec_from_file_location("resumos_build", f"{SRC}/resumos_build.py"); mr = importlib.util.module_from_spec(spec); spec.loader.exec_module(mr)
     urls += mr.build(sys.modules[__name__])
+    spec = importlib.util.spec_from_file_location("revisao_build", f"{SRC}/revisao_build.py"); mv = importlib.util.module_from_spec(spec); spec.loader.exec_module(mv)
+    urls += mv.build(sys.modules[__name__])
 
     # 404, sitemap, robots, CNAME
     open(OUT + "/404.html", "w").write(layout(path="/404.html", title="Página não encontrada", desc="Página não encontrada.", noindex=True,
