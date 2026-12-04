@@ -140,3 +140,6 @@ RV2 = {
   (_vaso(), "Vaso de pressão: a tensão circunferencial é o dobro da longitudinal."),
  ]),
 }
+
+from rv2_lote1 import L1
+RV2.update(L1)

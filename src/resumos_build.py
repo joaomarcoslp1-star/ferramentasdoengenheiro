@@ -54,6 +54,7 @@ CSS = r"""
 KX = "/home/claude/katex"
 
 def tex_batch(texs):
+    texs = [(r"\begin{gathered}" + t.replace(r"\qquad", r"\\[4pt]") + r"\end{gathered}") if r"\qquad" in t and "gathered" not in t else t for t in texs]
     js = "const k=require('katex');let a=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(a.map(t=>k.renderToString(t,{throwOnError:true,strict:false,output:'html',displayMode:true}))))"
     r = subprocess.run(["node", "-e", js], input=json.dumps(texs), capture_output=True, text=True, cwd=KX, check=True)
     return json.loads(r.stdout)
