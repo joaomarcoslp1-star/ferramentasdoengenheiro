@@ -102,4 +102,9 @@ VIDEOS = {
         ("fechado-x-aberto", "Cai na prova: sistema fechado × aberto"),
         ("cop-geladeira-bomba-de-calor", "Resolvendo: COP da geladeira × bomba de calor"),
     ],
+    "Resistência dos Materiais": [
+        ("torcao-em-eixos", "Como funciona: torção em eixos"),
+        ("eixo-vazado-x-macico", "Cai na prova: eixo vazado × maciço"),
+        ("tensao-de-flexao", "Resolvendo: tensão de flexão"),
+    ],
 }
