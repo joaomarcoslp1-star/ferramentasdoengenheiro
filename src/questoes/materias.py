@@ -107,4 +107,7 @@ VIDEOS = {
         ("eixo-vazado-x-macico", "Cai na prova: eixo vazado × maciço"),
         ("tensao-de-flexao", "Resolvendo: tensão de flexão"),
     ],
+    "Elementos de Máquinas": [
+        ("corte-simples-x-duplo", "Cai na prova: parafuso em corte simples × duplo"),
+    ],
 }
