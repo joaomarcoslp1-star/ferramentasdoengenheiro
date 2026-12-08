@@ -460,6 +460,7 @@ q.addEventListener('input',go);})();
     urls += mr.build(sys.modules[__name__])
     spec = importlib.util.spec_from_file_location("revisao_build", f"{SRC}/revisao_build.py"); mv = importlib.util.module_from_spec(spec); spec.loader.exec_module(mv)
     urls += mv.build(sys.modules[__name__])
+    spec = importlib.util.spec_from_file_location("resolucao_build", f"{SRC}/resolucao_build.py"); mres = importlib.util.module_from_spec(spec); spec.loader.exec_module(mres); urls += mres.build(sys.modules[__name__])
     spec = importlib.util.spec_from_file_location("radar_build", f"{SRC}/radar_build.py"); mrd = importlib.util.module_from_spec(spec); spec.loader.exec_module(mrd)
     urls += mrd.build(sys.modules[__name__])
 

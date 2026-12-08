@@ -49,7 +49,7 @@ def build(B):
 {"".join(secs)}
 <h2>Última volta</h2>
 <p>Quer testar o ritmo? Faça o <a href="/simulados/engenharia-mecanica-petrobras/"><b>simulado completo de Engenharia Mecânica</b></a>, cronometrado, ou procure um assunto específico na <a href="/busca/">busca de questões</a>. As questões do site são inéditas, feitas para treino, e não têm vínculo com a Cesgranrio ou a Transpetro.</p>
-<p>Depois da prova, a resolução comentada da parte de Engenharia Mecânica sai aqui no site, assim que a Cesgranrio publicar o caderno (previsto para 07/12).</p>
+<p><b>Já saiu:</b> a <a href="/resolucao-transpetro-2026-engenharia-mecanica/">resolução comentada da prova de Engenharia Mecânica</a>, com gabarito e pontos de recurso.</p>
 <p><b>Boa prova!</b></p></div>"""
     title = "Revisão final Transpetro 2026: Engenharia Mecânica (fórmulas e pegadinhas)"
     desc = "Revisão de véspera para a prova da Transpetro de 06/12/2026, Engenharia Mecânica: as fórmulas que mais caem em cada assunto do edital e as pegadinhas da Cesgranrio."
