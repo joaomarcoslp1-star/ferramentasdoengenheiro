@@ -110,4 +110,7 @@ VIDEOS = {
     "Elementos de Máquinas": [
         ("corte-simples-x-duplo", "Cai na prova: parafuso em corte simples × duplo"),
     ],
+    "Transferência de Calor": [
+        ("conducao-conveccao-radiacao", "Como funciona: condução, convecção e radiação"),
+    ],
 }
