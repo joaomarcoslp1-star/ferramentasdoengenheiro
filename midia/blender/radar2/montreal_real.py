@@ -320,17 +320,18 @@ for modo in MODOS:
         pos_teto(globals().get('ALT_AEREO', 46.0))
         cam = camera((-250, -300, 150), (0, 0, 38), 40 if not VERTICAL else 26)
         if ANIM:
-            sc.frame_start, sc.frame_end = 1, QUADROS
-            for f, z, ang in ((1, 8, -0.15), (QUADROS, 55, 0.15)):
-                sc.frame_set(f)
+            # quadro a quadro, sem handler: a torre cresce junto e a cabeça fica sempre sob o teto
+            sc.render.image_settings.file_format = 'PNG'
+            for f in range(1, QUADROS + 1):
+                t = (f - 1) / max(1, QUADROS - 1); t = t * t * (3 - 2 * t)
+                z = 8 + (55 - 8) * t; ang = -0.15 + 0.30 * t
+                pos_teto(z)
                 p = Matrix.Rotation(ang, 4, 'Z') @ Vector((-250, -300, 150)); cam.location = p
                 cam.rotation_euler = (Vector((0, 0, 38)) - p).to_track_quat('-Z', 'Y').to_euler()
-                cam.keyframe_insert('location'); cam.keyframe_insert('rotation_euler')
-                teto.location.z = z; teto.keyframe_insert('location')
-            def h(scene, *a): pos_teto(teto.location.z)
-            bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(h)
-            sc.render.filepath = os.path.join(PASTA, 'aereo_'); sc.render.image_settings.file_format = 'PNG'
-            bpy.ops.render.render(animation=True)
+                bpy.context.view_layer.update()
+                sc.render.filepath = os.path.join(PASTA, 'aereo_%04d.png' % f)
+                bpy.ops.render.render(write_still=True)
+            print('ok clipe aereo', round(time.time() - T0), 's')
         else:
             render('aereo')
     elif modo == 'baixo':
