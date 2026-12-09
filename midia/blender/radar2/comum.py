@@ -44,7 +44,7 @@ def ceu(elev_graus, azim_graus, forca=0.45, expo=-2.2, sol_energia=6.0, sol_cor=
         nt.links.new(sky.outputs['Color'], bg.inputs['Color'])
     except Exception as e:
         print('sem céu físico:', e); bg.inputs['Color'].default_value = (0.9, 0.55, 0.35, 1)
-    bg.inputs['Strength'].default_value = forca; sc.view_settings.exposure = expo
+    bg.inputs['Strength'].default_value = forca; sc.view_settings.exposure = expo + (globals().get('AJUSTE_EEVEE', -0.9) if MOTOR == 'EEVEE' else 0)
     bpy.ops.object.light_add(type='SUN', location=(0, 0, 100)); s = bpy.context.object
     s.data.energy = sol_energia; s.data.color = sol_cor; s.data.angle = math.radians(0.8)
     s.rotation_euler = (math.pi / 2 - elev, 0, az + math.pi / 2)

@@ -55,7 +55,7 @@ try:
     for nome, val in (('sun_elevation', SOL_ELEV), ('sun_rotation', SOL_AZ), ('altitude', 50.0), ('air_density', 1.2), ('dust_density', 2.5)):
         if hasattr(sky, nome): setattr(sky, nome, val)
     nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = globals().get('CEU', 0.45)
-    sc.view_settings.exposure = globals().get('EXPO', -2.2)
+    sc.view_settings.exposure = globals().get('EXPO', -2.2) + (globals().get('AJUSTE_EEVEE', -0.9) if MOTOR == 'EEVEE' else 0)
 except Exception as e:
     print('sem céu físico:', e); bg.inputs['Color'].default_value = (0.9, 0.55, 0.35, 1)
 
