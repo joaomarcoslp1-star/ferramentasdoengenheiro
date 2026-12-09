@@ -6,7 +6,7 @@ A = os.path.join(P, 'anim')
 files = sorted(f for f in os.listdir(A) if f.startswith('q_') and f.endswith('.png'))
 sc = bpy.context.scene
 ed = sc.sequence_editor_create()
-col = getattr(ed, 'strips', None) or getattr(ed, 'sequences')
+col = ed.strips if hasattr(ed, 'strips') else ed.sequences
 st = col.new_image(name='quadros', filepath=os.path.join(A, files[0]), channel=1, frame_start=1)
 for f in files[1:]:
     st.elements.append(f)
