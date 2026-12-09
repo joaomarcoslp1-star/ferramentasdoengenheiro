@@ -45,6 +45,8 @@ sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 sc.render.fps = 30
+if MOTOR == 'EEVEE':
+    sc.view_settings.exposure = G.get('AJUSTE_EEVEE', -0.8)   # EEVEE sai mais claro que o Cycles
 
 # ---------------- mundo: estúdio escuro com faixas para o metal refletir ----------------
 wd = bpy.data.worlds.new('estudio'); sc.world = wd; wd.use_nodes = True
@@ -98,7 +100,7 @@ M = dict(
     vidro=mat('visor_oleo', (0.9, 0.95, 1.0), 0.05, 0.0, alpha=0.25),
     oleo=mat('oleo', (0.55, 0.32, 0.03), 0.1, 0.0),
     piso=mat('piso_estudio', (0.012, 0.013, 0.015), 0.45, 0.0, noise=3, bump=0.0),
-    fluxo=mat('fluxo', (0.03, 0.30, 1.0), 0.3, 0.0, emis=(0.05, 0.42, 1.0), es=2.6),
+    fluxo=mat('fluxo', (0.03, 0.30, 1.0), 0.3, 0.0, emis=(0.02, 0.30, 1.0), es=1.3),
 )
 
 # ---------------- utilitários de malha ----------------
@@ -716,8 +718,8 @@ def atualizar_fluxo(scene, *args):
         o.location = q
         if d.length > 1e-6:
             o.rotation_euler = d.to_track_quat('X', 'Z').to_euler()
-        comp = min(0.016, 0.004 + d.length * 0.7)
-        o.scale = (comp, 0.0030, 0.0030)
+        comp = min(0.011, 0.003 + d.length * 0.5)
+        o.scale = (comp, 0.0021, 0.0021)
 
 def fixar_handler():
     hs = bpy.app.handlers.frame_change_pre
