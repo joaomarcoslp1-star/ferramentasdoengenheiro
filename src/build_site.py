@@ -182,6 +182,16 @@ ORDEM = ["Termodinâmica", "Mecânica dos Fluidos", "Resistência dos Materiais"
          "Materiais e Tratamentos Térmicos", "Fabricação e Soldagem", "Ciclos de Potência", "Motores de Combustão", "Dinâmica", "Vibrações",
          "Corrosão", "Eletrotécnica", "Estatística", "Segurança e NRs"]
 
+def banner_cnp(titulo, texto):
+    """Chamada para o caderno Cai na Prova (só quando a página de vendas existe)."""
+    if not os.path.exists(f"{SRC}/produto/config.json"):
+        return ""
+    return ('<a href="/cai-na-prova/" style="display:flex;gap:16px;align-items:center;background:#0f2742;color:#fff;border-radius:14px;padding:16px 20px;text-decoration:none;margin:18px 0">'
+            '<img src="/img/cai-na-prova-600.jpg" alt="" width="80" height="80" style="border-radius:10px;flex:none">'
+            f'<div><b style="font-size:1.05rem;color:#fff">{titulo}</b><br><span style="color:#c9d6e6">{texto}</span>'
+            '<br><span style="color:#f9a24b;font-weight:700">Ver 5 questões de amostra →</span></div></a>')
+
+
 def nav(active, lang="pt"):
     if lang == "en":
         items = [("/en/", "Home"), ("/en/calculators/", "Calculators"), ("/en/about/", "About")]
@@ -312,6 +322,8 @@ def build():
         else:
             rel = [x for x in PAGES if x is not p and x["kind"] != "mat"][:3]
         extra = ""
+        if p["slug"] == "simulados/engenharia-mecanica-petrobras":
+            body_post = banner_cnp("Terminou o simulado? Treine com 100 questões inéditas", "Caderno Cai na Prova: 100 questões no estilo Cesgranrio, cada uma com resolução e a pegadinha explicada. Nenhuma repete as do site.") + body_post
         if p["kind"] in ("sim", "mat", "ex") and os.path.exists(f"{SRC}/produto/config.json"):
             extra += ('<section class="rel"><a href="/cai-na-prova/" style="display:flex;gap:18px;align-items:center;background:#0f2742;color:#fff;border-radius:14px;padding:18px 22px;text-decoration:none">'
                       '<img src="/img/cai-na-prova-600.jpg" alt="" width="96" height="96" style="border-radius:10px;flex:none">'

@@ -135,11 +135,13 @@ table.gb{border-collapse:collapse;margin:10px 0}table.gb td{border:1px solid #dd
 <h1>Resolução comentada Transpetro 2026: Engenharia Mecânica</h1>
 <p>Prova 53, Ênfase 25: Engenharia Mecânica, aplicada pela Cesgranrio em <b>06/12/2026</b>. Estas são as 50 questões de Conhecimentos Específicos (21 a 70), com o gabarito preliminar oficial e a resolução de cada uma. Os enunciados estão resumidos com as nossas palavras. O caderno completo e o gabarito oficial estão na <a href="{CESG}" rel="nofollow">página do processo na Cesgranrio</a> (é preciso entrar com o login da Área do Candidato).</p>
 <div class="box"><b>Resumo:</b> refizemos as 50 questões, com as contas conferidas, e <b>o nosso resultado bateu com o gabarito preliminar em todas</b>. A questão 51 (frequências naturais do meio-veículo) é a que mais pode gerar dúvida; explicamos abaixo por que achamos o gabarito defensável. O prazo de recurso termina em <b>08/12/2026</b>, só pelo site da Cesgranrio.</div>
+{B.banner_cnp("Quer treinar as pegadinhas que apareceram nesta prova?", "Caderno Cai na Prova: 100 questões inéditas de Engenharia Mecânica no estilo Cesgranrio, com resolução comentada. R$ 37, garantia de 7 dias.")}
 <h2>Gabarito preliminar (questões 21 a 70)</h2>
 <table class="gb">{"".join(rows)}</table>
 <h2>Questão por questão</h2>
 {"".join(cards)}
 <h2>Para continuar treinando</h2>
+{B.banner_cnp("100 questões inéditas, resolvidas, no estilo desta prova", "O caderno Cai na Prova cobre as 9 matérias que mais caem, com a pegadinha de cada questão explicada.")}
 <p>As matérias que mais apareceram foram Mecânica dos Fluidos, Termodinâmica e Ciclos, Motores, Materiais e Soldagem. Treine com as <a href="/simulados/">questões por matéria</a>, todas com resolução, ou faça o <a href="/simulados/engenharia-mecanica-petrobras/">simulado completo de Engenharia Mecânica</a>. As questões do site são inéditas e não têm vínculo com a Cesgranrio ou a Transpetro.</p></div>"""
     title = "Resolução comentada Transpetro 2026 Engenharia Mecânica (gabarito e recursos)"
     desc = "Gabarito e resolução comentada das 50 questões específicas da prova de Engenharia Mecânica da Transpetro 2026 (Cesgranrio, 06/12/2026), com as contas e os pontos de recurso."
