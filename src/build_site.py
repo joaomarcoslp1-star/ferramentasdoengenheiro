@@ -87,14 +87,6 @@ PAGES = [
          title="Calculadora de Torque de Aperto de Parafusos (com Tabela 8.8, 10.9 e 12.9)", short="Torque de aperto de parafusos",
          desc="Calcule grátis o torque de aperto e a pré-carga de parafusos métricos M3 a M48, classes 4.6 a 12.9, pela condição da rosca. Com tabela pronta e exemplo resolvido.",
          card="Torque e pré-carga de parafusos M3 a M48, classes 4.6 a 12.9, com tabela pronta.", tag="Elementos de máquinas", date="2026-11-26"),
-    dict(slug="calculadoras/cilindro-hidraulico", kind="calc", src="site_src/posts/post-cilindro-hidraulico.html", img="cilindro-hidraulico.jpg",
-         title="Calculadora de Cilindro Hidráulico: Força, Velocidade, Vazão e Potência", short="Cilindro hidráulico",
-         desc="Calcule grátis a força de avanço e de retorno de cilindros hidráulicos (kN e tf), a velocidade e o tempo de curso, a vazão da bomba, a potência do motor e o diâmetro de camisa necessário.",
-         card="Força em kN e tf, velocidade, vazão da bomba, potência do motor e diâmetro de camisa.", tag="Hidráulica", date="2026-12-08"),
-    dict(slug="calculadoras/furo-para-macho-e-roscas", kind="calc", src="site_src/posts/post-furo-macho-roscas.html", img="furo-macho-roscas.jpg",
-         title="Broca para Macho: Calculadora e Tabela de Furo para Rosca (M, MF, UNC, BSP)", short="Furo para macho e roscas",
-         desc="Descubra grátis a broca para macho de roscas métricas grossa e fina, UNC, UNF e BSP, para macho de corte e de laminação, com passo, diâmetros da norma, barra para cossinete e tabelas.",
-         card="Broca para macho M, MF, UNC, UNF e BSP, passo, cossinete e identificação de rosca.", tag="Fabricação", date="2026-12-09"),
     dict(slug="simulados/engenharia-mecanica-petrobras", kind="sim", src="post-simulado-mecanica-70.html", img="simulado-mecanica.jpg",
          title="Simulado de Engenharia Mecânica Petrobras e Transpetro: 70 Questões Inéditas Comentadas (Estilo Cesgranrio)", short="Engenharia Mecânica · Petrobras e Transpetro",
          desc="Simulado grátis com 70 questões inéditas de Engenharia Mecânica no estilo Cesgranrio (Petrobras e Transpetro), com resoluções comentadas e desempenho por matéria.",
@@ -181,16 +173,6 @@ for _e in _json.load(open(ROOT + "/site_src/exer/exercicios.json", encoding="utf
 ORDEM = ["Termodinâmica", "Mecânica dos Fluidos", "Resistência dos Materiais", "Transferência de Calor", "Máquinas de Fluxo", "Elementos de Máquinas",
          "Materiais e Tratamentos Térmicos", "Fabricação e Soldagem", "Ciclos de Potência", "Motores de Combustão", "Dinâmica", "Vibrações",
          "Corrosão", "Eletrotécnica", "Estatística", "Segurança e NRs"]
-
-def banner_cnp(titulo, texto):
-    """Chamada para o caderno Cai na Prova (só quando a página de vendas existe)."""
-    if not os.path.exists(f"{SRC}/produto/config.json"):
-        return ""
-    return ('<a href="/cai-na-prova/" style="display:flex;gap:16px;align-items:center;background:#0f2742;color:#fff;border-radius:14px;padding:16px 20px;text-decoration:none;margin:18px 0">'
-            '<img src="/img/cai-na-prova-600.jpg" alt="" width="80" height="80" style="border-radius:10px;flex:none">'
-            f'<div><b style="font-size:1.05rem;color:#fff">{titulo}</b><br><span style="color:#c9d6e6">{texto}</span>'
-            '<br><span style="color:#f9a24b;font-weight:700">Ver 5 questões de amostra →</span></div></a>')
-
 
 def nav(active, lang="pt"):
     if lang == "en":
@@ -322,8 +304,6 @@ def build():
         else:
             rel = [x for x in PAGES if x is not p and x["kind"] != "mat"][:3]
         extra = ""
-        if p["slug"] == "simulados/engenharia-mecanica-petrobras":
-            body_post = banner_cnp("Terminou o simulado? Treine com 100 questões inéditas", "Caderno Cai na Prova: 100 questões no estilo Cesgranrio, cada uma com resolução e a pegadinha explicada. Nenhuma repete as do site.") + body_post
         if p["kind"] in ("sim", "mat", "ex") and os.path.exists(f"{SRC}/produto/config.json"):
             extra += ('<section class="rel"><a href="/cai-na-prova/" style="display:flex;gap:18px;align-items:center;background:#0f2742;color:#fff;border-radius:14px;padding:18px 22px;text-decoration:none">'
                       '<img src="/img/cai-na-prova-600.jpg" alt="" width="96" height="96" style="border-radius:10px;flex:none">'

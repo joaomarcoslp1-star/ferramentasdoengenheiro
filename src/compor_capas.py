@@ -9,8 +9,6 @@ CAPAS = {
  "queda-de-tensao": ("CALCULADORA GRÁTIS", ["Queda de tensão", "e <em>bitola</em> de cabo"], "Limites da NBR 5410 · mono e trifásico"),
  "peso-de-perfis": ("CALCULADORA GRÁTIS", ["Peso de perfis", "e <em>chapas</em> de aço"], "2.300+ bitolas · aço, inox e alumínio"),
  "perda-de-carga": ("CALCULADORA GRÁTIS", ["Perda de carga", "em <em>tubulações</em>"], "Hazen-Williams · conexões · bombas"),
- "furo-macho-roscas": ("CALCULADORA GRÁTIS", ["Broca para", "<em>macho</em> e roscas"], "Métrica · UNC · UNF · BSP · cossinete"),
- "cilindro-hidraulico": ("CALCULADORA GRÁTIS", ["Cilindro", "<em>hidráulico</em>"], "Força · velocidade · bomba · potência"),
  "torque-parafusos": ("CALCULADORA GRÁTIS", ["Torque de aperto", "de <em>parafusos</em>"], "Classes 4.6 a 12.9 · pré-carga · tabela"),
  "nr13-vasos": ("CALCULADORA NR-13", ["Categoria de", "<em>vaso de pressão</em>"], "Classe do fluido · P·V · prazos de inspeção"),
  "vigas": ("CALCULADORA GRÁTIS", ["Vigas: cortante e", "<em>momento fletor</em>"], "Reações · diagramas · passo a passo"),

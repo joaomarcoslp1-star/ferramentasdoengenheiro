@@ -4,10 +4,22 @@ with contextlib.redirect_stderr(io.StringIO()):
     import build
 from build import Q, page
 from materias import MATERIAS, res_slug, VIDEOS
+try:
+    from materias import AULAS
+except ImportError:
+    AULAS = {}
+import datetime as _dt
 OUT = "/home/claude/site_src/posts"
 import os; os.makedirs(OUT, exist_ok=True)
 FULL = "/simulados/engenharia-mecanica-petrobras/"
 meta = []
+def aula_html(mat):
+    a = AULAS.get(mat)
+    if not a or _dt.datetime.now(_dt.timezone.utc) < _dt.datetime.fromisoformat(a["quando"]):
+        return ""
+    return (f'<h2 id="aula">{a["titulo"]}</h2><p>{a["resumo"]} Aula grátis em vídeo ({a["dur"]}).</p>'
+            f'<div style="position:relative;aspect-ratio:16/9;margin:10px 0 16px;border-radius:12px;overflow:hidden;background:#0f2742">'
+            f'<iframe src="https://www.youtube-nocookie.com/embed/{a["yt"]}" title="{a["titulo"]}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>')
 for mat, m in MATERIAS.items():
     sub = [x for x in Q if x["mat"] == mat]
     n = len(sub)
@@ -18,7 +30,7 @@ for mat, m in MATERIAS.items():
 <p style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><a href="#qbox" style="display:inline-block;background:#f28c28;color:#1c2430;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:10px">▶ Começar as questões</a><a href="/resumos/{rs}/" style="display:inline-block;background:#0f2742;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px">Resumo com fórmulas e figuras</a><a href="#o-que-cai" style="display:inline-block;border:1px solid #c4ccd8;color:#0f2742;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px">O que mais cai</a></p>
 <p style="font-size:.8rem;color:#5a6575;margin:0 0 14px">Questões inéditas, elaboradas pelo Ferramentas do Engenheiro para treino. Não são oficiais e não têm vínculo com a Cesgranrio, a Petrobras ou a Transpetro.</p>
 <form action="/busca/" method="get" style="display:flex;gap:8px;margin:0 0 14px"><input name="q" type="search" placeholder="Procurar um assunto em todas as questões (ex.: NPSH, Mohr)" style="flex:1;padding:10px 12px;border:1px solid #c9d1db;border-radius:10px;font-size:.95rem"><button style="padding:10px 14px;border:0;border-radius:10px;background:#0f2742;color:#fff;font-weight:700">Buscar</button></form>
-<h2>{n} questões de {mat} com resolução</h2>
+{aula_html(mat)}<h2>{n} questões de {mat} com resolução</h2>
 """
     vids = ""
     if VIDEOS.get(mat):

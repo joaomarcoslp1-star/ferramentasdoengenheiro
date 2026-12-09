@@ -92,6 +92,9 @@ def res_slug(slug):
 
 # --- Vídeos de cada matéria (arquivos em docs/videos/ do repositório, fora do gerador) ---
 VIDEOS = {
+    "Máquinas de Fluxo": [
+        ("cavitacao-e-npsh", "Como funciona: cavitação e NPSH"),
+    ],
     "Mecânica dos Fluidos": [
         ("navier-stokes", "Como funciona: Navier-Stokes"),
         ("bernoulli", "Cai na prova: Bernoulli"),
@@ -113,4 +116,11 @@ VIDEOS = {
     "Transferência de Calor": [
         ("conducao-conveccao-radiacao", "Como funciona: condução, convecção e radiação"),
     ],
+}
+
+# Aulas completas no YouTube (entram na página da matéria a partir da data de publicação)
+AULAS = {
+    "Resistência dos Materiais": dict(yt="YG5abu9AI-4", titulo="Aula 1 · Torção: por que o eixo quebra na superfície",
+        quando="2026-12-10T11:00:00-03:00", dur="4 min",
+        resumo="Por que a trinca de um eixo nasce na superfície, de onde vem τ = T·r/J, o dimensionamento de um eixo de motor de 30 kW e a pegadinha do diâmetro pela metade."),
 }
