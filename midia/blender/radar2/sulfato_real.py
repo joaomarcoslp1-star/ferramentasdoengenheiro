@@ -39,9 +39,9 @@ for modo in MODOS:
         escuro=mat('escuro', (0.03, 0.03, 0.035), 0.7, 0),
     )
     if modo == 'planta':
-        ceu(9, 250, forca=0.45, expo=-2.2, sol_energia=5.0)
-        bpy.ops.mesh.primitive_plane_add(size=30000, location=(0, 0, 0)); bpy.context.object.data.materials.append(M['areia'])
-        bpy.ops.mesh.primitive_plane_add(size=1, location=(-7700, 0, 0.6)); o = bpy.context.object; o.scale = (15000, 30000, 1); o.data.materials.append(M['mar'])
+        ceu(18, 250, forca=0.45, expo=-2.2, sol_energia=5.0)
+        bpy.ops.mesh.primitive_plane_add(size=4000, location=(0, 0, 0)); bpy.context.object.data.materials.append(M['areia'])
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(-1100, 0, 0.6)); o = bpy.context.object; o.scale = (1800, 4000, 1); o.data.materials.append(M['mar'])
         # tomada d'água: píer e tubo até a planta
         caixa((180, 14, 3), (-290, -60, 2), M['concreto'], nome='pier')
         cil((-380, -60, 1.5), (-75, -60, 1.5), 2.2, M['azul'], v=24)
@@ -72,7 +72,7 @@ for modo in MODOS:
         cam = camera((20, -360, 120), (90, 20, 0), 30)
         def passo(t, f):
             a = -0.22 + 0.30 * t
-            p = Vector((90, 0, 0)) + Matrix.Rotation(a, 4, 'Z') @ Vector((-60, -340, 125 - 30 * t)); mira(cam, p, (110, 20, 0))
+            p = Vector((90, 0, 0)) + Matrix.Rotation(a, 4, 'Z') @ Vector((-60, -300, 210 - 30 * t)); mira(cam, p, (110, 20, 0))
         if ANIM: laco('planta', passo)
         else: passo(0.5, 1); render(PASTA, 'planta')
     if modo == 'bomba':
