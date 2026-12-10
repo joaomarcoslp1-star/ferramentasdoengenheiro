@@ -15,10 +15,7 @@
    "O momento é máximo sob a carga, onde o cortante troca de sinal: M = R<sub>A</sub> × 2 = <b>16 kN·m</b>"
   ],
   "resposta": "R<sub>A</sub> = 8 kN, R<sub>B</sub> = 4 kN e M<sub>máx</sub> = 16 kN·m",
-  "dica": "O apoio mais perto da carga sempre leva a maior parte dela.",
-  "seo_titulo": "Momento Máximo em Viga Biapoiada: Fórmulas (PL/4, Pab/L, qL²/8) e Exercício Resolvido",
-  "seo_desc": "Momento fletor máximo na viga biapoiada: Pab/L com carga pontual, PL/4 com a carga no meio do vão e qL²/8 com carga distribuída. Exercício resolvido com reações.",
-  "extra": "<h2>Fórmulas do momento máximo na viga biapoiada</h2><p>Na viga biapoiada (simplesmente apoiada), o momento fletor máximo fica no ponto em que o esforço cortante troca de sinal. Para os três carregamentos mais cobrados em prova:</p><table style=\"border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0 6px\"><thead><tr><th style=\"padding:8px;border-bottom:2px solid #dde3ec;text-align:left;background:#f6f8fb\">Carregamento</th><th style=\"padding:8px;border-bottom:2px solid #dde3ec;text-align:left;background:#f6f8fb\">Reações</th><th style=\"padding:8px;border-bottom:2px solid #dde3ec;text-align:left;background:#f6f8fb\">Momento máximo</th><th style=\"padding:8px;border-bottom:2px solid #dde3ec;text-align:left;background:#f6f8fb\">Onde ocorre</th></tr></thead><tbody><tr><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">Carga pontual P no meio do vão</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">R<sub>A</sub> = R<sub>B</sub> = P/2</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\"><b>M<sub>máx</sub> = PL/4</b></td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">no meio do vão</td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">Carga pontual P a uma distância a do apoio A (b = L − a)</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">R<sub>A</sub> = Pb/L · R<sub>B</sub> = Pa/L</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\"><b>M<sub>máx</sub> = Pab/L</b></td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">sob a carga</td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">Carga distribuída q em todo o vão</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">R<sub>A</sub> = R<sub>B</sub> = qL/2</td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\"><b>M<sub>máx</sub> = qL²/8</b></td><td style=\"padding:8px;border-bottom:1px solid #eef1f5\">no meio do vão</td></tr></tbody></table><p style=\"font-size:.85rem;color:#5a6575;margin:0 0 14px\">L = vão entre apoios. Nos apoios o momento é zero.</p><p><b>Conferindo o exercício acima:</b> P = 12 kN, a = 2 m, b = 4 m e L = 6 m → M<sub>máx</sub> = 12 × 2 × 4 / 6 = <b>16 kN·m</b>, o mesmo valor da resolução.</p><p><b>Mais dois exemplos no mesmo vão de 6 m:</b></p><ul><li>Carga de 12 kN no meio do vão: M<sub>máx</sub> = 12 × 6 / 4 = <b>18 kN·m</b>, com reações de 6 kN.</li><li>Carga distribuída de 5 kN/m: reações de 5 × 6 / 2 = 15 kN e M<sub>máx</sub> = 5 × 6² / 8 = <b>22,5 kN·m</b>, no meio do vão.</li></ul><p>Com várias cargas ao mesmo tempo, some os efeitos (superposição) ou trace o diagrama: a <a href=\"/calculadoras/vigas-cortante-e-momento-fletor/\">calculadora de vigas</a> desenha o cortante e o momento fletor e mostra onde fica o máximo.</p><h2>Perguntas frequentes</h2><h3>Qual a fórmula do momento máximo de uma viga biapoiada com carga distribuída?</h3><p>M<sub>máx</sub> = qL²/8, no meio do vão, com q em kN/m e L em m. Exemplo: q = 5 kN/m e L = 6 m dão 22,5 kN·m.</p><h3>E com uma carga concentrada?</h3><p>M<sub>máx</sub> = Pab/L, logo abaixo da carga. Se ela estiver no meio do vão (a = b = L/2), a fórmula vira PL/4.</p><h3>Onde o momento fletor é máximo?</h3><p>Onde o esforço cortante é zero ou troca de sinal. Na carga distribuída uniforme, isso acontece no meio do vão; na carga pontual, sob a carga.</p>"
+  "dica": "O apoio mais perto da carga sempre leva a maior parte dela."
  },
  {
   "id": "e2",
@@ -222,37 +219,5 @@
   ],
   "resposta": "(B) 3,1%",
   "dica": "Pegadinha: achar que a queda cai proporcionalmente ao diâmetro, e não à seção."
- },
- {
-  "id": "c-bomba1",
-  "serie": "CAI NA PROVA",
-  "publico": "concurso",
-  "materia": "Termodinâmica",
-  "slug": "questao-bomba-adiabatica-agua-liquida-saturada-10-kpa",
-  "tool": "/simulados/questoes-de-termodinamica/",
-  "titulo": "Potência de uma bomba adiabática com água líquida saturada a 10 kPa",
-  "seo_titulo": "Bomba Adiabática com Água Líquida Saturada a 10 kPa: Trabalho e Potência (Questão Resolvida)",
-  "seo_desc": "Questão resolvida: bomba adiabática comprime água líquida saturada de 10 kPa a 5 MPa. Trabalho isentrópico w = vΔP, potência ideal e real com eficiência de 85%.",
-  "fig": "bomba",
-  "enunciado": "Na usina a vapor de uma refinaria, uma bomba adiabática recebe 10 kg/s de água líquida saturada a 10 kPa (v = 0,00101 m³/kg) e a descarrega a 5 MPa. Sabendo que a eficiência isentrópica da bomba é de 85%, a potência consumida por ela é de, aproximadamente:",
-  "alts": [
-   "5,0 kW",
-   "42,8 kW",
-   "50,4 kW",
-   "59,3 kW",
-   "504 kW"
-  ],
-  "certa": 3,
-  "passos": [
-   "Líquido é praticamente incompressível, então o trabalho isentrópico é w<sub>s</sub> = v·(P<sub>2</sub> − P<sub>1</sub>)",
-   "w<sub>s</sub> = 0,00101 m³/kg × (5.000 − 10) kPa = <b>5,04 kJ/kg</b>",
-   "Potência ideal: Ẇ<sub>s</sub> = ṁ·w<sub>s</sub> = 10 × 5,04 = <b>50,4 kW</b>",
-   "A bomba real consome mais que a ideal: Ẇ = Ẇ<sub>s</sub> / η = 50,4 / 0,85 = <b>59,3 kW</b>"
-  ],
-  "resposta": "(D) 59,3 kW",
-  "dica": "Pegadinha: multiplicar pela eficiência (50,4 × 0,85 = 42,8 kW) em vez de dividir. Em bomba e compressor, o real gasta mais que o ideal; em turbina, o real produz menos.",
-  "extra": "<h2>Por que w = v·ΔP vale para a bomba</h2><p>Na bomba adiabática e reversível, a 1ª e a 2ª leis dão dh = v·dP. Como a água líquida quase não muda de volume, v sai da integral e o trabalho fica w<sub>s</sub> = v·(P<sub>2</sub> − P<sub>1</sub>). Conferindo pelas tabelas de vapor (IAPWS-IF97): h<sub>1</sub> = 191,81 kJ/kg (líquido saturado a 10 kPa, 45,8 °C) e h<sub>2s</sub> = 196,85 kJ/kg a 5 MPa com a mesma entropia, ou seja, 5,04 kJ/kg, o mesmo valor da conta rápida.</p><p>Com a eficiência de 85%, a entalpia real de saída é h<sub>2</sub> = 191,81 + 5,93 = 197,74 kJ/kg, e a água sai a cerca de 46,2 °C: a bomba praticamente não aquece o fluido.</p><h2>Perguntas frequentes</h2><h3>Qual o volume específico da água líquida saturada a 10 kPa?</h3><p>Cerca de 0,00101 m³/kg, a 45,8 °C (tabela de saturação por pressão).</p><h3>O trabalho da bomba é grande no ciclo Rankine?</h3><p>Não. Fica em poucos kJ/kg, contra centenas de kJ/kg da turbina, por isso a razão de trabalho reverso do ciclo Rankine é pequena (em geral abaixo de 2%).</p>",
-  "sem_video": true,
-  "data": "2026-12-10"
  }
 ]

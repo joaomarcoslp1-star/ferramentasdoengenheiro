@@ -10,6 +10,9 @@ DOMAIN = "https://ferramentasdoengenheiro.com"
 SITE = "Ferramentas do Engenheiro"
 SITE_EN = "Engineer's Tools"
 IG = "https://www.instagram.com/ferramentasdoengenheiro/"
+FB = "https://www.facebook.com/profile.php?id=61597677860262"
+LI = "https://www.linkedin.com/company/145514713/"
+YT = "https://www.youtube.com/@ferramentasdoengenheiro"
 TODAY = date.today().isoformat()
 
 LINKS = {
@@ -237,7 +240,7 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <p style="font-size:.8rem;opacity:.8">These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer.</p>"""
     else:
         foot = f"""<p><b style="color:#fff">{SITE}</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
-<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/radar/">Radar</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="/en/">English</a></p>
+<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/radar/">Radar</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="{YT}" rel="noopener" target="_blank">YouTube</a><a href="{LI}" rel="noopener" target="_blank">LinkedIn</a><a href="{FB}" rel="noopener" target="_blank">Facebook</a><a href="/en/">English</a></p>
 <p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>"""
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}">
@@ -408,7 +411,7 @@ def build():
 <h2 class="sec-t">Por que usar</h2>
 <p class="note"><b>Fórmula aberta e norma citada.</b> Toda ferramenta mostra o método, as unidades e um exemplo resolvido, para você conferir o resultado. Os valores digitados ficam só no seu navegador.</p></div>"""
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/", "inLanguage": "pt-BR"},
-          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": f"{DOMAIN}/img/logo-512.png", "sameAs": [IG]}]
+          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": f"{DOMAIN}/img/logo-512.png", "sameAs": [IG, YT, LI, FB]}]
     write("/", layout(path="/", title=SITE, page_title=f"{SITE}: calculadoras e simulados de engenharia grátis",
                       desc=f"{NQ} questões grátis de Engenharia Mecânica com resolução comentada para concursos, e calculadoras gratuitas de engenharia (tinta, queda de tensão, peso de aço, perda de carga).",
                       body=body, active="/", jsonld=ld))

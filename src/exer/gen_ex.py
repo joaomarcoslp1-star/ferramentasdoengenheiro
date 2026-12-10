@@ -8,7 +8,7 @@ SS = '/home/claude/site_src'
 TOOLN = {'/calculadoras/vigas-cortante-e-momento-fletor/': 'calculadora de vigas', '/calculadoras/momento-de-inercia/': 'calculadora de momento de inércia',
          '/calculadoras/tabela-de-perfis-e-tubos/': 'tabela de perfis e tubos', '/calculadoras/torque-de-aperto-de-parafusos/': 'calculadora de torque de aperto',
          '/calculadoras/categoria-vaso-de-pressao-nr-13/': 'calculadora de categoria NR-13', '/calculadoras/perda-de-carga/': 'calculadora de perda de carga',
-         '/calculadoras/queda-de-tensao/': 'calculadora de queda de tensão', '/simulados/questoes-de-termodinamica/': 'lista de questões de Termodinâmica'}
+         '/calculadoras/queda-de-tensao/': 'calculadora de queda de tensão'}
 BOX = 'background:#f6f8fb;border:1px solid #dde3ec;border-radius:12px;padding:18px 20px;margin:14px 0'
 
 def post(e):
@@ -18,7 +18,6 @@ def post(e):
     vid = (f'<figure style="margin:8px auto 24px;max-width:340px;text-align:center"><video controls playsinline preload="none" poster="/ig/ex-{k}/poster.jpg" '
            f'style="width:100%;border-radius:14px;background:#0f2742;aspect-ratio:9/16" aria-label="Vídeo: resolução do exercício"><source src="/ig/ex-{k}/reel.mp4" type="video/mp4"></video>'
            f'<figcaption style="font-size:.85rem;color:#5a6575;margin-top:6px">▶ Resolução narrada em menos de 1 minuto.</figcaption></figure>')
-    if e.get('sem_video'): vid = ''
     enun = f'<h2>Enunciado</h2><div style="{BOX}"><p style="margin-top:0">{e["enunciado"]}</p><div class="exfig" style="max-width:520px;margin:0 auto;background:#0f2742;border-radius:10px;padding:10px">{FIGS[e["fig"]]().replace("<svg ", '<svg style="width:100%;height:auto;display:block" ', 1)}</div>'
     if conc:
         enun += '<div id="alts" style="margin-top:14px">' + ''.join(
@@ -32,12 +31,12 @@ def post(e):
     sol = (f'<details style="{BOX}"><summary style="cursor:pointer;font-weight:700;font-size:1.1rem">Ver a resolução</summary>'
            f'<ol style="padding-left:22px">{passos}</ol><p style="background:#e8f5ec;color:#123d24;border-radius:8px;padding:12px 16px;font-weight:700">Resposta: {e["resposta"]}</p>'
            f'<p style="border-left:4px solid #f28c28;padding:6px 14px;background:#fff7ee">{e["dica"]}</p></details>')
-    cta = (f'<p style="{BOX};border-left:4px solid #1f6feb">' + (f'Treine mais na <a href="{e["tool"]}"><b>{TOOLN[e["tool"]]}</b></a>, com resolução comentada.' if e['tool'].startswith('/simulados/') else f'Quer testar com outros valores? Use a <a href="{e["tool"]}"><b>{TOOLN[e["tool"]]}</b></a>, grátis e sem cadastro.')
+    cta = (f'<p style="{BOX};border-left:4px solid #1f6feb">Quer testar com outros valores? Use a <a href="{e["tool"]}"><b>{TOOLN[e["tool"]]}</b></a>, grátis e sem cadastro.'
            + (' Treine mais no <a href="/simulados/engenharia-mecanica-petrobras/">simulado de Engenharia Mecânica</a>.' if conc else '') + '</p>')
     outros = [x for x in EX if x['publico'] == e['publico'] and x is not e]
     lista = '<h2>Mais exercícios</h2><ul>' + ''.join(f'<li><a href="/exercicios/{x["slug"]}/">{x["titulo"]}</a></li>' for x in outros) + '</ul><p><a href="/exercicios/">Ver todos os exercícios</a></p>'
     return (f'<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#1c2430;max-width:860px;margin:0 auto">'
-            f'{intro}{enun}{vid}<h2>Resolução</h2><p>Pausou e tentou? Abra para conferir.</p>{sol}{cta}{e.get("extra", "")}{lista}</div>')
+            f'{intro}{enun}{vid}<h2>Resolução</h2><p>Pausou e tentou? Abra para conferir.</p>{sol}{cta}{lista}</div>')
 
 COVER = """<html><head><meta charset=utf-8><style>body{{margin:0;width:1200px;height:630px;background:#0f2742;font-family:Arial,Helvetica,sans-serif;color:#fff;position:relative;overflow:hidden}}
 .g{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}}
