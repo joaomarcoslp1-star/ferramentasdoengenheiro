@@ -36,7 +36,7 @@ def post(e):
     outros = [x for x in EX if x['publico'] == e['publico'] and x is not e]
     lista = '<h2>Mais exercícios</h2><ul>' + ''.join(f'<li><a href="/exercicios/{x["slug"]}/">{x["titulo"]}</a></li>' for x in outros) + '</ul><p><a href="/exercicios/">Ver todos os exercícios</a></p>'
     return (f'<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#1c2430;max-width:860px;margin:0 auto">'
-            f'{intro}{enun}{vid}<h2>Resolução</h2><p>Pausou e tentou? Abra para conferir.</p>{sol}{cta}{lista}</div>')
+            f'{intro}{enun}{vid}<h2>Resolução</h2><p>Pausou e tentou? Abra para conferir.</p>{sol}{cta}{e.get("extra", "")}{lista}</div>')
 
 COVER = """<html><head><meta charset=utf-8><style>body{{margin:0;width:1200px;height:630px;background:#0f2742;font-family:Arial,Helvetica,sans-serif;color:#fff;position:relative;overflow:hidden}}
 .g{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}}

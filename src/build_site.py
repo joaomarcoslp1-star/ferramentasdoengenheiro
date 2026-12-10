@@ -84,8 +84,8 @@ PAGES = [
          desc="Descubra grátis se o vaso entra na NR-13, a classe do fluido, o grupo de risco P·V, a categoria (I a V) e os prazos de inspeção externa e interna, com e sem SPIE.",
          card="Enquadramento, P·V, grupo, categoria I a V e prazos de inspeção pela NR-13.", tag="Segurança · NR-13", date="2026-11-27"),
     dict(slug="calculadoras/torque-de-aperto-de-parafusos", kind="calc", src="site_src/posts/post-torque-parafusos.html", img="torque-parafusos.jpg",
-         title="Calculadora de Torque de Aperto de Parafusos (com Tabela 8.8, 10.9 e 12.9)", short="Torque de aperto de parafusos",
-         desc="Calcule grátis o torque de aperto e a pré-carga de parafusos métricos M3 a M48, classes 4.6 a 12.9, pela condição da rosca. Com tabela pronta e exemplo resolvido.",
+         title="Torque de Aperto de Parafusos: Calculadora e Tabela M6, M8, M10, M12 (8.8, 10.9 e 12.9)", short="Torque de aperto de parafusos",
+         desc="Torque e pré-carga de parafusos M3 a M48, classes 4.6 a 12.9. Ex.: M6 12.9 = 17,5 N·m; M10 8.8 = 50 N·m; M12 8.8 = 88 N·m (zincado). Calculadora grátis, com kgf·m.",
          card="Torque e pré-carga de parafusos M3 a M48, classes 4.6 a 12.9, com tabela pronta.", tag="Elementos de máquinas", date="2026-11-26"),
     dict(slug="calculadoras/cilindro-hidraulico", kind="calc", src="site_src/posts/post-cilindro-hidraulico.html", img="cilindro-hidraulico.jpg",
          title="Calculadora de Cilindro Hidráulico: Força, Velocidade, Vazão e Potência", short="Cilindro hidráulico",
@@ -107,11 +107,17 @@ PAGES = [
 
 MATS = json.load(open(f"{SRC}/posts/materias.json", encoding="utf-8"))
 NQ = sum(int(m['n']) for m in MATS)
+MAT_SEO = {  # título e descrição sob medida por matéria (rodadas de SEO)
+    "questoes-de-mecanica-dos-fluidos": dict(
+        title="Questões de Mecânica dos Fluidos Resolvidas: Reynolds, Perda de Carga e Bernoulli (100 Comentadas)",
+        desc="100 questões de Mecânica dos Fluidos resolvidas no estilo Cesgranrio: escoamento em tubos, número de Reynolds, perda de carga (Darcy), Bernoulli, manometria e densidade relativa."),
+}
 for m in MATS:
     PAGES.append(dict(slug=f"simulados/{m['slug']}", kind="mat", src=f"site_src/posts/materia-{m['slug']}.html", img=f"{m['slug']}.jpg", n=int(m['n']),
         title=f"Questões de {m['mat']} para Concurso Petrobras e Transpetro ({m['n']} Questões Comentadas)", short=f"Questões de {m['mat']}",
         desc=f"{m['n']} questões inéditas de {m['mat']} no estilo Cesgranrio, com resumo do que mais cai, fórmulas, pegadinhas e resolução comentada.",
         card=f"{m['n']} questões inéditas, resumo de fórmulas e pegadinhas da banca.", tag="Concursos", date=m.get("date", "2026-11-26")))
+    PAGES[-1].update(MAT_SEO.get(m["slug"], {}))
 
 CSS = r"""
 :root{--az:#0f2742;--az2:#163d6b;--azl:#1f6feb;--la:#f28c28;--la2:#f9a24b;--tx:#1c2430;--su:#5a6575;--bo:#dde3ec;--bg:#f6f8fb}
@@ -181,6 +187,8 @@ for _e in _json.load(open(ROOT + "/site_src/exer/exercicios.json", encoding="utf
               f"{_e['titulo']}. Exercício de {_e['materia']} resolvido passo a passo, com figura, vídeo e calculadora para conferir."),
         card=("Questão estilo banca com resolução comentada e a pegadinha." if _c else "Resolvido passo a passo, com vídeo de 40 segundos."),
         tag=("Concursos · " if _c else "Faculdade · ") + _e["materia"], date="2026-11-27"))
+    if _e.get("seo_titulo"): PAGES[-1]["title"] = _e["seo_titulo"]
+    if _e.get("seo_desc"): PAGES[-1]["desc"] = _e["seo_desc"]
 
 ORDEM = ["Termodinâmica", "Mecânica dos Fluidos", "Resistência dos Materiais", "Transferência de Calor", "Máquinas de Fluxo", "Elementos de Máquinas",
          "Materiais e Tratamentos Térmicos", "Fabricação e Soldagem", "Ciclos de Potência", "Motores de Combustão", "Dinâmica", "Vibrações",
