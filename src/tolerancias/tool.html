@@ -1,0 +1,155 @@
+<div id="eng-tol">
+<style>
+#eng-tol{--azul:#3E63DD;--lar:#f28c28;--borda:#dde3ec;--suave:#5a6575;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c2430;line-height:1.5;max-width:860px;margin:0 auto}
+#eng-tol *{box-sizing:border-box}
+#eng-tol .card{background:#f6f8fb;border:1px solid var(--borda);border-radius:12px;padding:18px;margin:0 0 16px}
+#eng-tol h3{margin:0 0 2px;font-size:1.15rem}
+#eng-tol .sub{margin:0 0 14px;color:var(--suave);font-size:.9rem}
+#eng-tol label{display:block;font-size:.78rem;font-weight:600;color:#3a4452}
+#eng-tol input,#eng-tol select{width:100%;padding:8px 9px;border:1px solid #c4ccd8;border-radius:8px;font-size:.95rem;background:#fff;color:#1c2430;margin-top:3px;font-family:inherit}
+#eng-tol .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+#eng-tol .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#eng-tol .hide{display:none!important}
+#eng-tol .res{background:#fff;border:1px solid var(--borda);border-left:5px solid var(--lar);border-radius:10px;padding:16px;margin-bottom:16px}
+#eng-tol .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#eng-tol .kpi{background:#f6f8fb;border-radius:8px;padding:10px}
+#eng-tol .kpi span{display:block;font-size:.75rem;color:var(--suave);font-weight:600}
+#eng-tol .kpi b{font-size:1.15rem}
+#eng-tol .kpi small{display:block;font-size:.8rem;color:var(--suave)}
+#eng-tol .kpi.main{background:#fff4e8}
+#eng-tol .kpi.main b{color:#b35f00}
+#eng-tol table{border-collapse:collapse;width:100%;font-size:.88rem}
+#eng-tol td,#eng-tol th{padding:5px 8px;border-bottom:1px solid #eef1f5;text-align:right}
+#eng-tol td:first-child,#eng-tol th:first-child{text-align:left}
+#eng-tol th{background:#f6f8fb;font-size:.78rem;color:#3a4452}
+#eng-tol tr.on td{background:#fff4e8;font-weight:700}
+#eng-tol .nota{font-size:.8rem;color:var(--suave);margin:8px 0 0}
+#eng-tol .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#eng-tol .tabs button{border:1px solid #c4ccd8;background:#fff;border-radius:99px;padding:7px 14px;font:600 .85rem system-ui,sans-serif;cursor:pointer;color:#3a4452}
+#eng-tol .tabs button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+#eng-tol .tipo{display:inline-block;font-weight:800;padding:3px 10px;border-radius:99px;font-size:.85rem}
+#eng-tol svg{width:100%;height:auto;display:block}
+@media(max-width:640px){#eng-tol .g{grid-template-columns:1fr 1fr}#eng-tol .kpis{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="tabs" role="tablist">
+  <button type="button" class="on" data-t="aj">Ajuste furo × eixo</button>
+  <button type="button" data-t="cl">Tabela de uma classe</button>
+</div>
+
+<div data-p="aj">
+<div class="card">
+  <h3>Ajuste</h3>
+  <p class="sub">Informe o diâmetro nominal e as classes do furo e do eixo, ou escolha um ajuste recomendado.</p>
+  <div class="g">
+    <div><label for="et-d">Diâmetro nominal (mm)</label><input id="et-d" type="number" min="0.1" max="500" step="any" value="25"></div>
+    <div style="grid-column:span 2"><label for="et-pre">Ajuste recomendado (furo-base)</label><select id="et-pre"></select></div>
+  </div>
+  <div class="g">
+    <div><label>Furo</label><div class="g2"><select id="et-fl" aria-label="Letra do furo"></select><select id="et-fg" aria-label="Grau do furo"></select></div></div>
+    <div><label>Eixo</label><div class="g2"><select id="et-el" aria-label="Letra do eixo"></select><select id="et-eg" aria-label="Grau do eixo"></select></div></div>
+    <div><label for="et-u">Mostrar afastamentos em</label><select id="et-u"><option value="um">µm</option><option value="mm">mm</option></select></div>
+  </div>
+</div>
+<div class="res">
+  <p style="margin:0 0 10px"><b id="tr-nome">Ø25 H7/g6</b> · <span id="tr-tipo" class="tipo"></span></p>
+  <div class="kpis">
+    <div class="kpi"><span>Furo</span><b id="tr-f">—</b><small id="tr-f2"></small></div>
+    <div class="kpi"><span>Eixo</span><b id="tr-e">—</b><small id="tr-e2"></small></div>
+    <div class="kpi main"><span id="tr-jl">Folga</span><b id="tr-j">—</b><small id="tr-j2"></small></div>
+  </div>
+  <div id="tr-svg"></div>
+  <p class="nota" id="tr-nota"></p>
+</div>
+</div>
+
+<div data-p="cl" class="hide">
+<div class="card">
+  <h3>Afastamentos de uma classe em todas as faixas</h3>
+  <p class="sub">Furos em maiúscula (H7), eixos em minúscula (g6). Valores em µm.</p>
+  <div class="g">
+    <div><label for="ec-t">Peça</label><select id="ec-t"><option value="f">Furo</option><option value="e">Eixo</option></select></div>
+    <div><label for="ec-l">Letra</label><select id="ec-l"></select></div>
+    <div><label for="ec-g">Grau (IT)</label><select id="ec-g"></select></div>
+  </div>
+</div>
+<div class="res" style="overflow-x:auto">
+  <table><thead><tr><th>Faixa (mm)</th><th>Superior</th><th>Inferior</th><th>Tolerância</th></tr></thead><tbody id="ec-tab"></tbody></table>
+  <p class="nota">Faixas "acima de … até …, inclusive". Fonte dos valores: tolerâncias-padrão e afastamentos fundamentais da ISO 286-1.</p>
+</div>
+</div>
+
+<script>
+(function(){
+var D=/*DADOS*/null;
+var R=document.getElementById('eng-tol'),$=function(i){return document.getElementById(i)};
+var PRE=[['H11/c11','folga larga: peças com folga grande, montagem em campo, pinos com sujeira'],['H9/d9','folga livre: mancais com pouca precisão, rotação alta, temperaturas que variam'],
+ ['H8/f7','rotação justa: mancais de deslizamento comuns, eixos de máquinas'],['H7/g6','deslizante: peças que deslizam com precisão (guias, embuchamentos)'],
+ ['H7/h6','posicionamento com folga: peças que se montam à mão e ficam paradas'],['H7/k6','incerto (posicionamento): polias, engrenagens e acoplamentos com chaveta'],
+ ['H7/n6','incerto mais apertado: montagem com prensa leve'],['H7/p6','interferência leve: buchas prensadas, posicionamento rígido'],['H7/s6','interferência média: bucha de bronze em cubo de aço, ajuste prensado ou a quente']];
+function nf(x,d){return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function sg(x){return (x>0?'+':x<0?'−':'')+nf(Math.abs(x),x%1?1:0)}
+function idx(d,L){for(var i=0;i<L.length;i++)if(d<=L[i])return i;return -1}
+function val(t,d){return Array.isArray(t)?t[idx(d,D.MAIN)]:t[String(D.SUB[idx(d,D.SUB)])]}
+function it(n,d){return D.IT[n][idx(d,D.MAIN)]}
+function eixo(l,n,d){var T=it(n,d);if(l==='js')return[T/2,-T/2];
+  if(D.ES[l]){var es=val(D.ES[l],d);return[es,es-T]}
+  var ei=val(D.EI[l],d);if(l==='k'&&!(n>=4&&n<=7))ei=0;return[ei+T,ei]}
+function furo(L,n,d){var T=it(n,d),l=L.toLowerCase();if(L==='JS')return[T/2,-T/2];
+  if(D.ES[l]){var EI=-val(D.ES[l],d);return[EI+T,EI]}
+  var ei=val(D.EI[l],d),dl=d>3?T-it(n-1,d):0,ES;
+  if(('kmn'.indexOf(l)>=0&&n<=8)||('prs'.indexOf(l)>=0&&n<=7)){ES=-ei+dl;if(l==='m'&&n===6&&d>250&&d<=315)ES=-9}
+  else ES=l==='k'?0:-ei;
+  return[ES,ES-T]}
+window.ISO286={eixo:eixo,furo:furo,D:function(x){D=x}};
+function opts(sel,arr,v){sel.innerHTML=arr.map(function(a){return'<option'+(String(a)===String(v)?' selected':'')+'>'+a+'</option>'}).join('')}
+function graus(sel,lst,cur){var v=lst.indexOf(+cur)>=0?cur:(lst.indexOf(7)>=0?7:lst.indexOf(6)>=0?6:lst[0]);opts(sel,lst,v)}
+function faixa(d){var i=idx(d,D.MAIN);return (i?D.MAIN[i-1]:0)+' a '+D.MAIN[i]}
+function fmt(x,u){return u==='mm'?sg(x/1000).replace(/(\d),(\d)$/,'$1,$2'):sg(x)}
+function mmv(x){return (x>0?'+':x<0?'−':'')+nf(Math.abs(x)/1000,3)}
+function svg(f,e,n){var lo=Math.min(f[1],e[1],0),hi=Math.max(f[0],e[0],0),pad=(hi-lo)*0.12||5;lo-=pad;hi+=pad;
+  var H=170,y=function(v){return 14+(hi-v)/(hi-lo)*(H-28)},z=y(0);
+  var s='<svg viewBox="0 0 520 '+H+'" role="img" aria-label="Posição das zonas de tolerância"><line x1="20" x2="500" y1="'+z+'" y2="'+z+'" stroke="#1c2430" stroke-width="1.5"/><text x="502" y="'+(z+4)+'" font-size="11" fill="#1c2430" text-anchor="end" dy="-6">linha zero (Ø'+nf(n,n%1?2:0)+')</text>';
+  function box(x,a,b,c,t){var y1=y(a),y2=y(b);return'<rect x="'+x+'" y="'+y1+'" width="120" height="'+Math.max(2,y2-y1)+'" fill="'+c+'" fill-opacity=".85" rx="3"/><text x="'+(x+60)+'" y="'+(y1-4)+'" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2430">'+t+'</text>'}
+  s+=box(110,f[0],f[1],'#3E63DD','Furo')+box(290,e[0],e[1],'#f28c28','Eixo');
+  return s+'</svg>'}
+function calc(){
+  var d=parseFloat(String($('et-d').value).replace(',','.')),u=$('et-u').value;
+  if(!(d>0&&d<=500)){$('tr-nota').textContent='Use um diâmetro entre 0,1 e 500 mm.';return}
+  var FL=$('et-fl').value,fg=+$('et-fg').value,el=$('et-el').value,eg=+$('et-eg').value;
+  var f=furo(FL,fg,d),e=eixo(el,eg,d),fmax=f[0]-e[1],fmin=f[1]-e[0];
+  $('tr-nome').textContent='Ø'+nf(d,d%1?2:0)+' '+FL+fg+'/'+el+eg;
+  $('tr-f').textContent=fmt(f[0],u)+' / '+fmt(f[1],u)+(u==='um'?' µm':' mm');
+  $('tr-f2').textContent=nf(d+f[1]/1000,3)+' a '+nf(d+f[0]/1000,3)+' mm (IT'+fg+' = '+nf(it(fg,d),0)+' µm)';
+  $('tr-e').textContent=fmt(e[0],u)+' / '+fmt(e[1],u)+(u==='um'?' µm':' mm');
+  $('tr-e2').textContent=nf(d+e[1]/1000,3)+' a '+nf(d+e[0]/1000,3)+' mm (IT'+eg+' = '+nf(it(eg,d),0)+' µm)';
+  var t=$('tr-tipo'),jl=$('tr-jl'),j=$('tr-j'),j2=$('tr-j2');
+  function um(x){return nf(x,x%1?1:0)+' µm'}
+  if(fmin>=0){t.textContent='AJUSTE COM FOLGA';t.style.background='#e6f4ea';t.style.color='#1a7f37';jl.textContent='Folga';j.textContent=um(fmin)+' a '+um(fmax);j2.textContent='mínima a máxima'}
+  else if(fmax<=0){t.textContent='AJUSTE COM INTERFERÊNCIA';t.style.background='#fde8e8';t.style.color='#b42318';jl.textContent='Interferência';j.textContent=um(-fmax)+' a '+um(-fmin);j2.textContent='mínima a máxima'}
+  else{t.textContent='AJUSTE INCERTO (TRANSIÇÃO)';t.style.background='#fff4e5';t.style.color='#b35f00';jl.textContent='Folga máx. / interf. máx.';j.textContent=um(fmax)+' / '+um(-fmin);j2.textContent='pode sair com folga ou com aperto'}
+  $('tr-svg').innerHTML=svg(f,e,d);
+  var p=PRE.filter(function(x){return x[0]===FL+fg+'/'+el+eg})[0];
+  $('tr-nota').textContent='Faixa de '+faixa(d)+' mm. '+(p?FL+fg+'/'+el+eg+': '+p[1]+'.':'Folga = furo − eixo; valor negativo é interferência.');
+  $('et-pre').value=p?p[0]:'';
+}
+function tabela(){
+  var tp=$('ec-t').value,l=$('ec-l').value,n=+$('ec-g').value,h='',a=0;
+  var bounds=(l.toLowerCase()==='c'||'rs'.indexOf(l.toLowerCase())>=0)?D.SUB:D.MAIN;
+  bounds.forEach(function(b){var d=(a+b)/2,v=tp==='f'?furo(l,n,d):eixo(l,n,d);
+    h+='<tr><td>'+nf(a,0)+' a '+nf(b,0)+'</td><td>'+sg(v[0])+'</td><td>'+sg(v[1])+'</td><td>'+nf(v[0]-v[1],0)+'</td></tr>';a=b});
+  $('ec-tab').innerHTML=h}
+function letras(tp){var G=tp==='f'?D.GF:D.GE;opts($('ec-l'),Object.keys(G),tp==='f'?'H':'h');graus($('ec-g'),G[$('ec-l').value],7)}
+R.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){R.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});R.querySelectorAll('[data-p]').forEach(function(p){p.classList.toggle('hide',p.dataset.p!==b.dataset.t)})}});
+$('et-pre').innerHTML='<option value="">Escolha…</option>'+PRE.map(function(p){return'<option value="'+p[0]+'">'+p[0]+' · '+p[1].split(':')[0]+'</option>'}).join('');
+opts($('et-fl'),Object.keys(D.GF),'H');graus($('et-fg'),D.GF.H,7);opts($('et-el'),Object.keys(D.GE),'g');graus($('et-eg'),D.GE.g,6);
+$('et-pre').onchange=function(){var v=this.value;if(!v)return;var m=v.match(/^([A-Z]+)(\d+)\/([a-z]+)(\d+)$/);
+  $('et-fl').value=m[1];graus($('et-fg'),D.GF[m[1]],m[2]);$('et-fg').value=m[2];$('et-el').value=m[3];graus($('et-eg'),D.GE[m[3]],m[4]);$('et-eg').value=m[4];calc()};
+$('et-fl').onchange=function(){graus($('et-fg'),D.GF[this.value],$('et-fg').value);calc()};
+$('et-el').onchange=function(){graus($('et-eg'),D.GE[this.value],$('et-eg').value);calc()};
+['et-d','et-fg','et-eg','et-u'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+$('ec-t').onchange=function(){letras(this.value);tabela()};$('ec-l').onchange=function(){graus($('ec-g'),($('ec-t').value==='f'?D.GF:D.GE)[this.value],$('ec-g').value);tabela()};$('ec-g').onchange=tabela;
+letras('f');tabela();calc();
+})();
+</script>
+</div>
