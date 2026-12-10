@@ -72,7 +72,10 @@ desgastar_tudo(); entorno()
 
 def renderiza():
     if globals().get('VIDEO', False):
-        r = sc.render; r.image_settings.file_format = 'FFMPEG'
+        r = sc.render
+        try: r.image_settings.media_type = 'VIDEO'
+        except Exception as e: print('media_type', e)
+        r.image_settings.file_format = 'FFMPEG'
         try:
             r.ffmpeg.format = 'MPEG4'; r.ffmpeg.codec = 'H264'; r.ffmpeg.constant_rate_factor = 'HIGH'; r.ffmpeg.ffmpeg_preset = 'GOOD'
         except Exception as e: print('ffmpeg cfg', e)
