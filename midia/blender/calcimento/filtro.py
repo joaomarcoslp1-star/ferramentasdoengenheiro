@@ -200,17 +200,39 @@ def ventilador(loc, rot_z=0.0, D_rotor=1.6, nome='ventilador'):
     rmax = r0 * math.exp(k * 2 * math.pi)
     poli = [(r0, H)] + esp + [(rmax, H)]
     _extrudar_perfil('voluta', list(reversed(poli)), -b / 2, b / 2, M['ch'], raiz, bevel=0.01)
-    # entrada (bocal) no lado
-    bo = cil((0, -b / 2 - 0.5, 0), (0, -b / 2, 0), R * 0.62, M['ch'], v=40, nome='bocal'); bo.parent = raiz
-    # eixo, mancais, acoplamento e motor
-    ex = cil((0, b / 2, 0), (0, b / 2 + 1.4, 0), 0.06, M['aco'], v=16, nome='eixo'); ex.parent = raiz
+    # reforços em barra chata contornando as faces laterais da voluta
+    for y in (-b / 2 - 0.01, b / 2 + 0.01):
+        for i in range(len(poli)):
+            p0 = poli[i]; p1 = poli[(i + 1) % len(poli)]
+            c = cil((p0[0], y, p0[1]), (p1[0], y, p1[1]), 0.03, M['ch'], v=6, nome='reforco_voluta'); c.parent = raiz
+    for th in (0.6, 1.6, 2.6, 3.6, 4.6, 5.6):
+        r = r0 * math.exp(k * th); c = caixa((0.08, b + 0.04, 0.08), (r * math.cos(th), 0, r * math.sin(th)), M['ch'], rot=(0, -th, 0), nome='nervura'); c.parent = raiz
+    # flange de saída e porta de inspeção
+    fl = caixa((rmax - r0 + 0.2, b + 0.2, 0.06), ((rmax + r0) / 2, 0, H), M['ch'], nome='flange_saida'); fl.parent = raiz
+    pt = caixa((0.5, 0.04, 0.4), (r0 * 1.3 * math.cos(3.9), -b / 2 - 0.03, r0 * 1.3 * math.sin(3.9)), M['ch'], nome='porta_insp', bevel=0.01); pt.parent = raiz
+    for (dx, dz) in ((-0.2, -0.15), (0.2, -0.15), (-0.2, 0.15), (0.2, 0.15)):
+        pf = cil((r0 * 1.3 * math.cos(3.9) + dx, -b / 2 - 0.08, r0 * 1.3 * math.sin(3.9) + dz), (r0 * 1.3 * math.cos(3.9) + dx, -b / 2 - 0.03, r0 * 1.3 * math.sin(3.9) + dz), 0.02, M['aco'], v=6, nome='manipulo'); pf.parent = raiz
+    # caixa de entrada com flange e bocal
+    bo = cil((0, -b / 2 - 0.45, 0), (0, -b / 2, 0), R * 0.62, M['ch'], v=48, nome='bocal'); bo.parent = raiz
+    fe = torno('flange_entrada', [(R * 0.62, -0.03), (R * 0.62 + 0.1, -0.03), (R * 0.62 + 0.1, 0.03), (R * 0.62, 0.03), (R * 0.62, -0.03)], M['ch'], seg=48)
+    fe.rotation_euler = (math.pi / 2, 0, 0); fe.location = (0, -b / 2 - 0.45, 0); fe.parent = raiz
+    # eixo, mancais com pedestal, acoplamento com proteção em grade e motor
+    ex = cil((0, b / 2, 0), (0, b / 2 + 1.4, 0), 0.07, M['aco'], v=16, nome='eixo'); ex.parent = raiz
     for y in (b / 2 + 0.35, b / 2 + 0.95):
-        mc = caixa((0.35, 0.25, 0.3), (0, y, -0.05), M['ch'], nome='mancal'); mc.parent = raiz
+        mc = torno('mancal', [(0.07, -0.12), (0.2, -0.12), (0.22, 0), (0.2, 0.12), (0.07, 0.12), (0.07, -0.12)], M['ch'], seg=32)
+        mc.rotation_euler = (math.pi / 2, 0, 0); mc.location = (0, y, 0); mc.parent = raiz
+        pd = caixa((0.5, 0.22, R * 1.5 - 0.15), (0, y, -(R * 1.5) / 2 - 0.05), M['ch'], nome='pedestal'); pd.parent = raiz
+        for xx in (-0.2, 0.2):
+            pf = cil((xx, y, -0.12), (xx, y, 0.0), 0.02, M['aco'], v=6, nome='paraf_mancal'); pf.parent = raiz
     ac = cil((0, b / 2 + 1.35, 0), (0, b / 2 + 1.55, 0), 0.16, M['aco'], v=24, nome='acopl'); ac.parent = raiz
+    gd = caixa((0.5, 0.45, 0.5), (0, b / 2 + 1.45, 0.02), M['am'], nome='protecao_acopl'); gd.parent = raiz
+    bm = bmesh.new(); bm.from_mesh(gd.data); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=8, use_grid_fill=True); bm.to_mesh(gd.data); bm.free()
+    wf = gd.modifiers.new('grade', 'WIREFRAME'); wf.thickness = 0.01
     mo = cil((0, b / 2 + 1.55, 0), (0, b / 2 + 2.55, 0), 0.34, M['mo'], v=32, nome='motor'); mo.parent = raiz
-    for k in range(12):
-        a = 2 * math.pi * k / 12
-        al = caixa((0.03, 0.9, 0.06), (0.35 * math.cos(a), b / 2 + 2.05, 0.35 * math.sin(a)), M['mo'], rot=(0, -a, 0), nome='aleta_m'); al.parent = raiz
+    for kk in range(12):
+        aa = 2 * math.pi * kk / 12
+        al = caixa((0.03, 0.9, 0.06), (0.35 * math.cos(aa), b / 2 + 2.05, 0.35 * math.sin(aa)), M['mo'], rot=(0, -aa, 0), nome='aleta_m'); al.parent = raiz
+    cxl = caixa((0.25, 0.3, 0.22), (0, b / 2 + 1.9, 0.42), M['mo'], nome='caixa_ligacao'); cxl.parent = raiz
     base = caixa((2.2, 3.6, 0.25), (0, b / 2 + 0.9, -R * 1.5), M['es'], nome='base'); base.parent = raiz
     for (x, y) in ((-0.3, b / 2 + 2.05), (0.3, b / 2 + 2.05)):
         pe = caixa((0.12, 0.6, R * 1.5 - 0.34), (x, y, -R * 1.5 + (R * 1.5 - 0.34) / 2), M['es'], nome='pe_motor'); pe.parent = raiz

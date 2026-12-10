@@ -176,17 +176,17 @@ if SHOT in ('visao', 'final'):
 elif SHOT == 'transferencia':
     N = 120; sc.frame_start, sc.frame_end = 0, N - 1
     torre_transferencia((0, 0, 0), M)
-    correia((-45, 0, 1.5), (0, 0, 14.5), M, galeria=False); correia((1.0, 0, 9.4), (40, 0, 16.0), M, galeria=False)
-    duto((3.0, 0, 11.4), (3.0, 0, 16.0), 0.3, M); duto((3.0, 0, 16.0), (3.0, 12, 16.0), 0.3, M)
+    correia((-45, 0, 4.5), (0, 0, 14.6), M, galeria=False); correia((-1.0, 0, 9.55), (40, 0, 15.5), M, galeria=False)
+    duto((3.0, 0, 11.4), (3.0, 0, 16.5), 0.3, M); duto((3.0, 0, 16.5), (3.0, 14, 16.5), 0.3, M)
     # nuvem de pó saindo da queda do chute, parte captada pela coifa
-    rng = np.random.default_rng(8); n = 2500
+    rng = np.random.default_rng(8); n = 12000
     t0 = rng.random(n) * 4.0; ang = rng.random(n) * 2 * np.pi; vr = rng.uniform(0.2, 1.2, n); cap = rng.random(n) < 0.85
-    po = nuvem('po', n, 0.03, mat_po(cor=(0.70, 0.66, 0.58)))
-    base = np.array([1.0, 0.0, 9.6])
+    po = nuvem('po', n, 0.018, mat_po(cor=(0.70, 0.66, 0.58)))
+    base = np.array([0.8, 0.0, 10.1])
     def pos(t):
         u = np.clip(t - t0, 0, None)
         p = base[None, :] + np.stack([vr * np.cos(ang) * np.minimum(u, 0.6), vr * np.sin(ang) * np.minimum(u, 0.6) * 0.5, 0.4 * np.minimum(u, 0.6)], 1)
-        alvo = np.array([3.0, 0.0, 11.0]); k = np.clip((u - 0.5) / 0.6, 0, 1)[:, None]
+        alvo = np.array([3.0, 0.0, 11.4]); k = np.clip((u - 0.5) / 0.6, 0, 1)[:, None]
         p = np.where(cap[:, None], p * (1 - k) + (alvo + np.stack([np.zeros(n), np.zeros(n), (u - 1.1).clip(0) * 3.0], 1)) * k, p + np.stack([np.zeros(n), np.zeros(n), 0.2 * u], 1))
         esc = np.where(t >= t0, 1.0, 0.0) * np.where(cap & (u > 1.6), 0.0, 1.0)
         return p, esc

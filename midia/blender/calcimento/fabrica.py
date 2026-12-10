@@ -192,10 +192,28 @@ def torre_transferencia(loc, M=None, h=14.0, nome='transferencia'):
     for z in (h - 0.3, h + 4):
         lj = caixa((6.6, 6.6, 0.15), (0, 0, z), M['gr'], nome='piso_tt'); lj.parent = raiz
         guarda_corpo([(-3.3, -3.3, z), (3.3, -3.3, z), (3.3, 3.3, z), (-3.3, 3.3, z), (-3.3, -3.3, z)], M, raiz)
-    ch = caixa((1.4, 1.6, 4.0), (0, 0, h - 2.0), M['ch'], nome='chute', bevel=0.03); ch.parent = raiz
-    # guias de saia (skirt) sobre a correia de baixo, com coifa
-    sk = caixa((5.0, 1.5, 0.9), (1.5, 0, h - 4.3), M['ch'], nome='saia'); sk.parent = raiz
-    cf = caixa((1.6, 1.5, 0.9), (3.0, 0, h - 3.4), M['ch'], nome='coifa', bevel=0.05); cf.parent = raiz
+    # chute de transferência (seção trapezoidal afunilando) com porta de inspeção
+    bm = bmesh.new()
+    top = [bm.verts.new(p) for p in ((-0.9, -0.9, h + 0.2), (0.9, -0.9, h + 0.2), (0.9, 0.9, h + 0.2), (-0.9, 0.9, h + 0.2))]
+    bot = [bm.verts.new(p) for p in ((0.2, -0.45, h - 3.9), (1.2, -0.45, h - 3.9), (1.2, 0.45, h - 3.9), (0.2, 0.45, h - 3.9))]
+    for k in range(4): bm.faces.new((top[k], top[(k + 1) % 4], bot[(k + 1) % 4], bot[k]))
+    me = bpy.data.meshes.new('chute'); bm.to_mesh(me); bm.free(); chu = bpy.data.objects.new('chute', me); link(chu); chu.data.materials.append(M['ch']); chu.parent = raiz
+    sd = chu.modifiers.new('e', 'SOLIDIFY'); sd.thickness = 0.01
+    pi = caixa((0.04, 0.6, 0.5), (-0.55, -0.0, h - 1.4), M['ch'], nome='porta_insp'); pi.parent = raiz
+    # guias de saia (chapas laterais com borracha) sobre a correia de baixo
+    for s in (-1, 1):
+        g = caixa((5.0, 0.03, 0.55), (2.6, s * 0.40, h - 4.1), M['ch'], nome='guia_saia'); g.parent = raiz
+        bo = caixa((5.0, 0.04, 0.08), (2.6, s * 0.40, h - 4.4), M['cor'], nome='borracha'); bo.parent = raiz
+    tampa = caixa((5.0, 0.83, 0.03), (2.6, 0, h - 3.83), M['ch'], nome='tampa_saia'); tampa.parent = raiz
+    # coifa de captação: tronco de pirâmide sobre a saia, afunilando para o duto Ø0,6
+    bm = bmesh.new()
+    base_ = [bm.verts.new(p) for p in ((2.4, -0.42, h - 3.82), (3.6, -0.42, h - 3.82), (3.6, 0.42, h - 3.82), (2.4, 0.42, h - 3.82))]
+    topo = [bm.verts.new(p) for p in ((2.75, -0.25, h - 2.6), (3.25, -0.25, h - 2.6), (3.25, 0.25, h - 2.6), (2.75, 0.25, h - 2.6))]
+    for k in range(4): bm.faces.new((base_[k], base_[(k + 1) % 4], topo[(k + 1) % 4], topo[k]))
+    me = bpy.data.meshes.new('coifa'); bm.to_mesh(me); bm.free(); cf = bpy.data.objects.new('coifa', me); link(cf); cf.data.materials.append(M['ch']); cf.parent = raiz
+    sd = cf.modifiers.new('e', 'SOLIDIFY'); sd.thickness = 0.008
+    dm = caixa((0.7, 0.7, 0.18), (3.0, 0, h - 2.0), M['ch'], nome='damper_coifa'); dm.parent = raiz
+    al = caixa((0.04, 0.4, 0.04), (3.4, 0, h - 2.0), M['am'], nome='alavanca_damper'); al.parent = raiz
     raiz.location = loc
     return raiz
 
