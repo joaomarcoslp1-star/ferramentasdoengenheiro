@@ -23,7 +23,7 @@ if MOTOR == 'EEVEE':
     for nome in ('use_raytracing', 'use_gtao', 'use_shadows', 'use_volumetric_shadows', 'use_bloom'):
         if hasattr(ee, nome): setattr(ee, nome, True)
 else:
-    sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.device = globals().get('DISPOSITIVO', 'CPU')
     sc.cycles.max_bounces = 6
 W, H = (1080, 1920) if VERTICAL else (1920, 1080)
 sc.render.resolution_x = int(W * ESCALA); sc.render.resolution_y = int(H * ESCALA); sc.render.fps = 30

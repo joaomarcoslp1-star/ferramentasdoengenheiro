@@ -60,9 +60,17 @@ elif SHOT == 'abertura':
     camera_anim([(0, (-150.0, -120.0, 70.0), (-30.0, 0.0, 8.0)), (N - 1, (-125.0, -105.0, 55.0), (-35.0, -5.0, 6.0))], lente=30)
 
 def renderiza():
+    if globals().get('VIDEO', False):
+        r = sc.render; r.image_settings.file_format = 'FFMPEG'
+        try:
+            r.ffmpeg.format = 'MPEG4'; r.ffmpeg.codec = 'H264'; r.ffmpeg.constant_rate_factor = 'HIGH'; r.ffmpeg.ffmpeg_preset = 'GOOD'
+        except Exception as e: print('ffmpeg cfg', e)
+        r.filepath = os.path.join(PASTA, SHOT + '_'); bpy.ops.render.render(animation=True); return
     fs = QUADROS if QUADROS is not None else range(sc.frame_start, sc.frame_end + 1)
-    for f in fs:
-        sc.frame_set(f); sc.render.filepath = os.path.join(PASTA, f'q{f:04d}.png'); bpy.ops.render.render(write_still=True)
-        print('quadro', f, round(time.time() - T0, 1), flush=True)
+    for fq in fs:
+        sc.frame_set(fq); sc.render.image_settings.file_format = 'JPEG' if globals().get('JPG') else 'PNG'
+        if globals().get('JPG'): sc.render.image_settings.quality = 95
+        sc.render.filepath = os.path.join(PASTA, f'q{fq:04d}' + ('.jpg' if globals().get('JPG') else '.png')); bpy.ops.render.render(write_still=True)
+        print('quadro', fq, round(time.time() - T0, 1), flush=True)
 renderiza()
 print('ok', time.time() - T0)
