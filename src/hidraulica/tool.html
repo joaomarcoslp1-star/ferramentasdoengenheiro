@@ -1,0 +1,152 @@
+<div id="eng-hid">
+<style>
+#eng-hid{--azul:#1f6feb;--lar:#f28c28;--borda:#dde3ec;--suave:#5a6575;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c2430;line-height:1.5;max-width:860px;margin:0 auto}
+#eng-hid *{box-sizing:border-box}
+#eng-hid .card{background:#f6f8fb;border:1px solid var(--borda);border-radius:12px;padding:18px;margin:0 0 16px}
+#eng-hid h3{margin:0 0 2px;font-size:1.15rem}
+#eng-hid .sub{margin:0 0 14px;color:var(--suave);font-size:.9rem}
+#eng-hid label{display:block;font-size:.78rem;font-weight:600;color:#3a4452}
+#eng-hid input,#eng-hid select{width:100%;padding:8px 9px;border:1px solid #c4ccd8;border-radius:8px;font-size:.95rem;background:#fff;color:#1c2430;margin-top:3px;font-family:inherit}
+#eng-hid .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+#eng-hid .hide{display:none!important}
+#eng-hid .res{background:#fff;border:1px solid var(--borda);border-left:5px solid var(--lar);border-radius:10px;padding:16px;margin-bottom:16px}
+#eng-hid .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#eng-hid .kpi{background:#f6f8fb;border-radius:8px;padding:10px}
+#eng-hid .kpi span{display:block;font-size:.75rem;color:var(--suave);font-weight:600}
+#eng-hid .kpi b{font-size:1.2rem}
+#eng-hid .kpi small{display:block;font-size:.78rem;color:var(--suave)}
+#eng-hid .kpi.main{background:#fff4e8}
+#eng-hid .kpi.main b{color:#b35f00}
+#eng-hid table{border-collapse:collapse;width:100%;font-size:.88rem}
+#eng-hid td,#eng-hid th{padding:5px 8px;border-bottom:1px solid #eef1f5;text-align:right}
+#eng-hid td:first-child,#eng-hid th:first-child{text-align:left}
+#eng-hid th{background:#f6f8fb;font-size:.78rem;color:#3a4452}
+#eng-hid tr.on td{background:#fff4e8;font-weight:700}
+#eng-hid .nota{font-size:.8rem;color:var(--suave);margin:8px 0 0}
+#eng-hid .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#eng-hid .tabs button{border:1px solid #c4ccd8;background:#fff;border-radius:99px;padding:7px 14px;font:600 .85rem system-ui,sans-serif;cursor:pointer;color:#3a4452}
+#eng-hid .tabs button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+@media(max-width:640px){#eng-hid .g{grid-template-columns:1fr 1fr}#eng-hid .kpis{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="tabs" role="tablist">
+  <button type="button" class="on" data-t="cil">Força, velocidade e potência</button>
+  <button type="button" data-t="dim">Qual diâmetro preciso?</button>
+</div>
+
+<div data-p="cil">
+<div class="card">
+  <h3>Cilindro</h3>
+  <p class="sub">Diâmetros da camisa e da haste, curso e eficiência mecânica.</p>
+  <div class="g">
+    <div><label>Diâmetro da camisa D (mm)<input id="eh-D" type="number" min="1" step="any" value="100"></label></div>
+    <div><label>Diâmetro da haste d (mm)<input id="eh-d" type="number" min="0" step="any" value="56"></label></div>
+    <div><label>Curso (mm)<input id="eh-c" type="number" min="0" step="any" value="500"></label></div>
+    <div><label>Pressão de trabalho<input id="eh-p" type="number" min="0" step="any" value="200"></label></div>
+    <div><label>Unidade da pressão<select id="eh-pu"><option value="1">bar</option><option value="10">MPa</option><option value="0.980665">kgf/cm²</option><option value="0.0689476">psi</option></select></label></div>
+    <div><label>Eficiência mecânica (%)<input id="eh-em" type="number" min="50" max="100" step="1" value="95"></label></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Vazão</h3>
+  <p class="sub">Informe a vazão que chega ao cilindro ou calcule pela bomba.</p>
+  <div class="g">
+    <div><label>Origem da vazão<select id="eh-qo"><option value="q">Vazão em L/min</option><option value="b">Bomba (cm³/rot × rpm)</option></select></label></div>
+    <div id="eh-qbox"><label>Vazão (L/min)<input id="eh-q" type="number" min="0" step="any" value="40"></label></div>
+    <div id="eh-b1" class="hide"><label>Deslocamento da bomba (cm³/rot)<input id="eh-vg" type="number" min="0" step="any" value="28"></label></div>
+    <div id="eh-b2" class="hide"><label>Rotação do motor (rpm)<input id="eh-n" type="number" min="0" step="any" value="1750"></label></div>
+    <div id="eh-b3" class="hide"><label>Eficiência volumétrica (%)<input id="eh-ev" type="number" min="50" max="100" step="1" value="92"></label></div>
+    <div><label>Eficiência total da bomba (%)<input id="eh-et" type="number" min="30" max="100" step="1" value="85"></label></div>
+  </div>
+</div>
+<div class="res" aria-live="polite">
+  <div class="kpis">
+    <div class="kpi main"><span>Força de avanço</span><b id="eo-fa">–</b><small id="eo-fa2"></small></div>
+    <div class="kpi main"><span>Força de retorno</span><b id="eo-fr">–</b><small id="eo-fr2"></small></div>
+    <div class="kpi"><span>Vazão no cilindro</span><b id="eo-q">–</b><small id="eo-q2"></small></div>
+    <div class="kpi"><span>Velocidade de avanço</span><b id="eo-va">–</b><small id="eo-ta"></small></div>
+    <div class="kpi"><span>Velocidade de retorno</span><b id="eo-vr">–</b><small id="eo-tr"></small></div>
+    <div class="kpi"><span>Potência do motor</span><b id="eo-pm">–</b><small id="eo-ph"></small></div>
+  </div>
+  <table><tbody>
+    <tr><td>Área do êmbolo A = π·D²/4</td><td id="eo-A">–</td></tr>
+    <tr><td>Área da haste a = π·d²/4</td><td id="eo-a">–</td></tr>
+    <tr><td>Área anular (A − a)</td><td id="eo-An">–</td></tr>
+    <tr><td>Relação de áreas φ = A / (A − a)</td><td id="eo-phi">–</td></tr>
+    <tr><td>Volume de óleo no avanço / no retorno</td><td id="eo-vol">–</td></tr>
+  </tbody></table>
+  <p class="nota" id="eo-aviso"></p>
+</div>
+</div>
+
+<div data-p="dim" class="hide">
+<div class="card">
+  <h3>Dimensionar pelo esforço</h3>
+  <p class="sub">Diâmetro mínimo da camisa para levantar ou empurrar uma carga, com a sugestão do diâmetro comercial (ISO 3320).</p>
+  <div class="g">
+    <div><label>Força necessária<input id="ed-f" type="number" min="0" step="any" value="10"></label></div>
+    <div><label>Unidade da força<select id="ed-fu"><option value="9.80665">tf (tonelada-força)</option><option value="1">kN</option><option value="0.00980665">kgf</option></select></label></div>
+    <div><label>Pressão disponível (bar)<input id="ed-p" type="number" min="1" step="any" value="160"></label></div>
+    <div><label>Sentido do esforço<select id="ed-s"><option value="a">Avanço (área cheia)</option><option value="r">Retorno (área anular)</option></select></label></div>
+    <div><label>Nº de cilindros dividindo a carga<input id="ed-nc" type="number" min="1" step="1" value="1"></label></div>
+    <div><label>Fator de segurança na força<input id="ed-fs" type="number" min="1" step="0.05" value="1.25"></label></div>
+  </div>
+</div>
+<div class="res" aria-live="polite">
+  <div class="kpis">
+    <div class="kpi"><span>Força por cilindro (com fator)</span><b id="ed-o1">–</b></div>
+    <div class="kpi"><span>Diâmetro mínimo calculado</span><b id="ed-o2">–</b></div>
+    <div class="kpi main"><span>Diâmetro comercial sugerido</span><b id="ed-o3">–</b><small id="ed-o4"></small></div>
+  </div>
+  <table><thead><tr><th>Camisa D (mm)</th><th>Área (cm²)</th><th>Força a esta pressão</th><th>Pressão p/ a força pedida</th></tr></thead><tbody id="ed-tab"></tbody></table>
+  <p class="nota">Diâmetros de camisa da série ISO 3320. A haste é escolhida depois, pela flambagem e pela relação de áreas desejada.</p>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var R=document.getElementById('eng-hid'),$=function(i){return document.getElementById(i)};
+var nf=function(x,d){if(!isFinite(x))return'–';return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})};
+var DS=[25,32,40,50,63,80,100,125,160,200,250,320,400,500];
+R.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){R.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});R.querySelectorAll('[data-p]').forEach(function(p){p.classList.toggle('hide',p.dataset.p!==b.dataset.t)})}});
+function v(i){var x=parseFloat(String($(i).value).replace(',','.'));return isFinite(x)?x:NaN}
+function forca(kN){return nf(kN,kN<10?2:1)+' kN'}
+function cil(){
+  var D=v('eh-D'),d=v('eh-d'),c=v('eh-c'),pb=v('eh-p')*parseFloat($('eh-pu').value),em=v('eh-em')/100,et=v('eh-et')/100,q;
+  var bomba=$('eh-qo').value==='b';['eh-b1','eh-b2','eh-b3'].forEach(function(i){$(i).classList.toggle('hide',!bomba)});$('eh-qbox').classList.toggle('hide',bomba);
+  if(bomba){q=v('eh-vg')*v('eh-n')*v('eh-ev')/100/1000}else q=v('eh-q');
+  var A=Math.PI*D*D/4/100,a=Math.PI*d*d/4/100,An=A-a; /* cm² */
+  var aviso='';if(!(d<D)){aviso='⚠️ A haste precisa ser menor que a camisa.';An=NaN}
+  var Fa=pb*A*0.01*em,Fr=pb*An*0.01*em; /* 1 bar × 1 cm² = 10 N = 0,01 kN */
+  $('eo-fa').textContent=forca(Fa);$('eo-fa2').textContent=nf(Fa/9.80665,2)+' tf';
+  $('eo-fr').textContent=forca(Fr);$('eo-fr2').textContent=nf(Fr/9.80665,2)+' tf';
+  var va=q*1000/A/60,vr=q*1000/An/60; /* cm/s */
+  $('eo-q').textContent=nf(q,1)+' L/min';$('eo-q2').textContent=nf(q*0.06,2)+' m³/h';
+  $('eo-va').textContent=nf(va,2)+' cm/s';$('eo-ta').textContent=c>0?'curso em '+nf(c/10/va,1)+' s':'';
+  $('eo-vr').textContent=nf(vr,2)+' cm/s';$('eo-tr').textContent=c>0?'curso em '+nf(c/10/vr,1)+' s':'';
+  var ph=pb*q/600,pm=ph/et;
+  $('eo-pm').textContent=nf(pm,2)+' kW';$('eo-ph').textContent='hidráulica '+nf(ph,2)+' kW · '+nf(pm*1.3596,1)+' cv';
+  $('eo-A').textContent=nf(A,2)+' cm²';$('eo-a').textContent=nf(a,2)+' cm²';$('eo-An').textContent=nf(An,2)+' cm²';$('eo-phi').textContent=nf(A/An,2);
+  $('eo-vol').textContent=nf(A*c/10/1000,2)+' L / '+nf(An*c/10/1000,2)+' L';
+  if(!aviso&&pb>350)aviso='⚠️ Acima de 350 bar só com componentes de alta pressão (macacos e ferramentas de 700 bar).';
+  if(!aviso&&va>50)aviso='⚠️ Velocidade alta: confira com o fabricante o amortecimento de fim de curso e o tamanho das portas.';
+  $('eo-aviso').textContent=aviso||'Forças já descontada a eficiência mecânica. Potência do motor = p·Q/(600·η), com p em bar e Q em L/min.';
+}
+function dim(){
+  var F=v('ed-f')*parseFloat($('ed-fu').value),p=v('ed-p'),nc=Math.max(1,Math.round(v('ed-nc'))),fs=v('ed-fs'),ret=$('ed-s').value==='r';
+  var Fc=F*fs/nc; /* kN */
+  var Areq=Fc/(p*0.01); /* cm² */
+  if(ret)Areq=Areq*1.5; /* área cheia ≈ 1,5 × a anular (haste com φ≈1,5) */
+  var Dmin=Math.sqrt(Areq*100*4/Math.PI);
+  var Dc=DS.find(function(x){return x>=Dmin});
+  $('ed-o1').textContent=forca(Fc)+' ('+nf(Fc/9.80665,2)+' tf)';
+  $('ed-o2').textContent=nf(Dmin,1)+' mm';
+  $('ed-o3').textContent=Dc?('Ø '+Dc+' mm'):'acima de 500 mm';
+  $('ed-o4').textContent=ret?'retorno estimado com relação de áreas φ ≈ 1,5':'';
+  var h='';DS.forEach(function(x){var A=Math.PI*x*x/4/100,Ae=ret?A/1.5:A,Fx=p*Ae*0.01;
+    h+='<tr'+(x===Dc?' class="on"':'')+'><td>Ø '+x+'</td><td>'+nf(A,1)+'</td><td>'+forca(Fx)+'</td><td>'+nf(Fc/(Ae*0.01),0)+' bar</td></tr>'});
+  $('ed-tab').innerHTML=h;
+}
+R.addEventListener('input',function(){cil();dim()});R.addEventListener('change',function(){cil();dim()});cil();dim();
+})();
+</script>
