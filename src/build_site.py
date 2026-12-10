@@ -186,7 +186,7 @@ for _e in _json.load(open(ROOT + "/site_src/exer/exercicios.json", encoding="utf
         desc=(f"{_e['titulo']}. Questão de {_e['materia']} no estilo das bancas, com alternativas, resolução comentada e vídeo." if _c else
               f"{_e['titulo']}. Exercício de {_e['materia']} resolvido passo a passo, com figura, vídeo e calculadora para conferir."),
         card=("Questão estilo banca com resolução comentada e a pegadinha." if _c else "Resolvido passo a passo, com vídeo de 40 segundos."),
-        tag=("Concursos · " if _c else "Faculdade · ") + _e["materia"], date="2026-11-27"))
+        tag=("Concursos · " if _c else "Faculdade · ") + _e["materia"], date=_e.get("data", "2026-11-27")))
     if _e.get("seo_titulo"): PAGES[-1]["title"] = _e["seo_titulo"]
     if _e.get("seo_desc"): PAGES[-1]["desc"] = _e["seo_desc"]
 
