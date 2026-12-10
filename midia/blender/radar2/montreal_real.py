@@ -336,8 +336,20 @@ for modo in MODOS:
             render('aereo')
     elif modo == 'baixo':
         pos_teto(ALTURA)
-        camera((-40, -62, 1.7), (10, 0, ALTURA + 4), 16 if not VERTICAL else 12)
-        render('baixo')
+        cam = camera((-40, -62, 1.7), (10, 0, ALTURA + 4), 16 if not VERTICAL else 12)
+        if ANIM:
+            # quadro a quadro: o teto sobe os últimos metros e a câmera avança devagar
+            sc.render.image_settings.file_format = 'PNG'
+            for f in range(1, QUADROS + 1):
+                t = (f - 1) / max(1, QUADROS - 1); t = t * t * (3 - 2 * t)
+                pos_teto(ALTURA - 6 + 6 * t)
+                p = Vector((-40 + 8 * t, -62 + 6 * t, 1.7 + 0.6 * t)); cam.location = p
+                cam.rotation_euler = (Vector((10, 0, ALTURA + 4)) - p).to_track_quat('-Z', 'Y').to_euler()
+                bpy.context.view_layer.update()
+                sc.render.filepath = os.path.join(PASTA, 'baixo_%04d.png' % f); bpy.ops.render.render(write_still=True)
+            print('ok clipe baixo', round(time.time() - T0), 's')
+        else:
+            render('baixo')
     elif modo == 'raiox':
         pos_teto(ALTURA)
         x, y = TORRES[1]
@@ -348,6 +360,18 @@ for modo in MODOS:
             b = bpy.data.materials[nome].node_tree.nodes['Principled BSDF']
             c0 = b.inputs['Base Color'].default_value; b.inputs['Base Color'].default_value = (c0[0] * 0.35, c0[1] * 0.35, c0[2] * 0.35, 1)
         sc.view_settings.exposure -= 0.6
-        camera((x - 12, y - 14, ALTURA - 7), (x, y, ALTURA - 5.5), 32 if not VERTICAL else 22)
-        render('raiox')
+        cam = camera((x - 12, y - 14, ALTURA - 7), (x, y, ALTURA - 5.5), 32 if not VERTICAL else 22)
+        if ANIM:
+            # quadro a quadro: órbita lenta em volta do pistão
+            sc.render.image_settings.file_format = 'PNG'
+            alvo = Vector((x, y, ALTURA - 5.5)); r0 = Vector((-12, -14, -1.5))
+            for f in range(1, QUADROS + 1):
+                t = (f - 1) / max(1, QUADROS - 1); t = t * t * (3 - 2 * t)
+                p = alvo + Matrix.Rotation(-0.35 + 0.7 * t, 4, 'Z') @ r0; cam.location = p
+                cam.rotation_euler = (alvo - p).to_track_quat('-Z', 'Y').to_euler()
+                bpy.context.view_layer.update()
+                sc.render.filepath = os.path.join(PASTA, 'raiox_%04d.png' % f); bpy.ops.render.render(write_still=True)
+            print('ok clipe raiox', round(time.time() - T0), 's')
+        else:
+            render('raiox')
 print('fim', round(time.time() - T0), 's')
