@@ -115,7 +115,7 @@ for modo in MODOS:
         render(PASTA, 'corte', ANIM)
     elif modo == 'tunel':
         wd = bpy.data.worlds.new('escuro'); sc.world = wd; wd.use_nodes = True
-        wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.005, 0.005, 0.006, 1); sc.view_settings.exposure = -1.0
+        wd.node_tree.nodes['Background'].inputs['Color'].default_value = (0.01, 0.012, 0.016, 1); sc.view_settings.exposure = -0.3
         for k in range(90): anel(-2 * k + 8)
         caixa((200, 11, 0.5), (-80, 0, -R + 2.3), M['asfalto'], nome='pista')
         for k in range(45):
@@ -123,6 +123,13 @@ for modo in MODOS:
             for s in (-1, 1):
                 a = math.radians(55) * s
                 caixa((2.5, 0.25, 0.12), (-2 - k * 4, (R - 0.6) * math.sin(a), (R - 0.6) * math.cos(a)), M['luz'], rot=(-a, 0, 0))
+        # luz real das luminárias (em EEVEE a emissão sozinha não ilumina as paredes)
+        for k in range(0, 45, 2):
+            for s in (-1, 1):
+                a = math.radians(55) * s
+                bpy.ops.object.light_add(type='AREA', location=(-2 - k * 4, (R - 0.9) * math.sin(a), (R - 0.9) * math.cos(a)))
+                L = bpy.context.object; L.data.shape = 'RECTANGLE'; L.data.size, L.data.size_y = 2.5, 0.3
+                L.data.energy = 600; L.data.color = (1.0, 0.9, 0.75); L.rotation_euler = (-a, 0, 0)
         for s in (-1, 1): caixa((120, 0.4, 1.0), (-60, s * 5.3, -R + 3.0), M['seg'])  # barreiras
         # carro vindo na direção da câmera
         cg = bpy.data.objects.new('CARRO', None); link(cg); cg.location = (-40, -2.3, -R + 2.55)
