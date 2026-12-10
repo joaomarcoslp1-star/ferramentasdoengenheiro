@@ -6,13 +6,13 @@ DIR = globals().get('DIR', '/home/claude/ferramentasdoengenheiro/midia/blender/r
 CAL = globals().get('CAL', os.path.join(os.path.dirname(DIR), 'calcimento') if os.path.isdir(os.path.join(os.path.dirname(DIR), 'calcimento')) else os.path.join(DIR, 'calcimento'))
 exec(open(os.path.join(DIR, 'comum.py'), encoding='utf-8').read())
 exec(open(os.path.join(DIR, 'pecas.py'), encoding='utf-8').read())
-for f in ('caminhao.py', 'carregadeira.py', 'mina.py', 'anim.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
+for f in ('caminhao.py', 'carregadeira.py', 'mina.py', 'anim.py', 'desgaste.py', 'filtro.py', 'cenario.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
 SHOT = globals().get('SHOT', 'carga'); PASTA = globals().get('PASTA', '/home/claude/calcimento/r_' + SHOT)
 QUADROS = globals().get('QUADROS', None)
 os.makedirs(PASTA, exist_ok=True)
 
 sol = ceu(globals().get('SOL_EL', 9) if SHOT != 'rampa' else 14, 75 if SHOT != 'rampa' else 150, forca=0.55, expo=-2.2 if SHOT != 'rampa' else -3.1, sol_energia=5.5, sol_cor=(1.0, 0.70, 0.45))
-Mm = dict(calc=mat_calcario(), face=mat_face())
+Mm = dict(calc=mat_solo_variado('solo_mina', 'mina'), face=mat_face())
 terreno_mina(Mm, passo=globals().get('PASSO', 0.5)); faces_rocha(Mm)
 pilha_desmonte(Mm, -38, 0.0)
 arvores_cerrado((-160, 240), (62, 80), 6 * H_BANC, n=90)
@@ -58,6 +58,17 @@ elif SHOT == 'abertura':
     carregadeira('pa', (-38.5, TY + 7.3, 0), -math.pi / 2, levante=1.28, inclina=0.25)
     c2 = caminhao('cam2', (55.0, -6.0, 5.55), 0.0, carga=1.0); c2.rotation_euler = (0, -math.atan(0.1), 0)
     camera_anim([(0, (-150.0, -120.0, 70.0), (-30.0, 0.0, 8.0)), (N - 1, (-125.0, -105.0, 55.0), (-35.0, -5.0, 6.0))], lente=30)
+
+C = mats_cen()
+# leiras de segurança: borda externa da rampa e crista da 1ª bancada; leira no pé da praça de carga
+leira([(0, -12.0, 0.2), (50, -12.0, 5.2), (100, -12.0, 10.2)], C)
+leira([(-90, -1.0, 10.2), (-10, -1.0, 10.2)], C, h=1.3, larg_base=3.0)
+torre_iluminacao((-55, -34, 0), 0.6, C); torre_iluminacao((-20, -45, 0), -0.4, C)
+picape((-62, -42, 0), 0.3, 'branco', C, bandeira=True)
+caminhao_pipa((-10, -40, 0), 0.0, C)
+placa((-3, -14.5, 0), math.pi, 'vel', C); placa((2, -14.5, 0), math.pi, 'atencao', C)
+for k in range(5): cone((-48 + k * 1.5, -40.0), C)
+desgastar_tudo(); entorno()
 
 def renderiza():
     if globals().get('VIDEO', False):

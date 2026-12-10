@@ -4,12 +4,12 @@ DIR = globals().get('DIR', '/home/claude/ferramentasdoengenheiro/midia/blender/r
 CAL = globals().get('CAL', os.path.join(os.path.dirname(DIR), 'calcimento') if os.path.isdir(os.path.join(os.path.dirname(DIR), 'calcimento')) else os.path.join(DIR, 'calcimento'))
 exec(open(os.path.join(DIR, 'comum.py'), encoding='utf-8').read())
 exec(open(os.path.join(DIR, 'pecas.py'), encoding='utf-8').read())
-for f in ('caminhao.py', 'filtro.py', 'fabrica.py', 'anim.py', 'po.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
+for f in ('caminhao.py', 'filtro.py', 'fabrica.py', 'anim.py', 'po.py', 'desgaste.py', 'cenario.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
 SHOT = globals().get('SHOT', 'duto'); PASTA = globals().get('PASTA', '/home/claude/calcimento/r_' + SHOT)
 QUADROS = globals().get('QUADROS', None); os.makedirs(PASTA, exist_ok=True)
 M = _mats_fabrica()
-ceu(24, 130, forca=0.6, expo=-3.0, sol_energia=4.5, sol_cor=(1.0, 0.86, 0.72))
-solo = mat('solo', (0.45, 0.43, 0.39), 0.95, 0, ruido=0.3, bump=0.2)
+ceu(24, 130, forca=0.6, expo=-4.2, sol_energia=4.5, sol_cor=(1.0, 0.86, 0.72))
+solo = mat_solo_variado()
 bpy.ops.mesh.primitive_plane_add(size=3000); bpy.context.object.data.materials.append(solo)
 
 def duto_cortado(p1, p2, R, a_corte=(math.radians(-110), math.radians(35)), M=M):
@@ -127,10 +127,8 @@ elif SHOT == 'filtro':
 
 elif SHOT == 'ventilador':
     N = 120; sc.frame_start, sc.frame_end = 0, N - 1
-    v = ventilador((0, 0, 1.6))
-    duto((0, -0.28 - 0.5, 1.6), (0, -4.0, 1.6), 0.5, M)
-    cil((1.75, 0, 1.6 + 1.56), (1.75, 0, 40), 0.65, M['ch'], v=40, nome='chamine')
-    eixo = bpy.data.objects.new('giro', None); link(eixo); eixo.location = (0, 0.275 + 1.45, 1.6)
+    fm = filtro_mangas((-12.75, -11.25, 0), corte=False); v, chm = sistema_exaustao(fm, M)    # ventilador cai em (0, 0, 1.65)
+    eixo = bpy.data.objects.new('giro', None); link(eixo); eixo.location = (0, 0.275 + 1.45, 1.65)
     for k in range(8):
         a = 2 * math.pi * k / 8
         pf = cil((0.11 * math.cos(a), -0.12, 0.11 * math.sin(a)), (0.11 * math.cos(a), 0.12, 0.11 * math.sin(a)), 0.018, M['aco'], v=6, nome='parafuso_acopl'); pf.parent = eixo
@@ -139,7 +137,7 @@ elif SHOT == 'ventilador':
         eixo.rotation_euler = (0, a, 0); eixo.keyframe_insert('rotation_euler', frame=fr, index=1)
     for fc in eixo.animation_data.action.fcurves if eixo.animation_data and hasattr(eixo.animation_data.action, 'fcurves') else []:
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
-    camera_anim([(0, (6.5, 4.5, 3.5), (0.0, 1.0, 1.6)), (N - 1, (5.0, 6.0, 2.8), (0.0, 1.5, 1.6))], lente=32)
+    camera_anim([(0, (5.5, -5.5, 3.2), (0.0, 0.6, 1.9)), (N - 1, (6.0, 5.8, 2.6), (0.0, 2.2, 1.6))], lente=30)
 
 
 if SHOT in ('visao', 'final'):
@@ -154,10 +152,7 @@ if SHOT in ('visao', 'final'):
     britador_primario((-150, 30, 0), M); torre_transferencia((-70, 30, 0), M)
     correia((-135, 30, 1.5), (-70, 30, 14.5), M); cavaletes((-135, 30, 1.5), (-70, 30, 14.5), M)
     correia((-70, 30, 14.5), (-25, 30, 22.0), M); cavaletes((-70, 30, 14.5), (-25, 30, 22.0), M)
-    filtro_mangas((-62, 42, 0), corte=False); ventilador((-48, 48, 1.6))
-    cil((-46.25, 48.0, 3.2), (-46.25, 48.0, 30), 0.65, M['ch'], v=40, nome='chamine')
-    via = mat('asfalto', (0.08, 0.08, 0.085), 0.85, 0, ruido=2, bump=0.1)
-    for (p, t) in (((-40, -20, 0.02), (360, 12, 0.04)), ((-110, 20, 0.02), (12, 120, 0.04))): caixa(t, p, via, nome='via')
+    fm = filtro_mangas((-62, 36, 0), corte=False); vent, chm = sistema_exaustao(fm, M)
     if SHOT == 'final':
         # a mina ao fundo (cava em bancadas), deslocada para nordeste
         exec(open(os.path.join(CAL, 'mina.py'), encoding='utf-8').read())
@@ -168,7 +163,8 @@ if SHOT in ('visao', 'final'):
             if o.parent is None: o.location += Vector((-150, 520, -55)); o.rotation_euler[2] += 0.0
         for o in bpy.data.objects:
             if o.name.startswith('Plane'): o.scale = (1, 1, 1)
-        camera_anim([(0, (-44.0, 40.0, 31.0), (-46.25, 48.0, 29.0)), (120, (-20.0, -10.0, 45.0), (-46.0, 48.0, 25.0)),
+        XS = -62 + 7.75 + 5.0 + 1.05; YS = 36 + 3.25 + 1.5 + 6.5
+        camera_anim([(0, (XS + 4.0, YS - 10.0, 31.0), (XS, YS, 29.0)), (120, (-20.0, -10.0, 45.0), (XS, YS, 25.0)),
                      (N - 1, (120.0, -260.0, 120.0), (-80.0, 150.0, 20.0))], lente=28)
     else:
         camera_anim([(0, (150.0, -140.0, 55.0), (20.0, 5.0, 30.0)), (N - 1, (120.0, -110.0, 40.0), (20.0, 5.0, 35.0))], lente=30)
@@ -194,6 +190,39 @@ elif SHOT == 'transferencia':
         q, e = pos(scene.frame_current / 30.0); atualizar(po, q, e)
     bpy.app.handlers.frame_change_pre.append(h)
     camera_anim([(0, (9.0, -9.0, 12.5), (1.5, 0.0, 10.0)), (N - 1, (7.0, -8.0, 13.5), (2.0, 0.0, 10.8))], lente=30)
+
+C = mats_cen()
+if SHOT in ('visao', 'final'):
+    # malha viária, pátios, estacionamento, cerca, iluminação e objetos
+    via((-260, -28), (240, -28), 9.0, C); via((-110, -28), (-110, 140), 8.0, C, faixa_central=False); via((60, -28), (60, 120), 8.0, C, faixa_central=False)
+    estacionamento(120, -60, 14, C)
+    random.seed(4)
+    for i in range(14):
+        if random.random() < 0.75:
+            (picape if random.random() < 0.6 else van)((120 + 1.25 + i * 2.5, -57.5, 0), math.pi / 2, M=C) if True else None
+    piso_concreto(-66, 30, -30, 64, C); piso_concreto(-6, -8, 38, 32, C); piso_concreto(-2, -60, 98, -36, C)
+    for x in range(-240, 230, 35): poste_iluminacao((x, -33.5, 0), math.pi / 2, M=C)
+    alambrado([(-280, -70), (260, -70), (260, 170), (-280, 170), (-280, -70)], C)
+    sala_eletrica((-40, 72, 0), 0.0, C); sala_eletrica((48, 40, 0), math.pi / 2, C)
+    conteiner((70, 10, 0), 0.0, 'azul', C); conteiner((70, 13, 0), 0.0, 'verm', C); conteiner((70, 10, 2.6), 0.0, 'verde', C)
+    for k in range(4): palete_tambores((76 + k * 1.4, 4, 0), 0.1 * k, C)
+    ibc((82, 4, 0), 0, C); ibc((83.4, 4, 0), 0.1, C)
+    picape((-30, -24.5, 0), 0.0, 'branco', C, bandeira=False); picape((20, -31.5, 0), math.pi, 'prata', C)
+    caminhao_pipa((-80, -24.5, 0), 0.0, C, molhando=True)
+    XS = -62 + 7.75 + 5.0 + 1.05; YS = 36 + 3.25 + 1.5 + 6.5
+    chamine_equipada((XS, YS), 0.65, 32.0, C, M, z0=4.0)
+elif SHOT == 'ventilador':
+    piso_concreto(-16, -16, 8, 8, C); chamine_equipada((1.05, 0.0), 0.65, 32.0, C, M, z0=4.0)
+    sala_eletrica((7.5, -6.0, 0), math.pi / 2, C); eletrocalha((5.4, -3.0, 3.2), (0.6, 2.5, 3.2), C)
+    palete_tambores((4.5, 4.5, 0), 0.3, C); cone((3.0, -3.0), C); cone((3.6, -3.3), C)
+    poste_iluminacao((-3.5, -9, 0), 0.0, M=C)
+elif SHOT in ('transferencia', 'duto', 'filtro'):
+    piso_concreto(-20, -12, 20, 12, C)
+    if SHOT == 'duto':
+        sala_eletrica((-20, 9, 0), 0.0, C); picape((-8, -7, 0), 0.4, 'branco', C)
+        eletrocalha((-60, 0.9, 11.4), (-4, 0.9, 11.4), C)
+bases_de_colunas()
+desgastar_tudo(); entorno()
 
 def renderiza():
     if globals().get('VIDEO', False):

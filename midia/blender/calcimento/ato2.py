@@ -4,12 +4,12 @@ DIR = globals().get('DIR', '/home/claude/ferramentasdoengenheiro/midia/blender/r
 CAL = globals().get('CAL', os.path.join(os.path.dirname(DIR), 'calcimento') if os.path.isdir(os.path.join(os.path.dirname(DIR), 'calcimento')) else os.path.join(DIR, 'calcimento'))
 exec(open(os.path.join(DIR, 'comum.py'), encoding='utf-8').read())
 exec(open(os.path.join(DIR, 'pecas.py'), encoding='utf-8').read())
-for f in ('caminhao.py', 'filtro.py', 'fabrica.py', 'anim.py', 'po.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
+for f in ('caminhao.py', 'filtro.py', 'fabrica.py', 'anim.py', 'po.py', 'desgaste.py', 'cenario.py'): exec(open(os.path.join(CAL, f), encoding='utf-8').read())
 SHOT = globals().get('SHOT', 'basculamento'); PASTA = globals().get('PASTA', '/home/claude/calcimento/r_' + SHOT)
 QUADROS = globals().get('QUADROS', None); os.makedirs(PASTA, exist_ok=True)
 M = _mats_fabrica()
-ceu(18, 110, forca=0.6, expo=-3.0, sol_energia=5.0, sol_cor=(1.0, 0.80, 0.62))
-solo = mat('solo', (0.46, 0.43, 0.38), 0.95, 0, ruido=0.3, bump=0.25)
+ceu(18, 110, forca=0.6, expo=-4.0, sol_energia=5.0, sol_cor=(1.0, 0.80, 0.62))
+solo = mat_solo_variado()
 bpy.ops.mesh.primitive_plane_add(size=3000); bpy.context.object.data.materials.append(solo)
 
 if SHOT == 'basculamento':
@@ -54,6 +54,23 @@ elif SHOT == 'correia':
     a = lambda s, dy, dz: tuple(p1 + t_dir * s + Vector((0, dy, 0)) + nz * dz)
     camera_anim([(0, a(8, -3.2, 1.6), a(14, 0, 0.3)), (N - 1, a(22, -2.8, 1.4), a(28, 0, 0.3))], lente=30)
     sc.camera.data.dof.use_dof = True; sc.camera.data.dof.focus_distance = 5.0; sc.camera.data.dof.aperture_fstop = 2.8
+
+C = mats_cen()
+if SHOT == 'basculamento':
+    piso_concreto(-16, -11, 0, 11, C, z=7.0)                       # pavimento da plataforma de basculamento
+    leira([(-16, -10.5, 7.0), (-2, -10.5, 7.0)], C, h=1.0, larg_base=2.0); leira([(-16, 10.5, 7.0), (-2, 10.5, 7.0)], C, h=1.0, larg_base=2.0)
+    _extrudar_perfil('rampa_acesso', [(-60, 0), (-16, 0), (-16, 7.0)], -7, 7, C['conc'], None)
+    via((-120, -30), (60, -30), 8.0, C)
+    poste_iluminacao((-6, -12, 7.0), math.pi / 2, M=C, duplo=True); poste_iluminacao((26, -12, 0), math.pi / 2, M=C)
+    placa((-3.5, -9.5, 7.0), 0.0, 'pare', C); placa((-3.5, 9.5, 7.0), math.pi, 'atencao', C)
+    picape((40, -24, 0), 0.2, 'branco', C, bandeira=True); sala_eletrica((32, 16, 0), math.pi / 2, C)
+    barreira((10, -14, 0), 0.0, C, n=4)
+else:
+    piso_concreto(-5, -12, 70, 12, C)
+    for x in (0, 20, 40): poste_iluminacao((x, -9, 0), math.pi / 2, M=C)
+    eletrocalha((0, 2.4, 2.2), (55, 2.4, 13.6), C)
+bases_de_colunas()
+desgastar_tudo(); entorno()
 
 def renderiza():
     if globals().get('VIDEO', False):
