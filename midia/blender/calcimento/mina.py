@@ -23,20 +23,27 @@ def _ruido(x, y, esc, seed):
         r += np.sin(x * f * fx[i] + ph[i]) * np.cos(y * f * fy[i] + ph[i] * 0.7) / (i + 1) ** 1.2
     return r
 
-def terreno_mina(M, x0=-160, x1=240, y0=-90, y1=80, passo=0.5):
+CAVA = dict(cx=0.0, cy=-40.0, hx=125.0, hy=40.0, r=32.0)     # fundo da cava (retângulo arredondado); parede norte em y=0
+
+def dist_cava(X, Y):
+    c = CAVA; qx = np.abs(X - c['cx']) - (c['hx'] - c['r']); qy = np.abs(Y - c['cy']) - (c['hy'] - c['r'])
+    return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - c['r']
+
+def terreno_mina(M, x0=-270, x1=270, y0=-230, y1=150, passo=0.6):
     xs = np.arange(x0, x1 + 1e-6, passo); ys = np.arange(y0, y1 + 1e-6, passo)
     X, Y = np.meshgrid(xs, ys, indexing='xy')
-    Z = _bancadas(Y + 0.6 * _ruido(X, Y, 25, 1), X)
+    U = dist_cava(X, Y)
+    Z = _bancadas(U + 0.6 * _ruido(X, Y, 25, 1), X)
     # rampa de 10 %: faixa de 12 m em frente à 1ª face
     rampa = np.clip(0.10 * X, 0, H_BANC)
     na_faixa = (Y >= -12.5) & (Y < 0.2)
     talude = rampa - (-12.5 - Y) * 1.3                          # talude externo da rampa (~52°)
     Zr = np.where(na_faixa, rampa, np.where(Y < -12.5, talude, -1e9))
     Z = np.maximum(Z, Zr)
-    Z = np.where((X > 100) & (Y > -12.5) & (Y < 0.2), H_BANC, Z)
+    Z = np.where((X > 100) & (Y > -12.5) & (Y < 0.2), np.maximum(Z, H_BANC), Z)
     # irregularidade: faces mais rugosas, pisos quase lisos
     face = np.abs(np.gradient(Z, passo, axis=0)) > 1.0
-    Z = Z + np.where(face, 0.35 * _ruido(X * 2.5, Z * 2.5, 6, 2), 0.04 * _ruido(X, Y, 3, 3))
+    Z = Z + np.where(face, 0.18 * _ruido(X * 1.7, Y * 1.7, 5, 2), 0.04 * _ruido(X, Y, 3, 3))
     nx, ny = len(xs), len(ys)
     me = bpy.data.meshes.new('mina')
     verts = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1).astype(np.float32)
@@ -54,7 +61,7 @@ def terreno_mina(M, x0=-160, x1=240, y0=-90, y1=80, passo=0.5):
 def z_mina(x, y):
     """Altura do terreno (sem ruído) para posicionar máquinas."""
     xa, ya = np.array([float(x)]), np.array([float(y)])
-    z = float(_bancadas(ya, xa)[0])
+    z = float(_bancadas(dist_cava(xa, ya), xa)[0])
     if -12.5 <= y < 0.2: z = max(z, min(max(0.1 * x, 0), H_BANC))
     return z
 
@@ -145,36 +152,64 @@ def _hash2(a, b, s=0):
     h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
     return (h & 0xFFFF) / 65535.0
 
-def faces_rocha(M, x0=-160, x1=240, nb=5, dx=0.25, dz=0.18, seed=5):
-    """Cortinas de rocha nas faces das bancadas: acamamento (camadas de 0,5-1,3 m) + juntas verticais (1,2-3 m), blocos salientes."""
-    passo = FACE + BERMA
+def contorno_cava(d, passo):
+    """Pontos e normais (para fora) do contorno da cava afastado d do fundo, amostrados a cada 'passo' m (sentido anti-horário a partir do canto NO)."""
+    c = CAVA; a, b, R = c['hx'] - c['r'], c['hy'] - c['r'], c['r'] + d
+    segs = []   # (tipo, dados)
+    segs.append(('reta', (-a, b + R), (a, b + R), (0, 1)))
+    segs.append(('arco', (a, b), 90, 0))
+    segs.append(('reta', (a + R, b), (a + R, -b), (1, 0)))
+    segs.append(('arco', (a, -b), 0, -90))
+    segs.append(('reta', (a, -b - R), (-a, -b - R), (0, -1)))
+    segs.append(('arco', (-a, -b), -90, -180))
+    segs.append(('reta', (-a - R, -b), (-a - R, b), (-1, 0)))
+    segs.append(('arco', (-a, b), 180, 90))
+    P, N = [], []
+    for sg in segs:
+        if sg[0] == 'reta':
+            p0, p1, n = np.array(sg[1]), np.array(sg[2]), np.array(sg[3], float); L = np.linalg.norm(p1 - p0); k = max(1, int(L / passo))
+            for i in range(k): P.append(p0 + (p1 - p0) * i / k); N.append(n)
+        else:
+            cc, t0, t1 = np.array(sg[1]), math.radians(sg[2]), math.radians(sg[3]); L = abs(t1 - t0) * R; k = max(1, int(L / passo))
+            for i in range(k):
+                t = t0 + (t1 - t0) * i / k; n = np.array([math.cos(t), math.sin(t)]); P.append(cc + R * n); N.append(n)
+    P = np.array(P) + np.array([c['cx'], c['cy']]); N = np.array(N)
+    P = np.vstack([P, P[:1]]); N = np.vstack([N, N[:1]])     # fecha o anel
+    return P, N
+
+def faces_rocha(M, nb=6, dx=0.3, dz=0.2, seed=5):
+    """Faces de rocha das bancadas ao longo de todo o contorno da cava: acamamento (camadas de espessura variável),
+    juntas inclinadas e blocos salientes; a malha segue o contorno arredondado."""
+    passo_b = FACE + BERMA
     rng = np.random.default_rng(seed)
     objs = []
     for k in range(nb):
-        u0 = k * passo; zb = k * H_BANC
-        # camadas com espessura aleatória
-        zs = [-0.4]; 
+        u0 = k * passo_b; zb = k * H_BANC
+        zs = [-0.4]
         while zs[-1] < H_BANC + 0.4: zs.append(zs[-1] + (rng.uniform(0.35, 1.0) if rng.random() < 0.7 else rng.uniform(1.4, 2.4)))
         zs = np.array(zs); rec_cam = rng.uniform(0.0, 0.35, len(zs))
-        xs = np.arange(x0, x1 + 1e-6, dx); zz = np.arange(-0.3, H_BANC + 0.35, dz)
-        X, Z = np.meshgrid(xs, zz, indexing='xy')
+        P, Nn = contorno_cava(u0, dx)
+        sarc = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        zz = np.arange(-0.3, H_BANC + 0.35, dz)
+        S, Z = np.meshgrid(sarc, zz, indexing='xy')
+        X = S                                                     # coordenada ao longo da face
         cam = np.searchsorted(zs, Z) - 1
-        # juntas: espaçamento por camada com deslocamento próprio
         desl = rng.uniform(0, 3, len(zs)); esp = rng.uniform(1.5, 4.5, len(zs)); incj = rng.uniform(-0.35, 0.35, len(zs))
         Xj = X + desl[cam] + incj[cam] * (Z - zs[cam]) + 0.4 * np.sin(Z * 1.3 + X * 0.05)
         jc = np.floor(Xj / esp[cam]).astype(np.int64)
         hv = np.vectorize(_hash2)(jc, cam.astype(np.int64), k + seed)
         hv2 = np.vectorize(_hash2)(jc, cam.astype(np.int64), k + seed + 99)
         fx = (Xj / esp[cam]) % 1.0
-        prot = 0.55 * hv + rec_cam[cam] + 0.25 * (hv2 - 0.5) * (fx - 0.5)          # saliência do bloco (m), levemente inclinada
-        prot += 0.6 * (_ruido(X, Z, 9, 40 + k) + 1) * 0.5                             # ondulação de grande escala da face
+        prot = 0.55 * hv + rec_cam[cam] + 0.25 * (hv2 - 0.5) * (fx - 0.5)
+        prot += 0.6 * (_ruido(X, Z, 9, 40 + k) + 1) * 0.5
         zl = (Z - zs[cam]) / (zs[cam + 1] - zs[cam])
         borda = np.minimum(np.minimum(fx, 1 - fx) * esp[cam], np.minimum(zl, 1 - zl) * (zs[cam + 1] - zs[cam]))
         prot = prot - np.clip(0.12 - borda, 0, 0.12) * 1.5
         prot += 0.04 * np.sin(X * 3.1 + Z * 1.7) * np.cos(Z * 4.3 - X * 0.7)
-        Y = u0 + FACE * np.clip(Z / H_BANC, 0, 1) - 0.25 - np.clip(prot, 0, None)
-        verts = np.stack([X.ravel(), Y.ravel(), (Z + zb).ravel()], 1).astype(np.float32)
-        nz_, nx_ = X.shape
+        off = FACE * np.clip(Z / H_BANC, 0, 1) - 0.25 - np.clip(prot, 0, None)     # afastamento ao longo da normal (para fora = parede)
+        PX = P[None, :, 0] + Nn[None, :, 0] * off; PY = P[None, :, 1] + Nn[None, :, 1] * off
+        verts = np.stack([PX.ravel(), PY.ravel(), (Z + zb).ravel()], 1).astype(np.float32)
+        nz_, nx_ = Z.shape
         ii = np.arange(nx_ * nz_).reshape(nz_, nx_)
         q = np.stack([ii[:-1, :-1].ravel(), ii[1:, :-1].ravel(), ii[1:, 1:].ravel(), ii[:-1, 1:].ravel()], 1)
         me = bpy.data.meshes.new(f'face{k}')
