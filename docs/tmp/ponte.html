@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>ponte</title><p id="s">carregando…</p>
+<script>
+fetch('bomba-16x9.mp4').then(r=>r.arrayBuffer()).then(b=>{document.getElementById('s').textContent='ok '+b.byteLength;
+ window.opener && window.opener.postMessage({nome:'Bomba centrifuga em corte.mp4',buf:b},'*',[b]);});
+</script>
