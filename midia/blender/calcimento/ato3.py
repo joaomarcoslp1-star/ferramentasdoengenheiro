@@ -213,7 +213,7 @@ if SHOT in ('visao', 'final'):
     chamine_equipada((XS, YS), 0.65, 32.0, C, M, z0=4.0)
 elif SHOT == 'ventilador':
     piso_concreto(-16, -16, 8, 8, C); chamine_equipada((1.05, 0.0), 0.65, 32.0, C, M, z0=4.0)
-    sala_eletrica((7.5, -6.0, 0), math.pi / 2, C); eletrocalha((5.4, -3.0, 3.2), (0.6, 2.5, 3.2), C)
+    sala_eletrica((7.5, -6.0, 0), math.pi / 2, C); eletrocalha((7.5, -3.0, 0.35), (7.5, 2.5, 0.35), C)
     palete_tambores((4.5, 4.5, 0), 0.3, C); cone((3.0, -3.0), C); cone((3.6, -3.3), C)
     poste_iluminacao((-3.5, -9, 0), 0.0, M=C)
 elif SHOT in ('transferencia', 'duto', 'filtro'):

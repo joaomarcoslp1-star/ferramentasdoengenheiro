@@ -40,7 +40,7 @@ elif SHOT == 'correia':
     rng = np.random.default_rng(5); n = 5000; v = 2.5
     s0 = rng.random(n) * L; yy = rng.normal(0, 0.16, n); hh = rng.random(n)
     lc = 1.2 * 0.38
-    po = nuvem('brita', n, 0.075, M['br'], subdiv=1)
+    po = nuvem('brita', n, 0.08, M['br'], angulosa=True)
     t_dir = (p2 - p1).normalized(); nz = Vector((-math.sin(incl), 0, math.cos(incl)))
     esc = rng.uniform(0.5, 1.6, n)
     def h(scene, *a):
@@ -68,7 +68,6 @@ if SHOT == 'basculamento':
 else:
     piso_concreto(-5, -12, 70, 12, C)
     for x in (0, 20, 40): poste_iluminacao((x, -9, 0), math.pi / 2, M=C)
-    eletrocalha((0, 2.4, 2.2), (55, 2.4, 13.6), C)
 bases_de_colunas()
 desgastar_tudo(); entorno()
 

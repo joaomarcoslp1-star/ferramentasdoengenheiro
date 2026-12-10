@@ -117,7 +117,7 @@ def mat_solo_variado(nome='solo_var', base='fabrica'):
     m = bpy.data.materials.new(nome); m.use_nodes = True; t = m.node_tree; L = t.links; b = t.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value = 0.95
     geo = _n(t, 'ShaderNodeNewGeometry'); P = geo.outputs['Position']
-    cores = dict(terra=(0.36, 0.16, 0.08), areia=(0.62, 0.52, 0.38), calc=(0.58, 0.56, 0.52), brita=(0.40, 0.39, 0.37), escura=(0.20, 0.16, 0.12))
+    cores = dict(terra=(0.40, 0.24, 0.14), areia=(0.62, 0.52, 0.38), calc=(0.58, 0.56, 0.52), brita=(0.40, 0.39, 0.37), escura=(0.20, 0.16, 0.12))
     if base == 'mina': cores.update(terra=(0.42, 0.24, 0.13), calc=(0.64, 0.61, 0.56))
     def ruido(esc, det=6.0, dist=0.0):
         n = _n(t, 'ShaderNodeTexNoise', Scale=esc, Detail=det, Distortion=dist); L.new(P, n.inputs['Vector']); return n.outputs['Fac']
@@ -128,7 +128,7 @@ def mat_solo_variado(nome='solo_var', base='fabrica'):
     def mistura(c, fac_, cor, a, b2):
         k = rampa(fac_, a, b2, (0, 0, 0), (1, 1, 1)); mx = _n(t, 'ShaderNodeMix', data_type='RGBA'); mx.inputs['B'].default_value = (*cor, 1)
         L.new(c, mx.inputs['A']); L.new(k, mx.inputs['Factor']); return mx.outputs['Result'], k
-    c, _ = mistura(c, ruido(0.03, 6, 0.6), cores['terra'], 0.50, 0.60)                     # manchas de terra vermelha
+    c, _ = mistura(c, ruido(0.03, 6, 0.6), cores['terra'], 0.58, 0.68)                     # manchas de terra vermelha
     c, kb = mistura(c, ruido(0.07, 8), cores['brita'], 0.56, 0.62)
     c, _ = mistura(c, ruido(0.045, 5, 0.3), (0.40, 0.36, 0.20), 0.60, 0.68)           # capim seco                          # áreas de brita
     c, _ = mistura(c, ruido(0.11, 3), cores['escura'], 0.64, 0.74)                          # manchas úmidas / óleo

@@ -1,6 +1,8 @@
 # Pó em partículas: nuvem de pontos atualizada a cada quadro (handler) e instanciada como esferas por Geometry Nodes.
 # Funciona no render local (frame_set + render) e no PC.
 import numpy as np
+import bmesh
+from mathutils import Vector
 
 def mat_po(nome='po', cor=(0.78, 0.74, 0.66), emis=0.0):
     m = bpy.data.materials.new(nome); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
@@ -8,7 +10,7 @@ def mat_po(nome='po', cor=(0.78, 0.74, 0.66), emis=0.0):
     if emis: b.inputs['Emission Color'].default_value = (*cor, 1); b.inputs['Emission Strength'].default_value = emis
     return m
 
-def nuvem(nome, n, raio, m, subdiv=1):
+def nuvem(nome, n, raio, m, subdiv=1, angulosa=False):
     """Objeto de pontos com GN que instancia esferas de raio 'raio' em cada ponto (atributo 'esc' escala opcional)."""
     me = bpy.data.meshes.new(nome); me.vertices.add(n); me.update()
     o = bpy.data.objects.new(nome, me); link(o)
@@ -21,12 +23,37 @@ def nuvem(nome, n, raio, m, subdiv=1):
     N = ng.nodes; L = ng.links
     gi = N.new('NodeGroupInput'); go = N.new('NodeGroupOutput')
     m2p = N.new('GeometryNodeMeshToPoints')
-    ico = N.new('GeometryNodeMeshIcoSphere'); ico.inputs['Radius'].default_value = raio; ico.inputs['Subdivisions'].default_value = subdiv
+    if angulosa:
+        # 6 variações de brita (icosfera cortada por planos de fratura), escolhidas ao acaso por ponto
+        import random as _r
+        col = bpy.data.collections.new(nome + '_pedras'); bpy.context.scene.collection.children.link(col); col.hide_render = True; col.hide_viewport = True
+        for vi in range(6):
+            bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=raio)
+            rr = _r.Random(vi * 17 + 3)
+            pl = [(Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-1, 1))).normalized(), raio * rr.uniform(0.45, 0.85)) for _ in range(7)]
+            for v in bm.verts:
+                q = v.co.copy()
+                for (nn, d) in pl:
+                    e = q.dot(nn) - d
+                    if e > 0: q -= nn * e
+                v.co = Vector((q.x * rr.uniform(0.9, 1.3), q.y, q.z * rr.uniform(0.6, 0.9)))
+            mm = bpy.data.meshes.new('brita%d' % vi); bm.to_mesh(mm); bm.free(); mm.materials.append(m)
+            ob = bpy.data.objects.new('brita%d' % vi, mm); col.objects.link(ob)
+        ico = N.new('GeometryNodeCollectionInfo'); ico.inputs['Collection'].default_value = col
+        ico.inputs['Separate Children'].default_value = True; ico.inputs['Reset Children'].default_value = True
+        rot = N.new('FunctionNodeRandomValue'); rot.data_type = 'FLOAT_VECTOR'; rot.inputs['Max'].default_value = (6.28, 6.28, 6.28)
+    else:
+        ico = N.new('GeometryNodeMeshIcoSphere'); ico.inputs['Radius'].default_value = raio; ico.inputs['Subdivisions'].default_value = subdiv
     inst = N.new('GeometryNodeInstanceOnPoints')
     att = N.new('GeometryNodeInputNamedAttribute'); att.data_type = 'FLOAT'; att.inputs['Name'].default_value = 'esc'
     sm = N.new('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = m
     L.new(gi.outputs[0], m2p.inputs['Mesh']); L.new(m2p.outputs['Points'], inst.inputs['Points'])
-    L.new(ico.outputs['Mesh'], inst.inputs['Instance']); L.new(att.outputs['Attribute'], inst.inputs['Scale'])
+    if angulosa:
+        L.new(ico.outputs['Instances'], inst.inputs['Instance']); inst.inputs['Pick Instance'].default_value = True
+        L.new(rot.outputs['Value'], inst.inputs['Rotation'])
+    else:
+        L.new(ico.outputs['Mesh'], inst.inputs['Instance'])
+    L.new(att.outputs['Attribute'], inst.inputs['Scale'])
     L.new(inst.outputs['Instances'], sm.inputs['Geometry']); L.new(sm.outputs['Geometry'], go.inputs[0])
     mod = o.modifiers.new('gn', 'NODES'); mod.node_group = ng
     a = me.attributes.new('esc', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.ones(n, dtype=np.float32))
