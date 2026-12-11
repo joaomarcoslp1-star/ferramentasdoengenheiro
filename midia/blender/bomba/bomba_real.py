@@ -554,6 +554,49 @@ girantes += [o for o in bpy.data.objects if '_anel_int' in o.name]
 for o in girantes:
     mw = o.matrix_world.copy(); o.parent = giro; o.matrix_world = mw
 
+# rolamentos: gaiola e esferas giram em volta do eixo na velocidade da gaiola
+#   (anel interno girando, externo parado): w_gaiola = w_eixo/2 * (1 - Dw/Dpw)
+GAIOLAS = []
+for nome_r, ri_, re_ in (('rolamento_lado_bomba', 0.027, 0.062), ('rolamento_lado_motor', 0.024, 0.060)):
+    dpw = ri_ + re_; dw = 2 * (re_ - ri_) * 0.30          # diâmetro primitivo e da esfera (mesma regra do modelo)
+    fator = 0.5 * (1 - dw / dpw)
+    bpy.ops.object.empty_add(location=(0, 0, 0)); gg = bpy.context.object; gg.name = 'GAIOLA_' + nome_r
+    for o in [o for o in bpy.data.objects if o.name.startswith(nome_r + '_esfera') or o.name.startswith(nome_r + '_gaiola')]:
+        mw = o.matrix_world.copy(); o.parent = gg; o.matrix_world = mw
+    GAIOLAS.append((gg, fator))
+
+# proteção fixa do acoplamento (NR-12): chapa perfurada amarela, presa à base por parafusos
+def mat_perfurada(nome, cor):
+    m = bpy.data.materials.new(nome); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*cor, 1); b.inputs['Roughness'].default_value = 0.45; b.inputs['Metallic'].default_value = 0.2
+    if 'Coat Weight' in b.inputs: b.inputs['Coat Weight'].default_value = 0.3
+    tc_ = t.nodes.new('ShaderNodeTexCoord'); vo = t.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 110.0
+    if 'Randomness' in vo.inputs: vo.inputs['Randomness'].default_value = 0.0
+    lt = t.nodes.new('ShaderNodeMath'); lt.operation = 'GREATER_THAN'; lt.inputs[1].default_value = 0.30
+    t.links.new(tc_.outputs['Object'], vo.inputs['Vector']); t.links.new(vo.outputs['Distance'], lt.inputs[0]); t.links.new(lt.outputs[0], b.inputs['Alpha'])
+    if hasattr(m, 'surface_render_method'): m.surface_render_method = 'DITHERED'
+    if hasattr(m, 'blend_method'):
+        try: m.blend_method = 'CLIP'
+        except Exception: pass
+    return m
+M['amarelo'] = mat_perfurada('protecao_amarela', (0.80, 0.50, 0.02))
+M['amarelo_liso'] = mat('protecao_amarela_lisa', (0.80, 0.50, 0.02), 0.45, 0.2, coat=0.3)
+XG0, XG1 = -0.705, -0.515; XGC = (XG0 + XG1) / 2; LG = XG1 - XG0
+ZT, ZB = 0.125, Z_BASE + 0.006
+bpy.ops.object.empty_add(location=(XGC, 0, 0)); GUARDA = bpy.context.object; GUARDA.name = 'GUARDA'
+partes_g = [caixa('protecao_topo', (XGC, 0, ZT), (LG, 0.256, 0.003), M['amarelo'], 0.001)]
+for i, y in enumerate((-0.127, 0.127)):
+    partes_g.append(caixa('protecao_lateral%d' % i, (XGC, y, (ZT + ZB) / 2), (LG, 0.003, ZT - ZB), M['amarelo'], 0.001))
+    partes_g.append(caixa('protecao_aba%d' % i, (XGC, y + math.copysign(0.017, y), ZB + 0.0015), (LG, 0.034, 0.003), M['amarelo_liso'], 0.001))
+    for j, x in enumerate((XG0 + 0.012, XG1 - 0.012)):   # cantoneiras de reforço
+        partes_g.append(caixa('protecao_canto%d_%d' % (i, j), (x, y, (ZT + ZB) / 2), (0.020, 0.006, ZT - ZB), M['amarelo_liso'], 0.001))
+for o in partes_g:
+    mw = o.matrix_world.copy(); o.parent = GUARDA; o.matrix_world = mw
+PARAF_G = []
+for i, (x, y) in enumerate(((XG0 + 0.035, -0.144), (XG1 - 0.035, -0.144), (XG0 + 0.035, 0.144), (XG1 - 0.035, 0.144))):
+    cab = cil('protecao_parafuso%d' % i, 0.007, 0.006, (x, y, ZB + 0.006), M['parafuso'], 'Z', 6, 0.0005)
+    PARAF_G.append(cab)
+
 # =====================================================================
 # 7) LUZES
 # =====================================================================
@@ -602,9 +645,11 @@ TOMADAS = [  # (início, fim, posição inicial, alvo inicial, posição final, 
     (390, 539, (0.75, 0.20, 0.55), (0.02, 0.0, 0.05),  (0.70, -0.55, 0.62), (0.02, -0.24, 0.16), 40),
     (540, 659, (0.05, 0.55, 0.38), (-0.10, 0.02, 0.0), (-0.30, 0.55, 0.40), (-0.42, 0.02, 0.0), 45),
     (660, 809, (1.05, 1.05, 0.48), (-0.10, 0.0, 0.0),  (1.35, 1.50, 0.75), (-0.36, 0.0, -0.05), 32),
+    (810, 989, (-0.30, 0.95, 0.42), (-0.61, 0.0, -0.06), (-0.10, 1.25, 0.60), (-0.58, 0.0, -0.08), 40),
 ]
 F_FIM = TOMADAS[-1][1]
 ABRE0, ABRE1 = 140, 215          # o cortador entra nesses quadros
+G0, G1, P0, P1 = 835, 895, 900, 940   # proteção desce (G0-G1) e parafusos entram (P0-P1)
 
 def suave(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 
@@ -635,6 +680,26 @@ def montar_animacao():
             fcs = ad.action.fcurves if hasattr(ad.action, 'fcurves') else []
             for fc in fcs:
                 for kp in fc.keyframe_points: kp.interpolation = 'SINE'
+    # proteção do acoplamento: fica acima, fora de quadro, até a tomada 7; desce e assenta; depois os parafusos
+    GUARDA.location = (XGC, 0, 1.6); GUARDA.keyframe_insert('location', frame=0); GUARDA.keyframe_insert('location', frame=G0)
+    GUARDA.location = (XGC, 0, 0.0); GUARDA.keyframe_insert('location', frame=G1)
+    for k_, pf in enumerate(PARAF_G):
+        z_fim = pf.location.z; f0 = P0 + 8 * k_
+        pf.location.z = z_fim + 0.10; pf.keyframe_insert('location', frame=0); pf.keyframe_insert('location', frame=f0)
+        pf.location.z = z_fim; pf.keyframe_insert('location', frame=f0 + 14)
+        pf.rotation_euler = (0, 0, 0); pf.keyframe_insert('rotation_euler', frame=f0)
+        pf.rotation_euler = (0, 0, 4 * TAU); pf.keyframe_insert('rotation_euler', frame=f0 + 14)
+        pf.scale = (0, 0, 0); pf.keyframe_insert('scale', frame=0); pf.keyframe_insert('scale', frame=f0 - 1)
+        pf.scale = (1, 1, 1); pf.keyframe_insert('scale', frame=f0)
+        ad_ = pf.animation_data
+        for fc in (ad_.action.fcurves if hasattr(ad_.action, 'fcurves') else []):
+            if fc.data_path == 'scale':
+                for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+    # rolamentos: gaiola com esferas gira mais devagar que o eixo
+    for gg, fator in GAIOLAS:
+        gg.rotation_mode = 'XYZ'
+        d_ = gg.driver_add('rotation_euler', 0).driver
+        d_.type = 'SCRIPTED'; d_.expression = '%.6f * frame / %d' % (OMEGA * fator, FPS)
     # rotor: rotação contínua (driver por expressão = sem chaves)
     giro.rotation_mode = 'XYZ'
     drv = giro.driver_add('rotation_euler', 0).driver
