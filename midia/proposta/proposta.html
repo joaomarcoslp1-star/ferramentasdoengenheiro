@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:794px;height:1123px;font-family:'Inter','Montserrat',sans-serif;color:#1b2333;background:#fff;position:relative;overflow:hidden}
+.hero{position:relative;height:300px;background:#0b1020;color:#fff;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;height:300px;width:533px;object-fit:cover;opacity:.95}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(90deg,#0b1020 38%,rgba(11,16,32,.75) 55%,rgba(11,16,32,0) 80%)}
+.hero .tx{position:absolute;left:44px;top:38px;width:440px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Montserrat';font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand img{position:static;width:30px;height:30px;border-radius:6px;opacity:1}
+h1{font-family:'Montserrat';font-weight:800;font-size:33px;line-height:1.08;margin-top:26px}
+h1 span{color:#00A2C7}
+.sub{font-size:14px;color:#c9d3e8;margin-top:14px;line-height:1.45}
+.para{font-size:14px;margin-top:16px;color:#fff;display:flex;gap:8px;align-items:center}
+.para .box{display:inline-block;width:220px;height:26px;border-bottom:1.5px solid #00A2C7}
+.main{padding:22px 44px 0}
+.para2{font-size:14px;font-weight:600;display:flex;gap:10px;align-items:flex-end;margin-bottom:22px}
+.para2 .box{display:inline-block;width:420px;height:24px;border-bottom:1.5px solid #00A2C7}
+.ex{margin-top:20px;display:flex;align-items:center;gap:14px;background:#0b1020;color:#fff;border-radius:12px;padding:14px 20px;font-size:13px}
+.ex b{color:#00A2C7}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+h2{font-family:'Montserrat';font-weight:800;font-size:15px;color:#0b1020;text-transform:uppercase;letter-spacing:.8px;border-left:5px solid #00A2C7;padding-left:9px;margin-bottom:10px}
+ul{list-style:none}
+li{font-size:13.5px;line-height:1.5;padding-left:16px;position:relative;margin-bottom:6px}
+li:before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:2px;background:#00A2C7}
+ol{counter-reset:p;list-style:none}
+ol li{padding-left:24px}
+ol li:before{counter-increment:p;content:counter(p);background:#0b1020;color:#fff;width:17px;height:17px;border-radius:50%;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;top:1px}
+.preco{margin-top:22px;background:#f2f6fb;border-radius:12px;padding:16px 20px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.preco .v{font-family:'Montserrat';font-weight:800;font-size:13px;color:#56627a;text-transform:uppercase;letter-spacing:.6px}
+.preco .n{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.preco .n b{font-family:'Montserrat';font-size:24px;font-weight:800;color:#0b1020}
+.preco .n .box{display:inline-block;width:150px;height:30px;border-bottom:2px solid #0b1020}
+.preco .f{font-size:11.5px;color:#56627a;margin-top:6px;line-height:1.4}
+.preco p{font-size:12px;line-height:1.45;margin-bottom:5px}
+.aceite{margin-top:22px;border:1.5px solid #d5dce8;border-radius:12px;padding:14px 20px}
+.aceite .g{display:grid;grid-template-columns:1.3fr 1fr .7fr;gap:16px;margin-top:10px}
+.aceite .c{font-size:10.5px;color:#56627a}
+.aceite .ln{height:30px;border-bottom:1.2px solid #8a95ab}
+.aceite .sig{height:46px;border-bottom:1.2px solid #8a95ab}
+.foot{position:absolute;left:44px;right:44px;bottom:26px;display:flex;justify-content:space-between;font-size:11px;color:#56627a;border-top:1px solid #e3e8f0;padding-top:10px}
+.foot b{color:#0b1020}
+</style></head><body>
+<div class="hero">
+  <img src="bomba.jpg" alt="">
+  <div class="fade"></div>
+  <div class="tx">
+    <div class="brand"><img src="logo.png" alt="">FERRAMENTAS DO ENGENHEIRO</div>
+    <h1>Seu equipamento em <span>vídeo 3D</span>, por dentro</h1>
+    <div class="sub">Vídeo técnico com corte animado, feito a partir do seu CAD, com rigor de engenharia. Para catálogo, feira, vendas e treinamento.</div>
+  </div>
+</div>
+<div class="main">
+  <div class="para2">Proposta para <span class="box" id="f_empresa"></span></div>
+  <div class="cols">
+    <div>
+      <h2>O que você recebe</h2>
+      <ul>
+        <li>Vídeo de 30 a 45 s em 1920×1080 e versão vertical 1080×1920 (LinkedIn, Instagram, WhatsApp).</li>
+        <li>Equipamento modelado a partir do seu CAD (STEP, IGES, DWG) ou por parâmetros, com base em desenho ou catálogo.</li>
+        <li>Corte animado mostrando o interior e o funcionamento, com o nome das peças na tela.</li>
+        <li>Trilha sem direitos autorais e a sua marca no fim do vídeo.</li>
+        <li>Duas rodadas de ajustes incluídas.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Você envia o CAD ou o catálogo e diz para que o vídeo vai servir.</li>
+        <li>Em até 3 dias úteis: roteiro e uma imagem de referência para aprovar.</li>
+        <li>Em até 10 dias úteis após a aprovação: primeira versão do vídeo.</li>
+        <li>Ajustes e entrega final em alta resolução.</li>
+      </ol>
+      <h2 style="margin-top:16px">Sigilo</h2>
+      <ul><li>Seus arquivos CAD são usados só neste projeto e não são divulgados.</li></ul>
+    </div>
+  </div>
+  <div class="preco">
+    <div>
+      <div class="v">Investimento</div>
+      <div class="n"><b>R$</b><span class="box" id="f_valor"></span></div>
+      <div class="f">Vídeos de 30 a 45 s ficam entre R$ 800 e R$ 1.500, conforme a complexidade do equipamento.</div>
+    </div>
+    <div>
+      <p><b>Primeiro projeto:</b> desconto em troca da autorização para mostrar o vídeo como case no nosso portfólio.</p>
+      <p><b>Pagamento:</b> 50% na aprovação do roteiro e 50% na entrega, por Pix. Emitimos RPA.</p>
+      <p><b>Validade:</b> 30 dias a partir do envio.</p>
+    </div>
+  </div>
+  <div class="ex"><span>▶</span><span><b>Veja um exemplo:</b> bomba centrífuga em corte, do modelo à animação, em <span id="f_link">ferramentasdoengenheiro.com</span></span></div>
+  <div class="aceite">
+    <h2 style="margin-bottom:0">De acordo</h2>
+    <div class="g">
+      <div><div class="ln" id="f_nome"></div><div class="c">Nome e cargo</div></div>
+      <div><div class="sig" id="f_assin"></div><div class="c">Assinatura</div></div>
+      <div><div class="ln" id="f_data"></div><div class="c">Data</div></div>
+    </div>
+  </div>
+</div>
+<div class="foot"><span><b>João Marcos Oliveira</b> · Ferramentas do Engenheiro</span><span>ferramentasdoengenheiro.com/contato</span></div>
+</body></html>
