@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#0b1020;font-family:'Montserrat',sans-serif;color:#eef2fa;overflow:hidden}
+.s{position:absolute;inset:0;display:none;padding:70px 90px}
+.s.on{display:block}
+.top{display:flex;align-items:center;gap:22px}
+.chip{font-weight:800;font-size:30px;padding:10px 26px;border-radius:40px;color:#0b1020}
+.n{font-size:26px;color:#8b95ad;font-weight:600}
+h1{font-size:62px;font-weight:800;margin:34px 0 0;letter-spacing:-.5px}
+.grid{display:grid;grid-template-columns:760px 1fr;gap:70px;margin-top:46px;align-items:center}
+.vis{height:640px;border-radius:28px;background:#111934;display:flex;align-items:center;justify-content:center}
+.steps{display:flex;flex-direction:column;gap:28px}
+.st{display:flex;gap:22px;align-items:flex-start}
+.k{flex:0 0 58px;height:58px;border-radius:50%;font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;color:#0b1020}
+.t{font-size:34px;line-height:1.35;font-weight:500}
+.t b{font-weight:800}
+.big{font-size:46px;font-weight:800}
+.note{position:absolute;left:90px;bottom:48px;font-size:24px;color:#8b95ad;font-style:italic}
+.mark{position:absolute;right:90px;bottom:44px;font-size:24px;color:#5f6984;font-weight:700}
+svg text{font-family:'Montserrat',sans-serif}
+</style></head><body>
+
+<!-- 1 Pascal -->
+<div class="s" id="s1" style="--c:#0090FF">
+ <div class="top"><span class="chip" style="background:var(--c)">Mecânica dos Fluidos</span><span class="n">Notícia 1 de 5 · Montreal</span></div>
+ <h1>Quanto cada torre segura?</h1>
+ <div class="grid">
+  <div class="vis"><svg width="700" height="600" viewBox="0 0 700 600">
+   <rect x="80" y="40" width="540" height="40" rx="8" fill="#2a3557"/><text x="350" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#cfd8ee">teto: 3.350 t</text>
+   <g stroke="#c0392b" stroke-width="6" fill="none"><path d="M270 560 L270 300 M430 560 L430 300 M270 340 L430 380 M270 380 L430 420 M270 420 L430 460 M270 460 L430 500 M270 500 L430 540 M430 340 L270 380 M430 380 L270 420 M430 420 L270 460 M430 460 L270 500 M430 500 L270 540"/></g>
+   <rect x="300" y="160" width="100" height="140" rx="10" fill="#0090FF" opacity=".85"/>
+   <rect x="322" y="80" width="56" height="90" fill="#9fb4d8"/>
+   <path d="M350 150 L350 92" stroke="#fff" stroke-width="8"/><path d="M332 110 L350 86 L368 110" fill="#fff"/>
+   <text x="455" y="240" font-size="28" font-weight="800" fill="#0090FF">p = 700 bar</text>
+   <text x="455" y="128" font-size="28" font-weight="800" fill="#fff">F ≈ 5,5 MN</text>
+   <text x="150" y="240" font-size="26" font-weight="700" fill="#cfd8ee" text-anchor="middle">pistão</text>
+   <text x="150" y="272" font-size="26" font-weight="700" fill="#cfd8ee" text-anchor="middle">Ø ≈ 32 cm</text>
+   <line x1="200" y1="252" x2="296" y2="230" stroke="#cfd8ee" stroke-width="3"/>
+  </svg></div>
+  <div class="steps">
+   <div class="st"><span class="k" style="background:var(--c)">1</span><div class="t">Força por torre<br><b>F = 3.350 t × 9,81 ÷ 6 ≈ 5,5 MN</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">2</span><div class="t">Área do pistão (Pascal)<br><b>A = F ÷ p = 5,5 MN ÷ 70 MPa ≈ 0,078 m²</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">3</span><div class="t">Diâmetro<br><span class="big" style="color:var(--c)">Ø ≈ 32 cm</span></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">4</span><div class="t">Velocidade de subida<br><b>55 m ÷ 6 dias ≈ 38 cm/h</b></div></div>
+  </div>
+ </div>
+ <div class="note">*700 bar é suposição nossa</div><div class="mark">Ferramentas do Engenheiro</div>
+</div>
+
+<!-- 2 Rendimento -->
+<div class="s" id="s2" style="--c:#F0597E">
+ <div class="top"><span class="chip" style="background:var(--c)">Ciclos de Potência</span><span class="n">Notícia 2 de 5 · Microrreator</span></div>
+ <h1>Para onde vão os 3 MW de calor?</h1>
+ <div class="grid">
+  <div class="vis"><svg width="700" height="600" viewBox="0 0 700 600">
+   <rect x="60" y="210" width="180" height="180" rx="16" fill="#F0597E"/><text x="150" y="290" text-anchor="middle" font-size="44" font-weight="800" fill="#0b1020">3 MWt</text><text x="150" y="330" text-anchor="middle" font-size="22" font-weight="700" fill="#0b1020">do núcleo</text>
+   <path d="M240 260 L470 140 L470 200 L240 300 Z" fill="#ffd166" opacity=".9"/>
+   <path d="M240 310 L470 400 L470 520 L240 390 Z" fill="#5f6984" opacity=".9"/>
+   <rect x="470" y="110" width="190" height="110" rx="14" fill="#ffd166"/><text x="565" y="165" text-anchor="middle" font-size="40" font-weight="800" fill="#0b1020">1 MWe</text><text x="565" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#0b1020">eletricidade</text>
+   <rect x="470" y="390" width="190" height="140" rx="14" fill="#5f6984"/><text x="565" y="455" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">2 MW</text><text x="565" y="490" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">calor rejeitado</text>
+  </svg></div>
+  <div class="steps">
+   <div class="st"><span class="k" style="background:var(--c)">1</span><div class="t">Rendimento térmico<br><b>η = 1 MWe ÷ 3 MWt</b> = <span class="big" style="color:var(--c)">33%</span></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">2</span><div class="t">Energia em um dia<br><b>1 MW × 24 h = 24.000 kWh</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">3</span><div class="t">Diesel que deixa de queimar<br><b>24.000 × 0,27 L/kWh ≈ 6.500 L/dia</b></div></div>
+  </div>
+ </div>
+ <div class="note">*consumo do gerador a diesel (0,27 L/kWh) é suposição nossa</div><div class="mark">Ferramentas do Engenheiro</div>
+</div>
+
+<!-- 3 Dinâmica -->
+<div class="s" id="s3" style="--c:#D6409F">
+ <div class="top"><span class="chip" style="background:var(--c)">Dinâmica</span><span class="n">Notícia 3 de 5 · Hong Kong</span></div>
+ <h1>Velocidade média, antes e depois</h1>
+ <div class="grid">
+  <div class="vis"><svg width="700" height="600" viewBox="0 0 700 600">
+   <text x="60" y="110" font-size="28" font-weight="700" fill="#cfd8ee">Antes · 65 min</text>
+   <rect x="60" y="130" width="580" height="60" rx="12" fill="#5f6984"/>
+   <text x="60" y="270" font-size="28" font-weight="700" fill="#cfd8ee">Depois · 12 min</text>
+   <rect x="60" y="290" width="107" height="60" rx="12" fill="#D6409F"/>
+   <circle cx="350" cy="480" r="84" fill="none" stroke="#D6409F" stroke-width="14"/>
+   <text x="350" y="478" text-anchor="middle" font-size="38" font-weight="800" fill="#fff">Ø 14 m</text>
+   <text x="350" y="515" text-anchor="middle" font-size="24" font-weight="700" fill="#cfd8ee">tuneladora</text>
+  </svg></div>
+  <div class="steps">
+   <div class="st"><span class="k" style="background:var(--c)">1</span><div class="t">Antes<br><b>v = 12,5 km ÷ (65/60 h) ≈ 11,5 km/h</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">2</span><div class="t">Depois<br><b>v = 12,5 km ÷ (12/60 h)</b> = <span class="big" style="color:var(--c)">62,5 km/h</span></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">3</span><div class="t">Terra tirada por metro de túnel<br><b>A = π × 7² ≈ 154 m² → 154 m³/m</b></div></div>
+  </div>
+ </div>
+ <div class="note">*distância da viagem aproximada pelo tamanho da Rota 6</div><div class="mark">Ferramentas do Engenheiro</div>
+</div>
+
+<!-- 4 Bomba -->
+<div class="s" id="s4" style="--c:#00A2C7">
+ <div class="top"><span class="chip" style="background:var(--c)">Máquinas de Fluxo</span><span class="n">Notícia 4 de 5 · Remoção de sulfato</span></div>
+ <h1>Quanta potência para bombear o mar?</h1>
+ <div class="grid">
+  <div class="vis"><svg width="700" height="600" viewBox="0 0 700 600">
+   <rect x="60" y="430" width="180" height="110" rx="10" fill="#0a6d8a"/><text x="150" y="495" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">mar</text>
+   <circle cx="330" cy="470" r="62" fill="#00A2C7"/><text x="330" y="480" text-anchor="middle" font-size="26" font-weight="800" fill="#0b1020">bomba</text>
+   <path d="M240 470 L268 470 M392 470 L470 470 L470 120 L620 120" stroke="#00A2C7" stroke-width="18" fill="none"/>
+   <line x1="560" y1="140" x2="560" y2="460" stroke="#cfd8ee" stroke-width="3" stroke-dasharray="10 8"/>
+   <text x="572" y="310" font-size="24" font-weight="800" fill="#fff">H = 100 m</text>
+   <text x="490" y="100" font-size="28" font-weight="800" fill="#00A2C7">Q ≈ 6,05 m³/s</text>
+  </svg></div>
+  <div class="steps">
+   <div class="st"><span class="k" style="background:var(--c)">1</span><div class="t">Vazão<br><b>115 MIGD × 4,546 L ≈ 523.000 m³/dia ≈ 6,05 m³/s</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">2</span><div class="t">Potência na água<br><b>P = ρ·g·Q·H = 1.025 × 9,81 × 6,05 × 100 ≈ 6,1 MW</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">3</span><div class="t">Potência no eixo<br><b>6,1 ÷ 0,80</b> ≈ <span class="big" style="color:var(--c)">7,6 MW</span></div></div>
+  </div>
+ </div>
+ <div class="note">*H = 100 m e η = 80% são suposições nossas</div><div class="mark">Ferramentas do Engenheiro</div>
+</div>
+
+<!-- 5 Gás ideal -->
+<div class="s" id="s5" style="--c:#E5484D">
+ <div class="top"><span class="chip" style="background:var(--c)">Termodinâmica</span><span class="n">Notícia 5 de 5 · P-80</span></div>
+ <h1>Comprimir o gás: quanto volume sobra?</h1>
+ <div class="grid">
+  <div class="vis"><svg width="700" height="600" viewBox="0 0 700 600">
+   <rect x="70" y="80" width="420" height="420" rx="20" fill="#E5484D" opacity=".28" stroke="#E5484D" stroke-width="4"/>
+   <text x="280" y="280" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">139 m³/s</text>
+   <text x="280" y="324" text-anchor="middle" font-size="26" font-weight="700" fill="#cfd8ee">a 1 atm</text>
+   <path d="M505 300 L560 300" stroke="#fff" stroke-width="6"/><path d="M552 286 L572 300 L552 314" fill="#fff"/>
+   <rect x="590" y="288" width="27" height="27" rx="3" fill="#E5484D"/>
+   <text x="603" y="360" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">0,56 m³/s</text>
+   <text x="603" y="392" text-anchor="middle" font-size="22" font-weight="700" fill="#cfd8ee">a 250 bar</text>
+  </svg></div>
+  <div class="steps">
+   <div class="st"><span class="k" style="background:var(--c)">1</span><div class="t">Vazão de gás<br><b>12.000.000 m³/dia ÷ 86.400 s ≈ 139 m³/s</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">2</span><div class="t">Temperatura constante<br><b>p₁·V₁ = p₂·V₂</b></div></div>
+   <div class="st"><span class="k" style="background:var(--c)">3</span><div class="t">Volume comprimido<br><b>V₂ = 139 × 1,013 ÷ 250</b> ≈ <span class="big" style="color:var(--c)">0,56 m³/s</span></div></div>
+  </div>
+ </div>
+ <div class="note">*250 bar e gás ideal são suposições nossas; o gás real tem fator Z</div><div class="mark">Ferramentas do Engenheiro</div>
+</div>
+</body></html>
