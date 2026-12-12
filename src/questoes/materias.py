@@ -116,6 +116,7 @@ VIDEOS = {
     ],
     "Transferência de Calor": [
         ("conducao-conveccao-radiacao", "Como funciona: condução, convecção e radiação"),
+        ("raio-critico-de-isolamento", "Cai na prova: raio crítico de isolamento"),
     ],
 }
 
