@@ -111,6 +111,7 @@ VIDEOS = {
         ("tensao-de-flexao", "Resolvendo: tensão de flexão"),
     ],
     "Elementos de Máquinas": [
+        ("parafuso-3-falhas", "Como funciona: as 3 falhas da junta parafusada"),
         ("corte-simples-x-duplo", "Cai na prova: parafuso em corte simples × duplo"),
     ],
     "Transferência de Calor": [
