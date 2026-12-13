@@ -114,6 +114,7 @@ VIDEOS = {
     "Elementos de Máquinas": [
         ("parafuso-3-falhas", "Como funciona: as 3 falhas da junta parafusada"),
         ("corte-simples-x-duplo", "Cai na prova: parafuso em corte simples × duplo"),
+        ("relacao-de-transmissao", "Resolvendo: relação de transmissão"),
     ],
     "Transferência de Calor": [
         ("conducao-conveccao-radiacao", "Como funciona: condução, convecção e radiação"),
