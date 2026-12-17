@@ -95,6 +95,7 @@ VIDEOS = {
     "Máquinas de Fluxo": [
         ("cavitacao-e-npsh", "Como funciona: cavitação e NPSH"),
         ("leis-de-afinidade", "Cai na prova: leis de afinidade"),
+        ("bombas-serie-x-paralelo", "Resolvendo: bombas em série × paralelo"),
     ],
     "Mecânica dos Fluidos": [
         ("navier-stokes", "Como funciona: Navier-Stokes"),
