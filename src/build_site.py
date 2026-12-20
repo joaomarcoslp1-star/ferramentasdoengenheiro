@@ -214,7 +214,7 @@ def nav(active, lang="pt"):
     items = [("/", "Início"), ("/calculadoras/", "Calculadoras"), ("/exercicios/", "Exercícios"), ("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/radar/", "Radar"), ("/busca/", "Buscar")]
     return "".join(f'<a href="{u}"{" class=on" if active == u else ""}>{t}</a>' for u, t in items)
 
-def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_title=None, noindex=False, lang="pt", alt=None):
+def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_title=None, noindex=False, lang="pt", alt=None, bodycls=""):
     url = DOMAIN + path
     og = DOMAIN + "/img/" + (img or "simulado-mecanica.jpg")
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
@@ -235,13 +235,23 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
     brand = SITE_EN if lang == "en" else SITE
     home = "/en/" if lang == "en" else "/"
     if lang == "en":
-        foot = f"""<p><b style="color:#fff">{SITE_EN}</b> · free engineering calculators with open formulas and worked examples.</p>
-<p><a href="/en/calculators/">Calculators</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/">Português</a></p>
-<p style="font-size:.8rem;opacity:.8">These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer.</p>"""
+        cols = [("Calculators", [("/en/calculators/", "All calculators"), ("/en/calculators/beam-calculator/", "Beam calculator"), ("/en/calculators/bolt-torque-calculator/", "Bolt torque")]),
+                ("Site", [("/en/about/", "About"), ("/en/privacy/", "Privacy"), ("/", "Português")])]
+        tag = "Free engineering calculators with open formulas and worked examples."
+        disc = "These tools support study, estimating and preliminary design. They do not replace the design and responsibility of a licensed professional engineer."
     else:
-        foot = f"""<p><b style="color:#fff">{SITE}</b> · calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes.</p>
-<p><a href="/calculadoras/">Calculadoras</a><a href="/exercicios/">Exercícios</a><a href="/simulados/">Simulados</a><a href="/resumos/">Resumos</a><a href="/radar/">Radar</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a><a href="{YT}" rel="noopener" target="_blank">YouTube</a><a href="{LI}" rel="noopener" target="_blank">LinkedIn</a><a href="{FB}" rel="noopener" target="_blank">Facebook</a><a href="/en/">English</a></p>
-<p style="font-size:.8rem;opacity:.8">As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado.</p>"""
+        cols = [("Estudar", [("/simulados/", "Simulados"), ("/resumos/", "Resumos"), ("/exercicios/", "Exercícios"), ("/busca/", "Buscar questões")]),
+                ("Ferramentas", [("/calculadoras/", "Calculadoras"), ("/radar/", "Radar"), ("/en/", "English")]),
+                ("O site", [("/sobre/", "Sobre"), ("/contato/", "Contato"), ("/privacidade/", "Privacidade"), ("/termos/", "Termos de uso")]),
+                ("Redes", [(IG, "Instagram"), (YT, "YouTube"), (LI, "LinkedIn"), (FB, "Facebook")])]
+        tag = "Calculadoras e simulados gratuitos para engenheiros, técnicos e estudantes."
+        disc = "As ferramentas apoiam estudos, orçamentos e pré-dimensionamentos e não substituem o projeto e a responsabilidade técnica de um profissional habilitado."
+    def _li(u, t):
+        ext = u.startswith("http")
+        return f'<li><a href="{u}"' + (' rel="noopener" target="_blank"' if ext else '') + f'>{t}</a></li>'
+    foot = (f'<div class="ft-top"><div><p class="ft-b"><img src="/img/logo-192.png" alt="" width="32" height="32" loading="lazy">{SITE_EN if lang == "en" else SITE}</p><p>{tag}</p></div>'
+            + "".join(f'<div><h4>{h}</h4><ul>{"".join(_li(u, t) for u, t in links)}</ul></div>' for h, links in cols)
+            + f'</div><div class="ft-bot"><p>{disc}</p><p>© {date.today().year} {SITE_EN if lang == "en" else SITE}</p></div>')
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}">
 <head>
@@ -265,6 +275,8 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/logo-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if("IntersectionObserver"in window)document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8RN8GHWNC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-W8RN8GHWNC');</script>
@@ -272,12 +284,13 @@ def layout(*, path, title, desc, body, img=None, active="", jsonld=None, page_ti
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9800534934394753" crossorigin="anonymous"></script>
 {ld}
 </head>
-<body>
+<body{(' class="'+bodycls+'"') if bodycls else ''}>
 <header class="top"><div class="wrap"><a class="brand" href="{home}"><img src="/img/logo-192.png" alt="" width="36" height="36">{brand}</a><button class="mt" type="button" aria-expanded="false" aria-controls="menu" onclick="var h=this.closest('.top');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'));this.textContent=h.classList.contains('open')?'✕':'☰'" aria-label="Menu">☰</button><nav id="menu" class="nav" aria-label="{'Main menu' if lang == 'en' else 'Menu principal'}">{nav(active, lang)}{sw}</nav></div></header>
 <main>{body}</main>
-<footer><div class="wrap">
+<footer class="ft"><div class="ft-in">
 {foot}
 </div></footer>
+<script>(function(){{var e=document.querySelectorAll("[data-rv]");if(!e.length||!("IntersectionObserver"in window))return;var o=new IntersectionObserver(function(a){{a.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("in");o.unobserve(x.target)}}}})}},{{rootMargin:"0px 0px -12% 0px"}});e.forEach(function(x){{o.observe(x)}})}})()</script>
 </body>
 </html>
 """
@@ -308,7 +321,9 @@ def build():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT + "/assets")
     shutil.copytree(SRC + "/img", OUT + "/img")
-    open(OUT + "/assets/site.css", "w").write(CSS)
+    open(OUT + "/assets/site.css", "w").write(CSS + open(f"{SRC}/v2.css", encoding="utf-8").read())
+    shutil.copytree(SRC + "/fonts", OUT + "/assets/fonts")
+    import importlib.util as _iu; _sp = _iu.spec_from_file_location("home_assets", f"{SRC}/home_assets.py"); _ha = _iu.module_from_spec(_sp); _sp.loader.exec_module(_ha); _ha.make(SRC, OUT)
     urls = []
     calcs = [p for p in PAGES if p["kind"] == "calc"]
     sims = [p for p in PAGES if p["kind"] == "sim"]
@@ -395,26 +410,79 @@ def build():
     urls.append(("/exercicios/", TODAY))
 
     # Home
-    body = f"""<section class="hero"><div class="wrap"><span class="pill">GRÁTIS · SEM CADASTRO</span>
-<h1>Calculadoras e simulados para <span>engenheiros</span></h1>
-<p><b style="color:#fff">{NQ} questões grátis de Engenharia Mecânica</b>, com resolução comentada, no estilo das bancas de concurso. E calculadoras para as contas do dia a dia de projeto, orçamento e obra.</p>
-<a class="btn" href="/simulados/">Treinar {NQ} questões</a><a class="btn sec" href="/calculadoras/">Ver calculadoras</a></div></section>
-<div class="wrap"><a href="/revisao-final-transpetro-engenharia-mecanica/" style="display:block;margin:18px 0 0;padding:14px 18px;border-radius:14px;background:#fff7ec;border:1px solid #f3c58f;color:#0f2742;text-decoration:none"><b>Prova da Transpetro no domingo (06/12)?</b> Veja a revisão final de Engenharia Mecânica: as fórmulas que mais caem e as pegadinhas, em uma página →</a></div>
-<div class="wrap"><h2 class="sec-t">Banco de questões: {NQ} questões com resolução</h2>
-<p>Escolha a matéria e treine no seu ritmo, com cronômetro e painel de desempenho. Sem cadastro.</p>
-<div class="mats">{"".join(f'<a href="/{x["slug"]}/"><b>{x["n"]}</b><span>{x["short"].replace("Questões de ","")}</span></a>' for x in sorted(mats_all, key=lambda x: ORDEM.index(x["short"].replace("Questões de ", "")) if x["short"].replace("Questões de ", "") in ORDEM else 99))}</div>
-<p style="margin-top:10px"><a href="/resumos/"><b>Resumos de cada matéria, com fórmulas e figuras →</b></a></p>
-<h2 class="sec-t">Simulado completo</h2><div class="grid">{"".join(card(x) for x in sims)}</div>
-<h2 class="sec-t">Exercícios resolvidos</h2><div class="grid compact">{"".join(card(x) for x in [exs[0], exs[5], exs[2]])}</div>
-<p style="margin-top:14px"><a href="/exercicios/"><b>Ver todos os exercícios →</b></a></p>
-<h2 class="sec-t">Calculadoras</h2><div class="grid compact">{"".join(card(x) for x in calcs)}</div>
-<h2 class="sec-t">Por que usar</h2>
-<p class="note"><b>Fórmula aberta e norma citada.</b> Toda ferramenta mostra o método, as unidades e um exemplo resolvido, para você conferir o resultado. Os valores digitados ficam só no seu navegador.</p></div>"""
+    def _mn(x): return x["short"].replace("Questões de ", "")
+    mats_o = sorted(mats_all, key=lambda x: ORDEM.index(_mn(x)) if _mn(x) in ORDEM else 99)
+    nmax = max(x["n"] for x in mats_o)
+    hq = "".join(f'<a href="/{x["slug"]}/"><span class="ix mono">{i:02d}</span><span class="nm">{_mn(x)}</span>'
+                 f'<span class="ct"><i style="--p:{x["n"]/nmax:.2f}"></i>{x["n"]} questões</span><span class="ar" aria-hidden="true">→</span></a>'
+                 for i, x in enumerate(mats_o, 1))
+    def hk(x, tag=None):
+        return (f'<a href="/{x["slug"]}/"><div class="im"><img src="/img/{x["img"]}" alt="" width="1200" height="630" loading="lazy"></div>'
+                f'<div class="tx"><span class="mono">{tag or x["tag"]}</span><b>{x["short"]}</b><p>{x["card"]}</p></div></a>')
+    def _th(x):
+        t = "home/" + x["img"].rsplit(".", 1)[0] + "-t.jpg"
+        return t if os.path.exists(f"{OUT}/img/{t}") else x["img"]
+    hc = "".join(f'<a href="/{x["slug"]}/"><img src="/img/{_th(x)}" alt="" width="88" height="56" loading="lazy"><span><small>{x["tag"]}</small><b>{x["short"]}</b></span></a>' for x in calcs)
+    sim = sims[0]
+    cnp = ""
+    if os.path.exists(f"{SRC}/produto/config.json"):
+        preco = json.load(open(f"{SRC}/produto/config.json")).get("preco", "")
+        cnp = (f'<a class="pn d" href="/cai-na-prova/"><div class="cv"><img src="/img/cai-na-prova-600.jpg" alt="" width="104" height="104" loading="lazy">'
+               f'<div><span class="mono">Caderno em PDF</span><h3 style="margin-top:8px">Cai na Prova</h3></div></div>'
+               f'<div class="tx"><p>100 questões inéditas de Engenharia Mecânica, resolvidas passo a passo, organizadas pelo que mais cai na Cesgranrio.</p>'
+               f'<ul class="bl"><li>PDF de 60 páginas, para ler no celular ou imprimir</li><li>Resolução passo a passo e a pegadinha de cada alternativa</li><li>Acesso imediato, com garantia de 7 dias da Hotmart</li></ul>'
+               f'<div class="pr"><b>R$ {preco}</b><small>pagamento único</small></div>'
+               f'<span class="go">Ver 5 questões de amostra <span aria-hidden="true">→</span></span></div></a>')
+    body = f"""<section class="hx"><div class="hx-c"><div class="hx-g"><div>
+<p class="hx-eb mono"><i></i>Engenharia mecânica · grátis · sem cadastro</p>
+<h1>Calculadoras e simulados para <em>engenheiros</em></h1>
+<div class="hx-dim" aria-hidden="true"><i></i><span class="mono">{NQ} questões · {len(calcs)} calculadoras</span><i></i></div>
+<p class="hx-ld"><b>{NQ} questões de Engenharia Mecânica</b> com resolução comentada, no estilo das bancas de concurso, e calculadoras com fórmula aberta para o dia a dia de projeto, orçamento e obra.</p>
+<div class="hx-ct"><a class="btn" href="/simulados/">Treinar {NQ} questões <span aria-hidden="true">→</span></a><a class="btn sec" href="/calculadoras/">Ver calculadoras</a></div>
+</div>
+<figure class="hx-art"><img src="/img/hero-inicio.jpg" alt="Ilustração isométrica de estrutura metálica, tubulação com bomba e válvulas, calculadora, paquímetro e desenhos técnicos" width="1376" height="768" fetchpriority="high"><span class="hx-k a mono">A1</span><span class="hx-k b mono">Folha 01/01</span></figure>
+</div>
+<div class="hx-st"><div><b>{NQ}</b><span class="mono">Questões resolvidas</span></div><div><b>{len(mats_o)}</b><span class="mono">Matérias</span></div><div><b>{len(calcs)}</b><span class="mono">Calculadoras</span></div><div><b>0</b><span class="mono">Cadastros</span></div></div>
+</div></section>
+
+<section class="hs"><div class="hx-c">
+<div class="hs-h" data-rv><div><span class="mono">01 — Banco de questões</span><h2>Treine pela matéria que mais pesa na sua prova</h2></div>
+<p>Cronômetro, painel de desempenho e resolução comentada em cada questão. Para revisar a teoria antes, veja os <a href="/resumos/">resumos com fórmulas e figuras <span aria-hidden="true">→</span></a></p></div>
+<nav class="hq" data-rv aria-label="Questões por matéria">{hq}</nav>
+</div></section>
+
+<section class="hs"><div class="hx-c">
+<div class="hs-h" data-rv><div><span class="mono">02 — Prova completa</span><h2>Simule o dia da prova</h2></div>
+<p>As matérias misturadas, no ritmo e no estilo da Cesgranrio, com o resultado separado por assunto.</p></div>
+<div class="hf" data-rv><a class="pn l" href="/{sim["slug"]}/"><div class="im"><img src="/img/home/simulado-mecanica-p.jpg" alt="" width="1200" height="560" loading="lazy"></div>
+<div class="tx"><span class="mono">Simulado grátis</span><h3>{sim["short"]}</h3><p>{sim["card"]}</p><span class="go">Começar o simulado <span aria-hidden="true">→</span></span></div></a>{cnp}</div>
+</div></section>
+
+<section class="hs"><div class="hx-c">
+<div class="hs-h" data-rv><div><span class="mono">03 — Exercícios resolvidos</span><h2>Do enunciado à resposta, passo a passo</h2></div>
+<p>Cada exercício tem figura cotada, vídeo curto com a resolução e a calculadora para conferir.</p></div>
+<div class="hk" data-rv>{hk(exs[0])}{hk(exs[5])}{hk(exs[2])}</div>
+<a class="lk" href="/exercicios/">Ver todos os exercícios <span aria-hidden="true">→</span></a>
+</div></section>
+
+<section class="hs"><div class="hx-c">
+<div class="hs-h" data-rv><div><span class="mono">04 — Calculadoras</span><h2>As contas do dia a dia, com a norma ao lado</h2></div>
+<p>Pintura, elétrica, estruturas, hidráulica, elementos de máquinas e NR-13. Todas mostram o método e um exemplo resolvido.</p></div>
+<nav class="hc" data-rv aria-label="Calculadoras">{hc}</nav>
+</div></section>
+
+<section class="hs"><div class="hx-c">
+<div class="hs-h" data-rv><div><span class="mono">05 — Como trabalhamos</span><h2>Feito para conferir, não só para usar</h2></div></div>
+<div class="hp" data-rv><div><span class="mono">Fórmula aberta</span><b>Você vê o método</b><p>Toda ferramenta mostra a equação, as unidades e um exemplo resolvido, para você conferir o resultado.</p></div>
+<div><span class="mono">Norma citada</span><b>Com a fonte ao lado</b><p>NBR, NR, ASME e ISO indicadas onde se aplicam. As contas das questões são verificadas em código.</p></div>
+<div><span class="mono">Privacidade</span><b>Seus dados ficam com você</b><p>Os valores digitados e o histórico dos simulados ficam só no seu navegador. Nada é enviado para nós.</p></div></div>
+</div></section>
+<div class="hend"></div>"""
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/", "inLanguage": "pt-BR"},
           {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": f"{DOMAIN}/img/logo-512.png", "sameAs": [IG, YT, LI, FB]}]
     write("/", layout(path="/", title=SITE, page_title=f"{SITE}: calculadoras e simulados de engenharia grátis",
                       desc=f"{NQ} questões grátis de Engenharia Mecânica com resolução comentada para concursos, e calculadoras gratuitas de engenharia (tinta, queda de tensão, peso de aço, perda de carga).",
-                      body=body, active="/", jsonld=ld))
+                      body=body, active="/", jsonld=ld, bodycls="hm"))
     urls.append(("/", TODAY))
 
     # Páginas institucionais

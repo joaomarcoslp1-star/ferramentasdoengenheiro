@@ -8,6 +8,8 @@ R=/home/claude/ferramentasdoengenheiro
 S=/home/claude/site_src
 if [ "$1" = "--preparar" ]; then
   rm -rf $S && cp -r $R/src $S && cp -r $R/docs/img $S/img
+  # KaTeX fixo: outra versão muda o HTML das fórmulas dos resumos
+  mkdir -p /home/claude/katex && (cd /home/claude/katex && npm i -s katex@0.16.47 >/dev/null 2>&1)
   for f in post-calculadora-tinta-blogger.html post-queda-tensao-blogger.html post-peso-perfis-blogger.html \
            post-perda-carga-blogger.html post-simulado-mecanica-70.html pg-sobre.html pg-contato.html pg-privacidade.html; do
     cp $S/posts/$f /home/claude/
