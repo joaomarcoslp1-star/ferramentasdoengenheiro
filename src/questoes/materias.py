@@ -92,6 +92,9 @@ def res_slug(slug):
 
 # --- Vídeos de cada matéria (arquivos em docs/videos/ do repositório, fora do gerador) ---
 VIDEOS = {
+    "Materiais e Tratamentos Térmicos": [
+        ("tempera-x-revenido", "Cai na prova: têmpera × revenido"),
+    ],
     "Máquinas de Fluxo": [
         ("cavitacao-e-npsh", "Como funciona: cavitação e NPSH"),
         ("leis-de-afinidade", "Cai na prova: leis de afinidade"),
