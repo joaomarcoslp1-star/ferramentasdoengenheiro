@@ -132,4 +132,7 @@ AULAS = {
     "Resistência dos Materiais": dict(yt="YG5abu9AI-4", titulo="Aula 1 · Torção: por que o eixo quebra na superfície",
         quando="2026-12-10T11:00:00-03:00", dur="4 min",
         resumo="Por que a trinca de um eixo nasce na superfície, de onde vem τ = T·r/J, o dimensionamento de um eixo de motor de 30 kW e a pegadinha do diâmetro pela metade."),
+    "Mecânica dos Fluidos": dict(yt="63FaRu8SpcM", titulo="Aula 2 · Bernoulli e perda de carga: a conta diz 28 L/s, o balde mede 6",
+        quando="2026-12-21T09:30:00-03:00", dur="5 min",
+        resumo="Continuidade, a equação de Bernoulli, o tubo de Venturi, a perda de carga (Darcy-Weisbach e perdas localizadas), o exemplo da caixa d'água em 3 passos e a pegadinha do diâmetro pela metade."),
 }
