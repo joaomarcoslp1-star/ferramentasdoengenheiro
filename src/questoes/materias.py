@@ -92,6 +92,9 @@ def res_slug(slug):
 
 # --- Vídeos de cada matéria (arquivos em docs/videos/ do repositório, fora do gerador) ---
 VIDEOS = {
+    "Ciclos de Potência": [
+        ("ciclo-rankine", "Como funciona: ciclo Rankine"),
+    ],
     "Materiais e Tratamentos Térmicos": [
         ("tempera-x-revenido", "Cai na prova: têmpera × revenido"),
     ],
